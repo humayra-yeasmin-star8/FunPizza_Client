@@ -6,14 +6,13 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import {
   ArrowUpRight,
-  LogIn,
   LogOut,
   Menu as MenuIcon,
   Minus,
   Plus,
-  ReceiptText,
   Search,
   ShoppingBag,
+  UserPlus,
   UserRound,
   X,
 } from "lucide-react"
@@ -42,6 +41,7 @@ import {
   SheetDescription,
   SheetTitle,
 } from "@/components/ui/sheet"
+import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
 const shopCategories = [
@@ -181,6 +181,23 @@ function ShopMenu() {
 }
 
 function AccountMenu() {
+  const router = useRouter()
+  const { data: session, isPending } = authClient.useSession()
+  const [signingOut, setSigningOut] = React.useState(false)
+
+  const user = session?.user
+
+  async function handleSignOut() {
+    setSigningOut(true)
+
+    try {
+      await authClient.signOut()
+      router.refresh()
+    } finally {
+      setSigningOut(false)
+    }
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -198,35 +215,58 @@ function AccountMenu() {
       <DropdownMenuContent
         align="end"
         sideOffset={12}
-        className="w-56 rounded-2xl border border-amber-950/10 bg-[#FFFDF3] p-2 shadow-xl ring-0"
+        className="w-60 rounded-2xl border border-amber-950/10 bg-[#FFFDF3] p-2 shadow-xl ring-0"
       >
-        <DropdownMenuGroup>
-          <DropdownMenuLabel className="px-2 py-1.5 text-[10px] tracking-[0.18em] uppercase">
-            My account
-          </DropdownMenuLabel>
-          <DropdownMenuItem
-            render={<Link href="/sign-in" />}
-            className="cursor-pointer rounded-xl px-3 py-2.5 text-sm font-medium"
-          >
-            <LogIn />
-            Sign in
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            render={<Link href="/orders" />}
-            className="cursor-pointer rounded-xl px-3 py-2.5 text-sm font-medium"
-          >
-            <ReceiptText />
-            My orders
-          </DropdownMenuItem>
-          <DropdownMenuSeparator className="bg-amber-950/10" />
-          <DropdownMenuItem
-            render={<Link href="/sign-out" />}
-            className="cursor-pointer rounded-xl px-3 py-2.5 text-sm font-medium"
-          >
-            <LogOut />
-            Sign out
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
+        {isPending ? (
+          <div className="px-3 py-2.5 text-sm text-neutral-500">
+            Checking account...
+          </div>
+        ) : user ? (
+          <DropdownMenuGroup>
+            <DropdownMenuLabel className="px-2 py-1.5 text-[10px] tracking-[0.18em] uppercase">
+              Signed in
+            </DropdownMenuLabel>
+            <div className="px-3 pb-2">
+              {user.name && (
+                <p className="truncate text-sm font-medium text-neutral-900">
+                  {user.name}
+                </p>
+              )}
+              <p className="truncate text-xs text-neutral-500">{user.email}</p>
+            </div>
+            <DropdownMenuItem
+              onClick={handleSignOut}
+              disabled={signingOut}
+              className="cursor-pointer rounded-xl px-3 py-2.5 text-sm font-medium focus:bg-amber-100 focus:text-neutral-950"
+            >
+              <LogOut />
+              {signingOut ? "Signing out..." : "Sign out"}
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+        ) : (
+          <DropdownMenuGroup>
+            <DropdownMenuLabel className="px-2 py-1.5 text-[10px] tracking-[0.18em] uppercase">
+              My account
+            </DropdownMenuLabel>
+            <DropdownMenuItem
+              render={<Link href="/sign-up" />}
+              className="cursor-pointer rounded-xl px-3 py-2.5 text-sm font-medium focus:bg-amber-100 focus:text-neutral-950"
+            >
+              <UserPlus />
+              Sign up
+            </DropdownMenuItem>
+            <DropdownMenuSeparator className="bg-amber-950/10" />
+            <DropdownMenuItem
+              render={<Link href="/sign-in" />}
+              className="cursor-pointer rounded-xl px-3 py-2.5 text-xs focus:bg-amber-100 focus:text-neutral-950"
+            >
+              Already have an account?{" "}
+              <span className="font-semibold text-neutral-950 underline underline-offset-4">
+                Sign in
+              </span>
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   )
