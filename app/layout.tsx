@@ -1,8 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import Navbar from "@/components/Navbar";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'})
 
@@ -17,14 +16,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
-    >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+    <html lang="en" className={`${geist.variable} ${fontMono.variable}`}>
+      <body className="bg-background text-neutral-900 min-h-screen flex flex-col">
+        <Navbar />
+        <main className="flex-1 bg-background">{children}</main>
       </body>
     </html>
-  )
+  );
 }
