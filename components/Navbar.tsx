@@ -11,7 +11,9 @@ import {
   Minus,
   Plus,
   Search,
+  ShieldCheck,
   ShoppingBag,
+  Store,
   UserPlus,
   UserRound,
   X,
@@ -186,6 +188,15 @@ function AccountMenu() {
   const [signingOut, setSigningOut] = React.useState(false)
 
   const user = session?.user
+  const role = (user as { role?: string } | undefined)?.role?.toLowerCase()
+  const RoleIcon =
+    role === "vendor" ? Store : role === "admin" ? ShieldCheck : UserRound
+  const roleLabel =
+    role === "vendor"
+      ? "Vendor account"
+      : role === "admin"
+        ? "Admin account"
+        : "Customer account"
 
   async function handleSignOut() {
     setSigningOut(true)
@@ -210,7 +221,7 @@ function AccountMenu() {
           />
         }
       >
-        <UserRound />
+        <RoleIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
@@ -224,15 +235,20 @@ function AccountMenu() {
         ) : user ? (
           <DropdownMenuGroup>
             <DropdownMenuLabel className="px-2 py-1.5 text-[10px] tracking-[0.18em] uppercase">
-              Signed in
+              {roleLabel}
             </DropdownMenuLabel>
-            <div className="px-3 pb-2">
-              {user.name && (
-                <p className="truncate text-sm font-medium text-neutral-900">
-                  {user.name}
-                </p>
-              )}
-              <p className="truncate text-xs text-neutral-500">{user.email}</p>
+            <div className="flex items-center gap-2.5 px-3 pb-2">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-amber-100 text-neutral-800 ring-1 ring-amber-950/10">
+                <RoleIcon className="size-4" />
+              </span>
+              <div className="min-w-0">
+                {user.name && (
+                  <p className="truncate text-sm font-medium text-neutral-900">
+                    {user.name}
+                  </p>
+                )}
+                <p className="truncate text-xs text-neutral-500">{user.email}</p>
+              </div>
             </div>
             <DropdownMenuItem
               onClick={handleSignOut}
