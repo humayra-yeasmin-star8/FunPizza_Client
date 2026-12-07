@@ -1,86 +1,107 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Clock3, Flame, Star, Truck } from "lucide-react"
-
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { ArrowRight, Sparkles, Star } from "lucide-react"
 
 const stats = [
-  { icon: Clock3, value: "30 min", label: "Average delivery" },
-  { icon: Truck, value: "Free $30+", label: "Delivery fee" },
-  { icon: Star, value: "4.9/5", label: "2k+ happy orders" },
+  { value: "30 min", label: "Average delivery" },
+  { value: "4.9/5", label: "Customer rating" },
+  { value: "15+", label: "Menu favourites" },
 ]
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden border-b border-amber-950/10">
-      <Image
-        src="/fresh-from-our-oven.png"
-        alt="Fresh pizza, garlic bread and a cold drink"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-[#FEFCE8]/92 sm:bg-transparent sm:bg-linear-to-r sm:from-[#FEFCE8] sm:via-[#FEFCE8]/90 sm:to-[#FEFCE8]/10" />
-
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
-        <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50/80 px-3 py-1 text-[10px] font-semibold tracking-[0.22em] text-red-600 uppercase">
-            <Flame className="size-3.5" />
-            Fresh from our oven
+    <section className="relative overflow-hidden">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pt-14 pb-16 sm:px-6 sm:pt-20 lg:grid-cols-2 lg:px-8 lg:pt-24 lg:pb-24">
+        {/* Left: copy */}
+        <div className="max-w-xl">
+          <p className="inline-flex items-center gap-2 rounded-full border border-amber-950/15 bg-white/70 px-3.5 py-1.5 text-[10px] font-bold tracking-[0.22em] text-neutral-800 uppercase">
+            <Sparkles className="size-3.5 text-red-600" />
+            Fresh out of the oven
           </p>
 
-          <h1 className="mt-5 text-4xl leading-[1.05] font-semibold tracking-tight text-neutral-950 sm:text-6xl lg:text-7xl">
-            Hot, fresh &amp; at your door in{" "}
+          <h1 className="mt-6 text-5xl leading-[1.02] font-extrabold tracking-tight text-neutral-950 sm:text-6xl lg:text-7xl">
+            Pizza night,{" "}
             <span className="relative inline-block whitespace-nowrap">
-              <span className="relative z-10">30 minutes</span>
-              <span className="absolute inset-x-0 bottom-1.5 h-3 -rotate-1 rounded-full bg-yellow-300/80 sm:h-4" />
+              <span className="relative z-10">sorted.</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-[0.08em] h-[0.42em] bg-[#FCE047]"
+              />
             </span>
-            .
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-700 sm:text-lg">
-            Hand-tossed dough, real mozzarella and generous toppings, baked to
-            order and delivered hot. Free delivery on orders over $30.
+          <p className="mt-6 max-w-md text-base leading-relaxed text-stone-600 sm:text-lg">
+            Hand-stretched dough, slow-risen for 48 hours, topped generously
+            and baked fresh. Delivered hot to your door in 30 minutes.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/shop"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-12 rounded-full bg-red-600 px-6 text-white shadow-lg shadow-red-600/20 hover:bg-red-700"
-              )}
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-neutral-950 px-6 text-sm font-semibold text-white shadow-lg shadow-neutral-950/20 transition-colors hover:bg-neutral-800 focus-visible:ring-2 focus-visible:ring-amber-400/70 focus-visible:outline-none"
             >
               Order now
               <ArrowRight className="size-4" />
             </Link>
             <Link
-              href="#menu"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "h-12 rounded-full border-amber-950/15 bg-white/80 px-6 text-neutral-900 hover:bg-white"
-              )}
+              href="#hot-picks"
+              className="inline-flex h-12 items-center rounded-full border border-amber-950/10 bg-white px-6 text-sm font-semibold text-neutral-900 shadow-sm transition-colors hover:bg-amber-50 focus-visible:ring-2 focus-visible:ring-amber-400/70 focus-visible:outline-none"
             >
-              Explore menu
+              Best sellers
             </Link>
           </div>
 
-          <dl className="mt-9 grid max-w-lg grid-cols-3 gap-3">
-            {stats.map(({ icon: Icon, value, label }) => (
-              <div
-                key={label}
-                className="rounded-2xl border border-amber-950/10 bg-white/70 px-3 py-3 backdrop-blur-sm"
-              >
-                <Icon className="size-4 text-red-600" />
-                <dt className="mt-2 text-sm font-semibold text-neutral-950">
-                  {value}
+          <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-amber-950/10 pt-7">
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col">
+                <dd className="order-1 text-xl font-extrabold text-neutral-950 sm:text-2xl">
+                  {stat.value}
+                </dd>
+                <dt className="order-2 mt-1 text-xs text-stone-500">
+                  {stat.label}
                 </dt>
-                <dd className="text-[11px] text-neutral-500">{label}</dd>
               </div>
             ))}
           </dl>
+        </div>
+
+        {/* Right: yellow circle + mascot + floating badges */}
+        <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+          <div className="animate-float-slow relative aspect-square rounded-full bg-[#FCE047] shadow-[0_35px_80px_-30px_rgba(234,179,8,0.55)]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-4 rounded-full border-2 border-dashed border-neutral-950/20"
+            />
+            <div className="absolute inset-0 grid place-items-center px-10">
+              <Image
+                src="/logo.png"
+                alt="PizzaHub mascot"
+                width={704}
+                height={280}
+                priority
+                className="h-auto w-full max-w-sm"
+              />
+            </div>
+          </div>
+
+          <div className="absolute top-6 -left-2 flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-neutral-900 shadow-lg shadow-amber-950/10 sm:-left-6">
+            <span aria-hidden="true" className="text-base">
+              🍕
+            </span>
+            Pepperoni Feast
+          </div>
+
+          <div className="absolute bottom-10 -left-2 flex items-center gap-1.5 rounded-full bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white shadow-lg sm:-left-8">
+            <Star className="size-4 fill-[#FCE047] text-[#FCE047]" />
+            4.9 · 2.4k reviews
+          </div>
+
+          <div className="absolute -right-2 bottom-20 flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-neutral-900 shadow-lg shadow-amber-950/10 sm:-right-4">
+            <span aria-hidden="true" className="text-base">
+              🥤
+            </span>
+            Ice-cold cola
+          </div>
         </div>
       </div>
     </section>

@@ -1,7 +1,11 @@
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
+import { BottomBanner } from "@/components/home/BottomBanner"
+import { CategoryTiles } from "@/components/home/CategoryTiles"
+import { FeaturesStrip } from "@/components/home/FeaturesStrip"
 import { Hero } from "@/components/home/Hero"
+import { PromoBanner } from "@/components/home/PromoBanner"
 import { MenuShowcase } from "@/components/menu/MenuShowcase"
 
 export default function Page() {
@@ -9,37 +13,43 @@ export default function Page() {
     <>
       <Hero />
 
-      <section
-        id="menu"
-        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
-      >
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-[10px] font-medium tracking-[0.22em] text-red-600 uppercase">
-              Demo menu
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl">
-              Pizzas, drinks &amp; sides
-            </h2>
-            <p className="mt-2 max-w-xl text-neutral-600">
-              Five of each, served from the demo menu API and reused across the
-              shop.
-            </p>
+      <div className="mx-auto max-w-7xl space-y-16 px-4 pb-20 sm:px-6 sm:space-y-20 lg:px-8">
+        <PromoBanner />
+
+        <CategoryTiles />
+
+        <section id="hot-picks" aria-labelledby="hot-picks-heading" className="scroll-mt-28">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] font-bold tracking-[0.24em] text-stone-500 uppercase">
+                Crowd favourites
+              </p>
+              <h2
+                id="hot-picks-heading"
+                className="mt-2 text-3xl font-extrabold tracking-tight text-neutral-950 sm:text-4xl"
+              >
+                Hot picks from the oven
+              </h2>
+            </div>
+
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-950 transition-colors hover:text-red-600"
+            >
+              View full menu
+              <ArrowRight className="size-4" />
+            </Link>
           </div>
 
-          <Link
-            href="/shop"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-neutral-950 underline underline-offset-4 transition-colors hover:text-red-600"
-          >
-            View full menu
-            <ArrowUpRight className="size-4" />
-          </Link>
-        </div>
+          <div className="mt-8">
+            <MenuShowcase hotPicks />
+          </div>
+        </section>
 
-        <div className="mt-10">
-          <MenuShowcase />
-        </div>
-      </section>
+        <FeaturesStrip />
+
+        <BottomBanner />
+      </div>
     </>
   )
 }

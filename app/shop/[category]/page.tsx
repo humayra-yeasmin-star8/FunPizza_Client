@@ -5,26 +5,32 @@ import type { MenuCategory } from "@/lib/menu"
 
 const categories: Record<
   string,
-  { title: string; category?: MenuCategory; blurb: string }
+  {
+    title: string
+    category?: MenuCategory
+    bestSellersOnly?: boolean
+    blurb: string
+  }
 > = {
   "all-pizzas": {
     title: "All Pizzas",
     category: "pizzas",
-    blurb: "Five hand-tossed favourites, baked to order.",
+    blurb: "Stone baked, 48-hour dough, baked to order.",
   },
   "best-sellers": {
     title: "Best Sellers",
-    blurb: "The demo menu favourites everyone keeps coming back for.",
+    bestSellersOnly: true,
+    blurb: "The menu favourites everyone keeps coming back for.",
   },
   drinks: {
     title: "Drinks",
     category: "drinks",
-    blurb: "Five cold drinks to round off your order.",
+    blurb: "Ice-cold cans & fresh juice to round off your order.",
   },
   sides: {
     title: "Sides",
     category: "sides",
-    blurb: "Five sides made for sharing — or not.",
+    blurb: "Garlic bread, wings & more — made for sharing, or not.",
   },
 }
 
@@ -51,7 +57,11 @@ export default async function ShopCategoryPage({
       <p className="max-w-xl text-neutral-600">{entry.blurb}</p>
 
       <div className="mt-8">
-        <MenuShowcase category={entry.category} flat />
+        <MenuShowcase
+          category={entry.category}
+          bestSellersOnly={entry.bestSellersOnly}
+          flat
+        />
       </div>
     </section>
   )

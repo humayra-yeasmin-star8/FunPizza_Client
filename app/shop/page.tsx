@@ -18,8 +18,8 @@ export default async function ShopPage({
       </h1>
       <p className="max-w-xl text-neutral-600">
         {query
-          ? "Showing demo menu matches for your search."
-          : "Browse the demo menu below — five pizzas, five drinks and five sides."}
+          ? "Showing menu matches for your search."
+          : "Browse pizzas, drinks and sides — straight from the kitchen (and the backend)."}
       </p>
 
       <div className="mt-8">

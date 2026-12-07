@@ -116,6 +116,18 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Gentle float used by the hero circle and card emoji fallbacks */
+@keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .animate-float-slow {
+        animation: float-slow 5s ease-in-out infinite;
+    }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

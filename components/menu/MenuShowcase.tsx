@@ -3,19 +3,23 @@
 import Link from "next/link"
 import { ArrowUpRight, RefreshCw } from "lucide-react"
 
+import { useMenu } from "@/hooks/useMenu"
 import { MenuCard } from "@/components/menu/MenuCard"
 import {
   menuCategoryMeta,
   menuCategoryOrder,
   type MenuCategory,
 } from "@/lib/menu"
-import { useMenuItems } from "@/lib/use-menu-items"
 import { cn } from "@/lib/utils"
 
 type MenuShowcaseProps = {
   category?: MenuCategory
   query?: string
   flat?: boolean
+  /** Homepage "Hot picks" mode: best sellers first, 4-up grid. */
+  hotPicks?: boolean
+  /** Only show items the backend flagged as best sellers. */
+  bestSellersOnly?: boolean
   className?: string
 }
 
@@ -23,18 +27,23 @@ export function MenuShowcase({
   category,
   query,
   flat = false,
+  hotPicks = false,
+  bestSellersOnly = false,
   className,
 }: MenuShowcaseProps) {
-  const { items, loading, error, reload } = useMenuItems()
+  // Data comes from the backend (MongoDB via /api/menu, or NEXT_PUBLIC_API_URL).
+  const { items, loading, error, reload } = useMenu(category ?? "all")
   const normalizedQuery = query?.trim().toLowerCase() ?? ""
-  const isSingleGrid = flat || Boolean(category) || Boolean(normalizedQuery)
+  const isSingleGrid =
+    hotPicks || bestSellersOnly || flat || Boolean(category) || Boolean(normalizedQuery)
 
   const filtered = items.filter((item) => {
-    if (category && item.category !== category) return false
+    if (bestSellersOnly && !item.bestSeller) return false
     if (!normalizedQuery) return true
 
     return (
       item.name.toLowerCase().includes(normalizedQuery) ||
+      item.description.toLowerCase().includes(normalizedQuery) ||
       item.category.includes(normalizedQuery) ||
       item.ingredients.some((ingredient) =>
         ingredient.toLowerCase().includes(normalizedQuery)
@@ -43,7 +52,7 @@ export function MenuShowcase({
   })
 
   if (loading) {
-    return <MenuSkeleton className={className} />
+    return <MenuSkeleton className={className} count={hotPicks ? 4 : 5} />
   }
 
   if (error) {
@@ -54,7 +63,7 @@ export function MenuShowcase({
           className
         )}
       >
-        <p>{error}</p>
+        <p>Couldn’t load the menu. {error}</p>
         <button
           type="button"
           onClick={reload}
@@ -67,31 +76,56 @@ export function MenuShowcase({
     )
   }
 
+  if (hotPicks) {
+    const flagged = filtered.filter((item) => item.bestSeller)
+    const picks = (flagged.length > 0 ? flagged : filtered).slice(0, 4)
+    const usingFallback = flagged.length === 0
+
+    if (picks.length === 0) {
+      return <MenuEmpty className={className} />
+    }
+
+    return (
+      <div
+        className={cn(
+          "grid gap-5 sm:grid-cols-2 lg:grid-cols-4",
+          className
+        )}
+      >
+        {picks.map((item) => (
+          <MenuCard
+            key={item.id}
+            item={item}
+            fallbackBestSeller={usingFallback}
+          />
+        ))}
+      </div>
+    )
+  }
+
   if (isSingleGrid) {
     if (filtered.length === 0) {
       return (
-        <p
-          className={cn(
-            "rounded-3xl border border-amber-950/10 bg-white/70 p-6 text-sm text-neutral-600",
-            className
-          )}
-        >
-          {normalizedQuery
-            ? `No demo menu items match “${query}”.`
-            : "No demo menu items are available yet."}
-        </p>
+        <MenuEmpty
+          className={className}
+          message={
+            normalizedQuery
+              ? `No menu items match “${query}”.`
+              : undefined
+          }
+        />
       )
     }
 
     return (
       <div
         className={cn(
-          "grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5",
+          "grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
           className
         )}
       >
         {filtered.map((item) => (
-          <MenuCard key={item.name} item={item} />
+          <MenuCard key={item.id} item={item} />
         ))}
       </div>
     )
@@ -128,9 +162,9 @@ export function MenuShowcase({
               </Link>
             </div>
 
-            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {categoryItems.map((item) => (
-                <MenuCard key={item.name} item={item} />
+                <MenuCard key={item.id} item={item} />
               ))}
             </div>
           </section>
@@ -140,9 +174,28 @@ export function MenuShowcase({
   )
 }
 
+function MenuEmpty({
+  className,
+  message = "No menu items yet. Add items to the backend’s MongoDB `menu` collection and they’ll show up here.",
+}: {
+  className?: string
+  message?: string
+}) {
+  return (
+    <p
+      className={cn(
+        "rounded-3xl border border-amber-950/10 bg-white/70 p-6 text-sm text-neutral-600",
+        className
+      )}
+    >
+      {message}
+    </p>
+  )
+}
+
 function MenuSkeleton({
   className,
-  count = 5,
+  count = 4,
 }: {
   className?: string
   count?: number
@@ -150,17 +203,18 @@ function MenuSkeleton({
   return (
     <div
       className={cn(
-        "grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5",
+        "grid gap-5 sm:grid-cols-2 lg:grid-cols-4",
         className
       )}
+      aria-label="Loading menu"
     >
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-3xl border border-amber-950/10 bg-white/60"
+          className="overflow-hidden rounded-[1.75rem] border border-amber-950/10 bg-white/60 p-2 pb-4"
         >
-          <div className="aspect-[4/3] animate-pulse bg-amber-100" />
-          <div className="space-y-2 p-4">
+          <div className="aspect-[4/3] animate-pulse rounded-[1.25rem] bg-amber-100" />
+          <div className="space-y-2 px-3 pt-4">
             <div className="h-3 w-2/3 animate-pulse rounded-full bg-amber-100" />
             <div className="h-3 w-1/2 animate-pulse rounded-full bg-amber-100" />
             <div className="h-3 w-1/3 animate-pulse rounded-full bg-amber-100" />
