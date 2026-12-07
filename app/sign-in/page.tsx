@@ -5,13 +5,13 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import {
   AlertCircle,
-  CheckCircle2,
   Eye,
   EyeOff,
   Loader2,
   LockKeyhole,
   Mail,
 } from "lucide-react"
+import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -60,8 +60,8 @@ export default function SignInPage() {
   const [password, setPassword] = React.useState("")
   const [showPassword, setShowPassword] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
-  const [success, setSuccess] = React.useState<string | null>(null)
   const [loading, setLoading] = React.useState<"email" | "google" | null>(null)
+  const welcomedBackRef = React.useRef(false)
 
   React.useEffect(() => {
     let active = true
@@ -71,6 +71,12 @@ export default function SignInPage() {
       .getSession()
       .then(({ data }) => {
         if (!active || !data?.user) return
+        if (!welcomedBackRef.current) {
+          welcomedBackRef.current = true
+          toast.success("Welcome back!", {
+            description: "You have signed in successfully.",
+          })
+        }
         const userRole = (data.user as unknown as { role?: string }).role
         router.replace(roleDestination(userRole))
       })
@@ -86,7 +92,6 @@ export default function SignInPage() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError(null)
-    setSuccess(null)
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError("Please enter a valid email address.")
@@ -117,9 +122,8 @@ export default function SignInPage() {
         return
       }
 
-      let userRole = (
-        data?.user as unknown as { role?: string } | undefined
-      )?.role
+      let userRole = (data?.user as unknown as { role?: string } | undefined)
+        ?.role
 
       if (!userRole) {
         // look api - read the role from the backend session after login
@@ -128,7 +132,9 @@ export default function SignInPage() {
           ?.role
       }
 
-      setSuccess("Signed in successfully. Redirecting you now...")
+      toast.success("Welcome back!", {
+        description: "You have signed in successfully.",
+      })
       window.setTimeout(() => {
         router.push(roleDestination(userRole))
         router.refresh()
@@ -141,7 +147,6 @@ export default function SignInPage() {
 
   async function handleGoogleSignIn() {
     setError(null)
-    setSuccess(null)
     setLoading("google")
 
     try {
@@ -214,16 +219,6 @@ export default function SignInPage() {
               </div>
             )}
 
-            {success && (
-              <div
-                role="status"
-                className="flex items-start gap-2 rounded-xl border border-green-200 bg-green-50 px-3 py-2.5 text-sm text-green-700"
-              >
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
-                <span>{success}</span>
-              </div>
-            )}
-
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <div className="space-y-1.5">
                 <label
@@ -271,7 +266,9 @@ export default function SignInPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((visible) => !visible)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                     className="absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-lg text-neutral-500 transition-colors hover:bg-amber-50 hover:text-neutral-900"
                   >
                     {showPassword ? (

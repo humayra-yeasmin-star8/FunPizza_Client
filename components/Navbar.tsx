@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -65,6 +66,7 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-40 border-b border-amber-950/5 bg-[#FEFCE8]/85 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-2 sm:h-[4.5rem] sm:px-6 lg:px-8">
+
           {/* Left: menu + primary navigation */}
           <div className="flex items-center">
             <div className="hidden items-center gap-0.5 rounded-full border border-amber-950/10 bg-white/55 p-1.5 shadow-sm backdrop-blur-md md:flex">
@@ -77,13 +79,17 @@ export default function Navbar() {
               >
                 <MenuIcon />
               </Button>
+
               <Link href="/" className={navLinkClass}>
                 Home
               </Link>
+
               <ShopMenu />
+
               <Link href="/collections" className={navLinkClass}>
                 Collections
               </Link>
+
               <Link href="/contact" className={navLinkClass}>
                 Contact
               </Link>
@@ -127,7 +133,9 @@ export default function Navbar() {
             >
               <Search />
             </Button>
+
             <AccountMenu />
+
             <Button
               variant="ghost"
               size="icon"
@@ -158,6 +166,7 @@ function ShopMenu() {
           </button>
         }
       />
+
       <DropdownMenuContent
         align="start"
         sideOffset={12}
@@ -167,6 +176,7 @@ function ShopMenu() {
           <DropdownMenuLabel className="px-2 py-1.5 text-[10px] tracking-[0.18em] uppercase">
             Shop by category
           </DropdownMenuLabel>
+
           {shopCategories.map((category) => (
             <DropdownMenuItem
               key={category.href}
@@ -184,13 +194,25 @@ function ShopMenu() {
 
 function AccountMenu() {
   const router = useRouter()
+
+  // Get the current authentication session.
   const { data: session, isPending } = authClient.useSession()
+
   const [signingOut, setSigningOut] = React.useState(false)
 
   const user = session?.user
-  const role = (user as { role?: string } | undefined)?.role?.toLowerCase()
+
+  const role = (
+    user as { role?: string } | undefined
+  )?.role?.toLowerCase()
+
   const RoleIcon =
-    role === "vendor" ? Store : role === "admin" ? ShieldCheck : UserRound
+    role === "vendor"
+      ? Store
+      : role === "admin"
+        ? ShieldCheck
+        : UserRound
+
   const roleLabel =
     role === "vendor"
       ? "Vendor account"
@@ -198,13 +220,24 @@ function AccountMenu() {
         ? "Admin account"
         : "Customer account"
 
+  // Sign out using Better Auth.
   async function handleSignOut() {
+    if (signingOut) return
+
     setSigningOut(true)
 
     try {
-      await authClient.signOut()
+      const { error } = await authClient.signOut()
+
+      if (error) {
+        throw error
+      }
+
+      // Redirect to homepage after successful sign-out.
+      router.replace("/")
       router.refresh()
-    } finally {
+    } catch (error) {
+      console.error("Sign-out failed:", error)
       setSigningOut(false)
     }
   }
@@ -223,6 +256,7 @@ function AccountMenu() {
       >
         <RoleIcon />
       </DropdownMenuTrigger>
+
       <DropdownMenuContent
         align="end"
         sideOffset={12}
@@ -237,19 +271,25 @@ function AccountMenu() {
             <DropdownMenuLabel className="px-2 py-1.5 text-[10px] tracking-[0.18em] uppercase">
               {roleLabel}
             </DropdownMenuLabel>
+
             <div className="flex items-center gap-2.5 px-3 pb-2">
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-amber-100 text-neutral-800 ring-1 ring-amber-950/10">
                 <RoleIcon className="size-4" />
               </span>
+
               <div className="min-w-0">
                 {user.name && (
                   <p className="truncate text-sm font-medium text-neutral-900">
                     {user.name}
                   </p>
                 )}
-                <p className="truncate text-xs text-neutral-500">{user.email}</p>
+
+                <p className="truncate text-xs text-neutral-500">
+                  {user.email}
+                </p>
               </div>
             </div>
+
             <DropdownMenuItem
               onClick={handleSignOut}
               disabled={signingOut}
@@ -264,6 +304,7 @@ function AccountMenu() {
             <DropdownMenuLabel className="px-2 py-1.5 text-[10px] tracking-[0.18em] uppercase">
               My account
             </DropdownMenuLabel>
+
             <DropdownMenuItem
               render={<Link href="/sign-up" />}
               className="cursor-pointer rounded-xl px-3 py-2.5 text-sm font-medium focus:bg-amber-100 focus:text-neutral-950"
@@ -271,7 +312,9 @@ function AccountMenu() {
               <UserPlus />
               Sign up
             </DropdownMenuItem>
+
             <DropdownMenuSeparator className="bg-amber-950/10" />
+
             <DropdownMenuItem
               render={<Link href="/sign-in" />}
               className="cursor-pointer rounded-xl px-3 py-2.5 text-xs focus:bg-amber-100 focus:text-neutral-950"
@@ -307,6 +350,7 @@ function MenuSheet({
             <SheetTitle className="text-2xl font-semibold tracking-tight text-neutral-950">
               Menu
             </SheetTitle>
+
             <SheetClose
               render={
                 <Button
@@ -320,6 +364,7 @@ function MenuSheet({
               <X />
             </SheetClose>
           </div>
+
           <SheetDescription className="sr-only">
             Browse PizzaHub pages and shop categories.
           </SheetDescription>
@@ -337,11 +382,13 @@ function MenuSheet({
               <AccordionItem value="shop" className="border-0">
                 <AccordionTrigger className="py-4 text-lg font-medium text-neutral-900 hover:no-underline [&>svg]:hidden!">
                   Shop
+
                   <span className="ml-auto grid size-7 place-items-center rounded-full border border-amber-950/15 text-neutral-700">
                     <Plus className="size-4 group-aria-expanded/accordion-trigger:hidden" />
                     <Minus className="hidden size-4 group-aria-expanded/accordion-trigger:block" />
                   </span>
                 </AccordionTrigger>
+
                 <AccordionContent className="pb-3 [&_a]:no-underline">
                   <div className="flex flex-col gap-0.5">
                     {shopCategories.map((category) => (
@@ -366,6 +413,7 @@ function MenuSheet({
             >
               Collections
             </Link>
+
             <Link
               href="/contact"
               onClick={() => onOpenChange(false)}
@@ -379,6 +427,7 @@ function MenuSheet({
             <p className="text-sm text-neutral-600">
               Free delivery on orders over $100.
             </p>
+
             <p className="mt-1 text-[10px] tracking-[0.24em] text-neutral-500 uppercase">
               PizzaHub
             </p>
@@ -401,9 +450,16 @@ function SearchSheet({
 
   function handleSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
+
     const nextQuery = query.trim()
+
     onOpenChange(false)
-    router.push(nextQuery ? `/shop?q=${encodeURIComponent(nextQuery)}` : "/shop")
+
+    router.push(
+      nextQuery
+        ? `/shop?q=${encodeURIComponent(nextQuery)}`
+        : "/shop"
+    )
   }
 
   return (
@@ -418,6 +474,7 @@ function SearchSheet({
             <SheetTitle className="text-xl font-semibold text-neutral-950">
               Search PizzaHub
             </SheetTitle>
+
             <SheetClose
               render={
                 <Button
@@ -431,13 +488,18 @@ function SearchSheet({
               <X />
             </SheetClose>
           </div>
+
           <SheetDescription className="sr-only">
             Search across every pizza, drink and side on PizzaHub.
           </SheetDescription>
 
-          <form onSubmit={handleSearch} className="mt-4 flex items-center gap-2">
+          <form
+            onSubmit={handleSearch}
+            className="mt-4 flex items-center gap-2"
+          >
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-neutral-500" />
+
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -446,6 +508,7 @@ function SearchSheet({
                 className="h-12 rounded-full border-amber-950/10 bg-white pl-11 text-base shadow-sm focus-visible:ring-amber-400/40"
               />
             </div>
+
             <Button
               type="submit"
               size="lg"
@@ -459,6 +522,7 @@ function SearchSheet({
             <span className="text-[10px] tracking-[0.18em] text-neutral-500 uppercase">
               Popular
             </span>
+
             {shopCategories.map((category) => (
               <SheetClose
                 key={category.href}
@@ -495,6 +559,7 @@ function CartSheet({
             <SheetTitle className="text-2xl font-semibold tracking-tight text-neutral-950">
               Your Cart
             </SheetTitle>
+
             <SheetClose
               render={
                 <Button
@@ -508,18 +573,27 @@ function CartSheet({
               <X />
             </SheetClose>
           </div>
+
           <SheetDescription className="sr-only">
             Items in your shopping cart.
           </SheetDescription>
 
           <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-10 text-center">
             <div className="relative grid size-24 place-items-center rounded-full bg-amber-100/80">
-              <ShoppingBag className="size-11 text-neutral-800" strokeWidth={1.5} />
+              <ShoppingBag
+                className="size-11 text-neutral-800"
+                strokeWidth={1.5}
+              />
+
               <span className="absolute -right-1 -bottom-1 grid size-8 place-items-center rounded-full bg-[#FEFCE8] text-neutral-800 ring-1 ring-amber-950/10">
                 <X className="size-4" />
               </span>
             </div>
-            <p className="text-xl text-neutral-700">Your cart is empty</p>
+
+            <p className="text-xl text-neutral-700">
+              Your cart is empty
+            </p>
+
             <SheetClose
               nativeButton={false}
               render={

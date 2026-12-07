@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation"
 import {
   AlertCircle,
   Check,
-  CheckCircle2,
   Eye,
   EyeOff,
   Loader2,
@@ -15,6 +14,7 @@ import {
   Store,
   UserRound,
 } from "lucide-react"
+import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -93,8 +93,8 @@ export default function SignUpPage() {
   const [showPassword, setShowPassword] = React.useState(false)
   const [role, setRole] = React.useState<AccountRole>("customer")
   const [error, setError] = React.useState<string | null>(null)
-  const [success, setSuccess] = React.useState<string | null>(null)
   const [loading, setLoading] = React.useState<"email" | "google" | null>(null)
+  const welcomedRef = React.useRef(false)
 
   const initials = getInitials(fullName)
 
@@ -106,6 +106,12 @@ export default function SignUpPage() {
       .getSession()
       .then(({ data }) => {
         if (!active || !data?.user) return
+        if (!welcomedRef.current) {
+          welcomedRef.current = true
+          toast.success("Successfully signed up!", {
+            description: "Welcome to PizzaHub. Your account is ready.",
+          })
+        }
         const userRole = (data.user as unknown as { role?: string }).role
         router.replace(roleDestination(userRole))
       })
@@ -135,7 +141,6 @@ export default function SignUpPage() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError(null)
-    setSuccess(null)
 
     const validationError = validateForm()
     if (validationError) {
@@ -158,7 +163,8 @@ export default function SignUpPage() {
         // profile photo returned by Google.
       } as Parameters<typeof authClient.signUp.email>[0]
 
-      const { data, error: signUpError } = await authClient.signUp.email(payload)
+      const { data, error: signUpError } =
+        await authClient.signUp.email(payload)
 
       if (signUpError) {
         setError(
@@ -172,7 +178,9 @@ export default function SignUpPage() {
       const userRole =
         (data?.user as unknown as { role?: string } | undefined)?.role ?? role
 
-      setSuccess("Account created successfully. Redirecting you now...")
+      toast.success("Successfully signed up!", {
+        description: "Welcome to PizzaHub. Your account is ready.",
+      })
       window.setTimeout(() => {
         router.push(roleDestination(userRole))
         router.refresh()
@@ -185,7 +193,6 @@ export default function SignUpPage() {
 
   async function handleGoogleSignUp() {
     setError(null)
-    setSuccess(null)
     setLoading("google")
 
     try {
@@ -258,19 +265,7 @@ export default function SignUpPage() {
               </div>
             )}
 
-            {success && (
-              <div
-                role="status"
-                className="flex items-start gap-2 rounded-xl border border-green-200 bg-green-50 px-3 py-2.5 text-sm text-green-700"
-              >
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
-                <span>{success}</span>
-              </div>
-            )}
-
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-            
-
               <div className="space-y-1.5">
                 <label
                   htmlFor="fullName"
@@ -336,7 +331,9 @@ export default function SignUpPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((visible) => !visible)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                     className="absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-lg text-neutral-500 transition-colors hover:bg-amber-50 hover:text-neutral-900"
                   >
                     {showPassword ? (
