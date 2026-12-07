@@ -80,7 +80,7 @@ export const sampleMenuItems: MenuItem[] = [
       "Truffle oil drizzle",
     ],
     image:
-      "https://images.unsplash.com/photo-1593560708920-61081802d45a?auto=format&fit=crop&w=800&q=80",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvAN9Z7xMwxYSp2W7hQYwwvZrPoLgH87Pm4oumaxY4hA&s=10",
     createdAt,
   },
   {
@@ -161,7 +161,7 @@ export const sampleMenuItems: MenuItem[] = [
       "Marinara dip",
     ],
     image:
-      "https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=800&q=80",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCArV-rFIu3uhS2lPjzExEnH6_kGV9csn0uTX-mEw0xw&s=10",
     createdAt,
   },
   {
