@@ -2,11 +2,16 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: var(--font-sans);
+    --color-brand: var(--brand);
+    --color-brand-deep: var(--brand-deep);
+    --color-brand-red: var(--brand-red);
+    --color-cream: var(--cream);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,82 +53,119 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    /* PizzaHub brand — light yellow everywhere */
+    --background: #fff8e1;
+    --foreground: #241a10;
+    --card: #fffdf4;
+    --card-foreground: #241a10;
+    --popover: #fffdf4;
+    --popover-foreground: #241a10;
+    --primary: #241a10;
+    --primary-foreground: #fff8e1;
+    --secondary: #ffeaa0;
+    --secondary-foreground: #3a2a12;
+    --muted: #fdf0c8;
+    --muted-foreground: #7a6647;
+    --accent: #ffdb49;
+    --accent-foreground: #2a1c08;
+    --destructive: #dc2626;
+    --border: #f0dfae;
+    --input: #ecd9a2;
+    --ring: #e5b93a;
+    --brand: #ffdb49;
+    --brand-deep: #f2c112;
+    --brand-red: #e11d2e;
+    --cream: #fffdf4;
+    --chart-1: #ffdb49;
+    --chart-2: #e11d2e;
+    --chart-3: #f59e0b;
+    --chart-4: #7a6647;
+    --chart-5: #241a10;
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar: #fff4cf;
+    --sidebar-foreground: #241a10;
+    --sidebar-primary: #241a10;
+    --sidebar-primary-foreground: #fff8e1;
+    --sidebar-accent: #ffeaa0;
+    --sidebar-accent-foreground: #241a10;
+    --sidebar-border: #f0dfae;
+    --sidebar-ring: #e5b93a;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: #1c150c;
+    --foreground: #fff8e1;
+    --card: #251c11;
+    --card-foreground: #fff8e1;
+    --popover: #251c11;
+    --popover-foreground: #fff8e1;
+    --primary: #ffdb49;
+    --primary-foreground: #241a10;
+    --secondary: #33270f;
+    --secondary-foreground: #fff8e1;
+    --muted: #2c2113;
+    --muted-foreground: #cbb98f;
+    --accent: #3a2c12;
+    --accent-foreground: #fff8e1;
+    --destructive: #f87171;
+    --border: #3b2d17;
+    --input: #443519;
+    --ring: #e5b93a;
+    --brand: #ffdb49;
+    --brand-deep: #f2c112;
+    --brand-red: #f87171;
+    --cream: #251c11;
+    --chart-1: #ffdb49;
+    --chart-2: #f87171;
+    --chart-3: #f59e0b;
+    --chart-4: #cbb98f;
+    --chart-5: #fff8e1;
+    --sidebar: #251c11;
+    --sidebar-foreground: #fff8e1;
+    --sidebar-primary: #ffdb49;
+    --sidebar-primary-foreground: #241a10;
+    --sidebar-accent: #33270f;
+    --sidebar-accent-foreground: #fff8e1;
+    --sidebar-border: #3b2d17;
+    --sidebar-ring: #e5b93a;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
     }
-  body {
-    @apply bg-background text-foreground;
-    }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
     }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(1100px 620px at 85% -12%, color-mix(in srgb, var(--brand) 34%, transparent), transparent 65%),
+      radial-gradient(900px 520px at -12% 18%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 60%);
+    background-attachment: fixed;
+    }
+  ::selection {
+    background-color: var(--brand);
+    color: var(--foreground);
+    }
+}
+
+@utility glass-pill {
+  background-color: color-mix(in srgb, var(--card) 62%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--foreground) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--foreground) 7%, transparent);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes pizzahub-pop {
+  0% { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }
