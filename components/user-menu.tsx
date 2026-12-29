@@ -68,7 +68,8 @@ export function UserMenu() {
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuLabel className="px-2 pt-1">
-                Signed in
+                Signed in as{" "}
+                <span className="capitalize">{user.role ?? "customer"}</span>
               </DropdownMenuLabel>
               <DropdownMenuItem
                 variant="destructive"

@@ -4,9 +4,10 @@ import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowRight, Loader2 } from "lucide-react"
+import { ArrowRight, Loader2, Pizza, Store } from "lucide-react"
 
 import { signIn, signUp } from "@/lib/auth-client"
+import { isSignUpRole } from "@/lib/roles"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -16,6 +17,11 @@ type AuthFormProps = {
   mode: "sign-in" | "sign-up"
   googleEnabled?: boolean
 }
+
+const roleOptions = [
+  { value: "customer", label: "Customer", hint: "Order pizza", icon: Pizza },
+  { value: "vendor", label: "Vendor", hint: "Sell pizza", icon: Store },
+] as const
 
 function GoogleIcon() {
   return (
@@ -55,10 +61,12 @@ export function AuthForm({ mode, googleEnabled = false }: AuthFormProps) {
     const email = String(formData.get("email") ?? "")
     const password = String(formData.get("password") ?? "")
     const name = String(formData.get("name") ?? "")
+    const chosenRole = formData.get("role")
+    const role = isSignUpRole(chosenRole) ? chosenRole : "customer"
 
     try {
       const result = isSignUp
-        ? await signUp.email({ email, password, name })
+        ? await signUp.email({ email, password, name, role })
         : await signIn.email({ email, password })
 
       if (result.error) {
@@ -133,6 +141,39 @@ export function AuthForm({ mode, googleEnabled = false }: AuthFormProps) {
           onSubmit={handleSubmit}
           className={googleEnabled ? "space-y-4" : "mt-6 space-y-4"}
         >
+          {isSignUp ? (
+            <fieldset className="space-y-2">
+              <legend className="text-sm leading-none font-medium">
+                I want to join as a
+              </legend>
+              <div className="grid grid-cols-2 gap-3">
+                {roleOptions.map((option) => (
+                  <label
+                    key={option.value}
+                    className="flex cursor-pointer items-center gap-3 rounded-xl border border-input bg-background/60 p-3 transition-colors has-checked:border-brand-deep has-checked:bg-brand/40 has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+                  >
+                    <input
+                      type="radio"
+                      name="role"
+                      value={option.value}
+                      defaultChecked={option.value === "customer"}
+                      className="sr-only"
+                    />
+                    <option.icon className="size-5" strokeWidth={1.8} />
+                    <span>
+                      <span className="block text-sm font-semibold">
+                        {option.label}
+                      </span>
+                      <span className="block text-xs text-muted-foreground">
+                        {option.hint}
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+
           {isSignUp ? (
             <div className="space-y-2">
               <Label htmlFor="name">Full name</Label>

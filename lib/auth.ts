@@ -1,6 +1,10 @@
 import { betterAuth } from "better-auth"
+import { APIError } from "better-auth/api"
+import { jwt } from "better-auth/plugins"
 import { MongoClient } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
+
+import { isSignUpRole } from "@/lib/roles"
 
 const client = new MongoClient(process.env.BETTER_AUTH_DB_URL as string)
 const db = client.db("pizzahub")
@@ -24,4 +28,53 @@ export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client,
   }),
+  user: {
+    additionalFields: {
+      role: {
+        type: ["customer", "vendor", "admin"],
+        required: false,
+        defaultValue: "customer",
+      },
+      isBlocked: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        // Can't be set through sign-up or profile updates.
+        input: false,
+      },
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        // Stops anyone from signing up as an admin.
+        before: async (user) => {
+          if (user.role !== undefined && !isSignUpRole(user.role)) {
+            throw new APIError("BAD_REQUEST", {
+              message: "Please choose customer or vendor",
+            })
+          }
+        },
+      },
+      update: {
+        // The role is fixed at sign-up; users can't change their own.
+        before: async (data) => {
+          if ("role" in data && data.role !== undefined) {
+            throw new APIError("FORBIDDEN", {
+              message: "Your role can't be changed",
+            })
+          }
+        },
+      },
+    },
+  },
+  plugins: [
+    // Signs the tokens the server checks (GET /api/auth/token) and publishes
+    // the public keys for them (GET /api/auth/jwks).
+    jwt({
+      // The server looks the user up by ID, so keep personal details out.
+      jwt: { definePayload: () => ({}) },
+      disableSettingJwtHeader: true,
+    }),
+  ],
 })

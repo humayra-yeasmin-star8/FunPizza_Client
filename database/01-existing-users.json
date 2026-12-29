@@ -1,0 +1,5 @@
+{
+  "collection": "user",
+  "filter": { "role": { "$exists": false } },
+  "update": { "$set": { "role": "customer", "isBlocked": false } }
+}
