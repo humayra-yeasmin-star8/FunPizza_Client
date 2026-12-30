@@ -7,11 +7,21 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
+const CONTACT_EMAIL = "hello@pizzahub.com"
+
+/** Writes the message in the visitor's own email app, ready to send. */
 export function ContactForm() {
   const [sent, setSent] = React.useState(false)
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const query = new URLSearchParams({
+      subject: String(form.get("subject")) || "Message for PizzaHub",
+      body: `${form.get("message")}\n\n${form.get("name")}\n${form.get("email")}`,
+    })
+    // Mail apps show a "+" as it is, so spaces need to be "%20".
+    window.location.href = `mailto:${CONTACT_EMAIL}?${query.toString().replace(/\+/g, "%20")}`
     setSent(true)
   }
 
@@ -22,10 +32,10 @@ export function ContactForm() {
           <Check className="size-6" strokeWidth={2.5} />
         </span>
         <div>
-          <p className="text-xl font-bold">Message sent</p>
+          <p className="text-xl font-bold">Almost there</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Thanks for reaching out — we&apos;ll get back to you within one
-            working day.
+            Your message is ready in your email app. Press send there. If
+            nothing opened, write to {CONTACT_EMAIL}.
           </p>
         </div>
         <Button
@@ -33,7 +43,7 @@ export function ContactForm() {
           className="rounded-full"
           onClick={() => setSent(false)}
         >
-          Send another message
+          Write another message
         </Button>
       </div>
     )
@@ -95,7 +105,7 @@ export function ContactForm() {
         size="lg"
         className="h-12 w-full gap-2 rounded-full text-base"
       >
-        Send message
+        Write email
         <Send className="size-4" />
       </Button>
     </form>
