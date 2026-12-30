@@ -32,6 +32,8 @@ export const auth = betterAuth({
     client,
   }),
   user: {
+    // The collection's name. The Express server reads the same one.
+    modelName: "users",
     additionalFields: {
       role: {
         type: ["customer", "vendor", "admin"],
