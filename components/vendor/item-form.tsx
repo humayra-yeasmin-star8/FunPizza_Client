@@ -7,13 +7,12 @@ import { toast } from "sonner"
 
 import { apiFetch } from "@/lib/api"
 import { categoryOptions } from "@/lib/menu-data"
-import { badPhotoMessage, isPhoto } from "@/lib/photo"
 import { cn } from "@/lib/utils"
 import type { VendorMenuItem } from "@/lib/vendor"
-import { ProductImage } from "@/components/product-image"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { PhotoPicker } from "@/components/vendor/photo-picker"
 
 const listPath = "/dashboard/vendor/menu"
 
@@ -32,32 +31,32 @@ export function ItemForm({ item, locations }: ItemFormProps) {
   const router = useRouter()
   const [saving, setSaving] = React.useState(false)
   const [error, setError] = React.useState("")
-  const [preview, setPreview] = React.useState(item?.image ?? "")
+  const [images, setImages] = React.useState(item?.images ?? [])
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    const image = String(form.get("image")).trim()
+    if (images.length === 0) {
+      const message = "Add at least one photo of the item"
+      setError(message)
+      toast.error(message)
+      return
+    }
     setSaving(true)
     setError("")
     try {
-      if (image !== item?.image && !(await isPhoto(image))) {
-        setError(badPhotoMessage)
-        setSaving(false)
-        return
-      }
       const result = await apiFetch<{ message: string }>(
         item ? `/api/vendor/menu/${item.id}` : "/api/vendor/menu",
         {
           method: item ? "PUT" : "POST",
           body: JSON.stringify({
-            name: form.get("name"),
+            itemName: form.get("name"),
             category: form.get("category"),
             description: form.get("description"),
             price: Number(form.get("price")),
             location: form.get("location"),
             ingredients: String(form.get("ingredients")).split(","),
-            image,
+            images,
           }),
         }
       )
@@ -175,43 +174,7 @@ export function ItemForm({ item, locations }: ItemFormProps) {
         />
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="image">Item image URL</Label>
-        <div className="flex flex-wrap items-center gap-4">
-          {preview ? (
-            <ProductImage
-              product={{
-                name: "Item photo",
-                image: preview,
-                category: item?.category ?? "pizzas",
-              }}
-              className="aspect-[4/3] w-36 rounded-2xl text-4xl"
-            />
-          ) : null}
-          <div className="min-w-0 flex-1 basis-56 space-y-1.5">
-            <Input
-              id="image"
-              name="image"
-              type="url"
-              required
-              maxLength={2000}
-              pattern="https://.+"
-              title="A link that starts with https://"
-              placeholder="https://example.com/pizza.jpg"
-              defaultValue={item?.image ?? ""}
-              onChange={(event) => {
-                const { value, validity } = event.target
-                setPreview(validity.valid ? value.trim() : "")
-              }}
-              aria-describedby="image-help"
-              className={controlClass}
-            />
-            <p id="image-help" className="text-xs text-muted-foreground">
-              Paste a direct link to the photo. It must start with https://
-            </p>
-          </div>
-        </div>
-      </div>
+      <PhotoPicker images={images} onChange={setImages} />
 
       {error ? (
         <p
