@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { toast } from "sonner"
 
 import { products } from "@/lib/menu-data"
 
@@ -28,7 +29,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setOpen] = React.useState(false)
 
   const addItem = React.useCallback((id: string, quantity = 1) => {
-    if (!products.some((product) => product.id === id)) return
+    const product = products.find((item) => item.id === id)
+    if (!product) return
     setLines((current) => {
       const existing = current.find((line) => line.id === id)
       if (existing) {
@@ -39,6 +41,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         )
       }
       return [...current, { id, quantity }]
+    })
+    // One toast per product, so adding it again doesn't stack up copies.
+    toast.success(`${product.name} added to your cart`, {
+      id: `cart-${id}`,
+      action: { label: "View cart", onClick: () => setOpen(true) },
     })
   }, [])
 

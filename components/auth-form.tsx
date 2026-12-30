@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ArrowRight, Loader2 } from "lucide-react"
+import { toast } from "sonner"
 
 import { signIn, signUp } from "@/lib/auth-client"
 import { isSignUpRole } from "@/lib/roles"
@@ -82,6 +83,12 @@ export function AuthForm({
         return
       }
 
+      const userName = result.data.user.name
+      toast.success(
+        isSignUp
+          ? `Welcome to PizzaHub, ${userName}!`
+          : `Welcome back, ${userName}!`
+      )
       router.push(redirectTo)
       router.refresh()
     } catch {
@@ -94,9 +101,13 @@ export function AuthForm({
   async function handleGoogle() {
     setError(null)
     try {
-      await signIn.social({ provider: "google", callbackURL: redirectTo })
+      const result = await signIn.social({
+        provider: "google",
+        callbackURL: redirectTo,
+      })
+      if (result.error) toast.error("Google sign-in is not available right now")
     } catch {
-      setError("Google sign-in is not available right now.")
+      toast.error("Google sign-in is not available right now")
     }
   }
 

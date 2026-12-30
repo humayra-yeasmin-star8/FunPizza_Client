@@ -9,6 +9,7 @@ import {
   UserPlus,
   UserRound,
 } from "lucide-react"
+import { toast } from "sonner"
 
 import { signOut, useSession } from "@/lib/auth-client"
 import { roleHome } from "@/lib/roles"
@@ -31,7 +32,12 @@ export function UserMenu() {
   const user = session?.user
 
   async function handleSignOut() {
-    await signOut()
+    const { error } = await signOut().catch(() => ({ error: true }))
+    if (error) {
+      toast.error("We couldn't sign you out. Please try again.")
+      return
+    }
+    toast.success("You're signed out")
     router.push("/")
     router.refresh()
   }

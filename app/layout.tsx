@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { CartProvider } from "@/components/cart/cart-provider"
+import { Toaster } from "@/components/ui/sonner"
 import { Navbar } from "@/app/components/navbar"
 import { Footer } from "@/app/components/footer"
 import { cn } from "@/lib/utils"
@@ -56,6 +57,7 @@ export default function RootLayout({
             <main className="min-h-[60svh]">{children}</main>
             <Footer />
           </CartProvider>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
