@@ -11,11 +11,15 @@ export const metadata: Metadata = {
 }
 
 type SignInPageProps = {
-  searchParams: Promise<{ redirect?: string | string[] }>
+  searchParams: Promise<{
+    redirect?: string | string[]
+    error?: string | string[]
+  }>
 }
 
 export default async function SignInPage({ searchParams }: SignInPageProps) {
-  const redirectTo = safeRedirect((await searchParams).redirect)
+  const { redirect: returnTo, error } = await searchParams
+  const redirectTo = safeRedirect(returnTo)
   if (await getUser()) redirect(redirectTo)
 
   return (
@@ -23,6 +27,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
       <AuthForm
         mode="sign-in"
         redirectTo={redirectTo}
+        googleError={typeof error === "string" ? error : undefined}
         googleEnabled={Boolean(
           process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
         )}

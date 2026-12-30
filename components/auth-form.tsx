@@ -8,7 +8,7 @@ import { ArrowRight, Loader2 } from "lucide-react"
 import { toast } from "sonner"
 
 import { signIn, signUp } from "@/lib/auth-client"
-import { isSignUpRole } from "@/lib/roles"
+import type { SignUpRole } from "@/lib/roles"
 import { RoleIcon } from "@/components/role-icon"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -20,12 +20,22 @@ type AuthFormProps = {
   /** Where to go afterwards. Must already be checked by `safeRedirect`. */
   redirectTo: string
   googleEnabled?: boolean
+  /** The error code Google sign-in came back with, if it failed. */
+  googleError?: string
 }
 
 const roleOptions = [
   { value: "customer", label: "Customer", hint: "Order pizza" },
   { value: "vendor", label: "Vendor", hint: "Sell pizza" },
 ] as const
+
+const googleErrors = new Map([
+  ["access_denied", "Google sign-in was cancelled."],
+  [
+    "account_not_linked",
+    "This email already has a password. Please sign in with your email and password.",
+  ],
+])
 
 function GoogleIcon() {
   return (
@@ -54,12 +64,19 @@ export function AuthForm({
   mode,
   redirectTo,
   googleEnabled = false,
+  googleError,
 }: AuthFormProps) {
   const isSignUp = mode === "sign-up"
   const otherPage = isSignUp ? "/sign-in" : "/sign-up"
   const router = useRouter()
   const [pending, setPending] = React.useState(false)
-  const [error, setError] = React.useState<string | null>(null)
+  const [role, setRole] = React.useState<SignUpRole>("customer")
+  const [error, setError] = React.useState<string | null>(
+    googleError
+      ? (googleErrors.get(googleError) ??
+          "Google sign-in didn't work. Please try again.")
+      : null
+  )
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -70,8 +87,6 @@ export function AuthForm({
     const email = String(formData.get("email") ?? "")
     const password = String(formData.get("password") ?? "")
     const name = String(formData.get("name") ?? "")
-    const chosenRole = formData.get("role")
-    const role = isSignUpRole(chosenRole) ? chosenRole : "customer"
 
     try {
       const result = isSignUp
@@ -104,6 +119,9 @@ export function AuthForm({
       const result = await signIn.social({
         provider: "google",
         callbackURL: redirectTo,
+        // Come back to this page, not Better Auth's own error page.
+        errorCallbackURL: `${isSignUp ? "/sign-up" : "/sign-in"}?redirect=${encodeURIComponent(redirectTo)}`,
+        additionalData: isSignUp ? { role } : undefined,
       })
       if (result.error) toast.error("Google sign-in is not available right now")
     } catch {
@@ -134,6 +152,40 @@ export function AuthForm({
             : "Sign in to reorder your favourites and track your delivery."}
         </p>
 
+        {isSignUp ? (
+          <fieldset className="mt-6 space-y-2">
+            <legend className="text-sm leading-none font-medium">
+              I want to join as a
+            </legend>
+            <div className="grid grid-cols-2 gap-3">
+              {roleOptions.map((option) => (
+                <label
+                  key={option.value}
+                  className="flex cursor-pointer items-center gap-3 rounded-xl border border-input bg-background/60 p-3 transition-colors has-checked:border-brand-deep has-checked:bg-brand/40 has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+                >
+                  <input
+                    type="radio"
+                    name="role"
+                    value={option.value}
+                    checked={role === option.value}
+                    onChange={() => setRole(option.value)}
+                    className="sr-only"
+                  />
+                  <RoleIcon role={option.value} className="size-5" />
+                  <span>
+                    <span className="block text-sm font-semibold">
+                      {option.label}
+                    </span>
+                    <span className="block text-xs text-muted-foreground">
+                      {option.hint}
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ) : null}
+
         {googleEnabled ? (
           <>
             <Button
@@ -160,39 +212,6 @@ export function AuthForm({
           onSubmit={handleSubmit}
           className={googleEnabled ? "space-y-4" : "mt-6 space-y-4"}
         >
-          {isSignUp ? (
-            <fieldset className="space-y-2">
-              <legend className="text-sm leading-none font-medium">
-                I want to join as a
-              </legend>
-              <div className="grid grid-cols-2 gap-3">
-                {roleOptions.map((option) => (
-                  <label
-                    key={option.value}
-                    className="flex cursor-pointer items-center gap-3 rounded-xl border border-input bg-background/60 p-3 transition-colors has-checked:border-brand-deep has-checked:bg-brand/40 has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
-                  >
-                    <input
-                      type="radio"
-                      name="role"
-                      value={option.value}
-                      defaultChecked={option.value === "customer"}
-                      className="sr-only"
-                    />
-                    <RoleIcon role={option.value} className="size-5" />
-                    <span>
-                      <span className="block text-sm font-semibold">
-                        {option.label}
-                      </span>
-                      <span className="block text-xs text-muted-foreground">
-                        {option.hint}
-                      </span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          ) : null}
-
           {isSignUp ? (
             <div className="space-y-2">
               <Label htmlFor="name">Full name</Label>

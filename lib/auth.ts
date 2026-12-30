@@ -1,5 +1,5 @@
 import { betterAuth } from "better-auth"
-import { APIError } from "better-auth/api"
+import { APIError, getOAuthState } from "better-auth/api"
 import { jwt } from "better-auth/plugins"
 import { MongoClient } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
@@ -47,8 +47,12 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        // Stops anyone from signing up as an admin.
         before: async (user) => {
+          // Google sign-up: use the role picked before leaving for Google.
+          const googleRole = (await getOAuthState())?.role
+          if (isSignUpRole(googleRole)) return { data: { role: googleRole } }
+
+          // Stops anyone from signing up as an admin.
           if (user.role !== undefined && !isSignUpRole(user.role)) {
             throw new APIError("BAD_REQUEST", {
               message: "Please choose customer or vendor",
