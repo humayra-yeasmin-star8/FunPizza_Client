@@ -3,14 +3,14 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 
 import { formatDate } from "@/lib/dashboard"
-import { formatPrice } from "@/lib/menu-data"
+import { categoryLabels, formatPrice } from "@/lib/menu-data"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
 import type { VendorMenuItem } from "@/lib/vendor"
 import { DashboardPage } from "@/components/dashboard/dashboard-page"
 import { DetailList } from "@/components/dashboard/detail-list"
 import { ItemStatus } from "@/components/dashboard/item-status"
-import { ProductImage } from "@/components/product-image"
+import { ItemGallery } from "@/components/item-gallery"
 import { ItemMissing } from "@/components/vendor/item-missing"
 import {
   AvailabilityButton,
@@ -29,7 +29,7 @@ function statusNote(item: VendorMenuItem) {
     return "An admin rejected this item, so customers can't see it. Edit it to send it for review again."
   if (item.pausedByPlan)
     return "Approved, but your plan has no room for another active item. Turn one off, or upgrade to Premium."
-  return item.isActive
+  return item.status === "approved"
     ? "Customers can see and order it."
     : "Customers can't see it until you turn it on."
 }
@@ -45,7 +45,7 @@ export default async function VendorItemPage({ params }: VendorItemPageProps) {
   if (!item) return <ItemMissing />
 
   const details = [
-    { label: "Category", value: item.category, className: "capitalize" },
+    { label: "Category", value: categoryLabels[item.category] },
     { label: "Price", value: formatPrice(item.price) },
     { label: "Location", value: item.location },
     { label: "Ingredients", value: item.ingredients.join(", ") },
@@ -73,10 +73,7 @@ export default async function VendorItemPage({ params }: VendorItemPageProps) {
         }
       >
         <div className="grid items-start gap-6 lg:grid-cols-2">
-          <ProductImage
-            product={item}
-            className="aspect-[4/3] w-full rounded-[1.75rem] text-8xl"
-          />
+          <ItemGallery item={item} />
           <div>
             <ItemStatus item={item} />
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
