@@ -5,8 +5,8 @@ import type { ReceivedOrder } from "@/lib/orders"
 import { single, toQuery, type SearchParams } from "@/lib/search-params"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
-import { DashboardShell } from "@/components/dashboard-shell"
 import { OrdersTable } from "@/components/orders/orders-table"
+import { VendorPage } from "@/components/vendor/vendor-page"
 
 export const metadata: Metadata = { title: "Vendor dashboard" }
 
@@ -26,9 +26,7 @@ export default async function VendorDashboardPage({
   )
 
   return (
-    <DashboardShell
-      role="vendor"
-      label="Vendor dashboard"
+    <VendorPage
       title={`Welcome, ${user.name}`}
       description="Orders from customers. Accept or reject each pending one."
     >
@@ -49,6 +47,6 @@ export default async function VendorDashboardPage({
           )
         }
       />
-    </DashboardShell>
+    </VendorPage>
   )
 }

@@ -1,7 +1,14 @@
 import * as React from "react"
 
-import { AdminNav } from "@/components/admin/admin-nav"
+import { DashboardNav } from "@/components/dashboard/dashboard-nav"
 import { DashboardShell } from "@/components/dashboard-shell"
+
+const links = [
+  { label: "Overview", href: "/dashboard/admin" },
+  { label: "Manage users", href: "/dashboard/admin/users" },
+  { label: "Manage menu items", href: "/dashboard/admin/menu" },
+  { label: "Transactions", href: "/dashboard/admin/transactions" },
+]
 
 type AdminPageProps = {
   title: string
@@ -18,7 +25,7 @@ export function AdminPage({ title, description, children }: AdminPageProps) {
       title={title}
       description={description}
     >
-      <AdminNav />
+      <DashboardNav label="Admin dashboard" links={links} />
       <div className="mt-6">{children}</div>
     </DashboardShell>
   )

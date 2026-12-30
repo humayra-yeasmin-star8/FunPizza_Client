@@ -5,18 +5,17 @@ import { usePathname } from "next/navigation"
 
 import { cn } from "@/lib/utils"
 
-const links = [
-  { label: "Overview", href: "/dashboard/admin" },
-  { label: "Manage users", href: "/dashboard/admin/users" },
-  { label: "Manage menu items", href: "/dashboard/admin/menu" },
-  { label: "Transactions", href: "/dashboard/admin/transactions" },
-]
+type DashboardNavProps = {
+  label: string
+  links: { label: string; href: string }[]
+}
 
-export function AdminNav() {
+/** The links between the pages of one dashboard. */
+export function DashboardNav({ label, links }: DashboardNavProps) {
   const pathname = usePathname()
 
   return (
-    <nav aria-label="Admin dashboard" className="flex flex-wrap gap-2">
+    <nav aria-label={label} className="flex flex-wrap gap-2">
       {links.map((link) => {
         const active = pathname === link.href
         return (

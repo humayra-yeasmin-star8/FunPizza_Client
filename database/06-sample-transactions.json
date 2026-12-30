@@ -4,7 +4,7 @@
       "$oid": "6b3600000000000000000001"
     },
     "vendorId": {
-      "$oid": "6b17046bf2ae65a9394bda61"
+      "$oid": "6b355604e40a9b8d321aa550"
     },
     "plan": "Premium monthly (sample)",
     "amount": 4.99,
@@ -18,7 +18,7 @@
       "$oid": "6b3600000000000000000002"
     },
     "vendorId": {
-      "$oid": "6b17046bf2ae65a9394bda61"
+      "$oid": "6b355604e40a9b8d321aa550"
     },
     "plan": "Premium monthly (sample)",
     "amount": 4.99,
@@ -32,7 +32,7 @@
       "$oid": "6b3600000000000000000003"
     },
     "vendorId": {
-      "$oid": "6b17046bf2ae65a9394bda61"
+      "$oid": "6b355604e40a9b8d321aa550"
     },
     "plan": "Premium monthly (sample)",
     "amount": 4.99,
