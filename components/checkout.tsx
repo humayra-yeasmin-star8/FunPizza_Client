@@ -4,8 +4,9 @@ import * as React from "react"
 import Link from "next/link"
 import { ArrowRight, Check, Minus, PackageX, Plus, Trash2 } from "lucide-react"
 
-import { formatPrice, products } from "@/lib/menu-data"
+import { formatPrice } from "@/lib/menu-data"
 import { useCart } from "@/components/cart/cart-provider"
+import { ProductImage } from "@/components/product-image"
 import { Button } from "@/components/ui/button"
 
 export function Checkout() {
@@ -82,21 +83,16 @@ export function Checkout() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-3">
-          {lines.map((line) => {
-            const product = products.find((item) => item.id === line.id)
-            if (!product) return null
+          {lines.map(({ product, quantity }) => {
             return (
               <div
-                key={line.id}
+                key={product.id}
                 className="flex items-center gap-2 rounded-[1.5rem] border border-border/70 bg-card/80 p-3 sm:gap-3 sm:p-4"
               >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/60 text-xl sm:size-12">
-                  {product.category === "pizzas"
-                    ? "🍕"
-                    : product.category === "drinks"
-                      ? "🥤"
-                      : "🍟"}
-                </div>
+                <ProductImage
+                  product={product}
+                  className="size-10 rounded-xl text-xl sm:size-12"
+                />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">
                     {product.name}
@@ -110,32 +106,32 @@ export function Checkout() {
                     variant="ghost"
                     size="icon-xs"
                     className="rounded-full"
-                    onClick={() => setQuantity(line.id, line.quantity - 1)}
+                    onClick={() => setQuantity(product.id, quantity - 1)}
                     aria-label={`Remove one ${product.name}`}
                   >
                     <Minus className="size-3" />
                   </Button>
                   <span className="w-5 text-center text-sm font-semibold tabular-nums">
-                    {line.quantity}
+                    {quantity}
                   </span>
                   <Button
                     variant="ghost"
                     size="icon-xs"
                     className="rounded-full"
-                    onClick={() => setQuantity(line.id, line.quantity + 1)}
+                    onClick={() => setQuantity(product.id, quantity + 1)}
                     aria-label={`Add one ${product.name}`}
                   >
                     <Plus className="size-3" />
                   </Button>
                 </div>
                 <span className="hidden w-16 text-right text-sm font-semibold tabular-nums sm:block">
-                  {formatPrice(product.price * line.quantity)}
+                  {formatPrice(product.price * quantity)}
                 </span>
                 <Button
                   variant="ghost"
                   size="icon-xs"
                   className="rounded-full text-muted-foreground hover:text-destructive"
-                  onClick={() => removeItem(line.id)}
+                  onClick={() => removeItem(product.id)}
                   aria-label={`Remove ${product.name}`}
                 >
                   <Trash2 className="size-3.5" />

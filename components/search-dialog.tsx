@@ -4,8 +4,10 @@ import * as React from "react"
 import { Check, Plus, Search, SearchX, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { formatPrice, products, type MenuCategory } from "@/lib/menu-data"
+import { getMenu } from "@/lib/menu"
+import { formatPrice, type MenuCategory, type Product } from "@/lib/menu-data"
 import { useCart } from "@/components/cart/cart-provider"
+import { ProductImage } from "@/components/product-image"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -16,10 +18,10 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 
-const categoryMeta: Record<MenuCategory, { label: string; emoji: string }> = {
-  pizzas: { label: "Pizzas", emoji: "🍕" },
-  drinks: { label: "Drinks", emoji: "🥤" },
-  sides: { label: "Sides", emoji: "🍟" },
+const categoryLabels: Record<MenuCategory, string> = {
+  pizzas: "Pizzas",
+  drinks: "Drinks",
+  sides: "Sides",
 }
 
 type SearchDialogProps = {
@@ -30,7 +32,25 @@ type SearchDialogProps = {
 export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const [query, setQuery] = React.useState("")
   const [addedId, setAddedId] = React.useState<string | null>(null)
+  const [products, setProducts] = React.useState<Product[]>([])
+  const [status, setStatus] = React.useState<"loading" | "ready" | "failed">(
+    "loading"
+  )
   const { addItem } = useCart()
+
+  // Load the menu each time the search opens, so prices are up to date.
+  React.useEffect(() => {
+    if (!open) return
+    let ignore = false
+    getMenu().then((menu) => {
+      if (ignore) return
+      if (menu) setProducts(menu.items)
+      setStatus(menu ? "ready" : "failed")
+    })
+    return () => {
+      ignore = true
+    }
+  }, [open])
 
   function handleOpenChange(next: boolean) {
     onOpenChange(next)
@@ -46,13 +66,13 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const normalized = query.trim().toLowerCase()
   const results = normalized
     ? products.filter((product) =>
-        `${product.name} ${product.description} ${categoryMeta[product.category].label}`
+        `${product.name} ${product.description} ${categoryLabels[product.category]} ${product.location ?? ""}`
           .toLowerCase()
           .includes(normalized)
       )
     : products
 
-  const grouped = (Object.keys(categoryMeta) as MenuCategory[])
+  const grouped = (Object.keys(categoryLabels) as MenuCategory[])
     .map((category) => ({
       category,
       items: results.filter((product) => product.category === category),
@@ -99,7 +119,13 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         </div>
 
         <div className="no-scrollbar flex-1 overflow-y-auto p-2">
-          {grouped.length === 0 ? (
+          {status !== "ready" && products.length === 0 ? (
+            <p className="px-6 py-16 text-center text-sm text-muted-foreground">
+              {status === "loading"
+                ? "Loading the menu…"
+                : "We couldn't load the menu. Please try again in a moment."}
+            </p>
+          ) : grouped.length === 0 ? (
             <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
               <SearchX
                 className="size-12 text-muted-foreground"
@@ -114,15 +140,16 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
             grouped.map((group) => (
               <div key={group.category} className="pb-2">
                 <p className="px-3 pt-3 pb-1 text-[0.7rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                  {categoryMeta[group.category].label}
+                  {categoryLabels[group.category]}
                 </p>
                 <ul>
                   {group.items.map((product) => (
                     <li key={product.id}>
                       <div className="group flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors hover:bg-background/70">
-                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-background text-lg ring-1 ring-foreground/5">
-                          {categoryMeta[product.category].emoji}
-                        </div>
+                        <ProductImage
+                          product={product}
+                          className="size-11 rounded-xl text-lg"
+                        />
                         <div className="min-w-0 flex-1">
                           <p className="flex items-center gap-2 truncate text-sm font-semibold">
                             {product.name}
@@ -149,7 +176,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                             addedId === product.id && "bg-brand text-foreground"
                           )}
                           onClick={() => {
-                            addItem(product.id)
+                            addItem(product)
                             setAddedId(product.id)
                           }}
                           aria-label={`Add ${product.name} to cart`}

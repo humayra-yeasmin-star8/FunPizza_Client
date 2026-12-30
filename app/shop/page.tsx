@@ -3,8 +3,10 @@ import Link from "next/link"
 import { SlidersHorizontal } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { filterProducts, shopCategories } from "@/lib/menu-data"
+import { getMenu } from "@/lib/menu"
+import { shopCategories } from "@/lib/menu-data"
 import { ProductCard } from "@/components/product-card"
+import { ShopFilters } from "@/components/shop-filters"
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -20,13 +22,41 @@ const tabs = [
 ]
 
 type ShopPageProps = {
-  searchParams: Promise<{ category?: string }>
+  searchParams: Promise<{
+    category?: string | string[]
+    location?: string | string[]
+    sort?: string | string[]
+  }>
+}
+
+/** Ignores repeated values such as `?sort=a&sort=b`. */
+function single(value: string | string[] | undefined) {
+  return typeof value === "string" ? value : ""
 }
 
 export default async function ShopPage({ searchParams }: ShopPageProps) {
-  const { category } = await searchParams
-  const active = tabs.some((tab) => tab.id === category) ? category! : "all"
-  const items = filterProducts(active)
+  const params = await searchParams
+  const category = single(params.category)
+  const active = tabs.some((tab) => tab.id === category) ? category : "all"
+  const location = single(params.location)
+  const sort = single(params.sort)
+
+  const menu = await getMenu({
+    category: active === "all" ? "" : active,
+    location,
+    sort,
+  })
+  const items = menu?.items ?? []
+
+  // Keeps the chosen location and sorting when switching category.
+  function tabHref(id: string) {
+    const query = new URLSearchParams()
+    if (id !== "all") query.set("category", id)
+    if (location) query.set("location", location)
+    if (sort) query.set("sort", sort)
+    return query.size > 0 ? `/shop?${query}` : "/shop"
+  }
+
   const activeLabel =
     active === "all"
       ? "Everything"
@@ -62,7 +92,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         {tabs.map((tab) => (
           <Link
             key={tab.id}
-            href={tab.id === "all" ? "/shop" : `/shop?category=${tab.id}`}
+            href={tabHref(tab.id)}
             className={cn(
               "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
               active === tab.id
@@ -75,19 +105,28 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         ))}
       </div>
 
-      <div className="mt-4 flex items-center justify-between text-sm text-muted-foreground">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
         <p>
           {items.length} item{items.length === 1 ? "" : "s"}
+          {location ? ` in ${location}` : ""} · Prices include taxes
         </p>
-        <p className="hidden sm:block">Prices include taxes</p>
+        <ShopFilters
+          locations={menu?.locations ?? []}
+          location={location}
+          sort={sort}
+        />
       </div>
 
       {items.length === 0 ? (
         <div className="mt-16 flex flex-col items-center gap-3 rounded-[2rem] border border-dashed border-border bg-card/50 px-6 py-20 text-center">
           <span className="text-4xl">🍕</span>
-          <p className="text-lg font-semibold">Nothing here yet</p>
+          <p className="text-lg font-semibold">
+            {menu ? "Nothing here yet" : "We couldn't load the menu"}
+          </p>
           <p className="text-sm text-muted-foreground">
-            Try another category — the oven is still hot.
+            {menu
+              ? "Try another category or location — the oven is still hot."
+              : "Please refresh the page in a moment."}
           </p>
         </div>
       ) : (

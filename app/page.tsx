@@ -11,7 +11,8 @@ import {
   UtensilsCrossed,
 } from "lucide-react"
 
-import { products, shopCategories } from "@/lib/menu-data"
+import { getMenu } from "@/lib/menu"
+import { shopCategories } from "@/lib/menu-data"
 import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
 import { Hero } from "@/app/components/hero"
@@ -22,21 +23,21 @@ const categoryCards = [
     description: "Stone baked, 48-hour dough",
     href: "/shop?category=pizzas",
     icon: Pizza,
-    count: products.filter((product) => product.category === "pizzas").length,
+    category: "pizzas",
   },
   {
     label: "Drinks",
     description: "Ice-cold cans & fresh juice",
     href: "/shop?category=drinks",
     icon: CupSoda,
-    count: products.filter((product) => product.category === "drinks").length,
+    category: "drinks",
   },
   {
     label: "Sides",
     description: "Garlic bread, wings & more",
     href: "/shop?category=sides",
     icon: UtensilsCrossed,
-    count: products.filter((product) => product.category === "sides").length,
+    category: "sides",
   },
 ] as const
 
@@ -58,10 +59,9 @@ const highlights = [
   },
 ] as const
 
-export default function HomePage() {
-  const bestSellers = products
-    .filter((product) => product.bestSeller)
-    .slice(0, 4)
+export default async function HomePage() {
+  const items = (await getMenu())?.items ?? []
+  const bestSellers = items.filter((item) => item.bestSeller).slice(0, 4)
 
   return (
     <div className="overflow-x-hidden">
@@ -124,7 +124,10 @@ export default function HomePage() {
                 </span>
               </span>
               <span className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-                {card.count}
+                {items.length > 0
+                  ? items.filter((item) => item.category === card.category)
+                      .length
+                  : null}
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </Link>
@@ -154,11 +157,17 @@ export default function HomePage() {
           </Button>
         </div>
 
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {bestSellers.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {bestSellers.length > 0 ? (
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {bestSellers.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <p className="mt-7 text-sm text-muted-foreground">
+            Our best sellers will be back in a moment.
+          </p>
+        )}
       </section>
 
       {/* Why PizzaHub */}

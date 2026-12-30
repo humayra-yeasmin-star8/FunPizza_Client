@@ -3,17 +3,18 @@
 import * as React from "react"
 import { Check, Plus } from "lucide-react"
 
+import type { Product } from "@/lib/menu-data"
 import { cn } from "@/lib/utils"
 import { useCart } from "@/components/cart/cart-provider"
 import { Button } from "@/components/ui/button"
 
 export function AddToCartButton({
-  productId,
+  product,
   label = "Add",
   className,
   size = "sm",
 }: {
-  productId: string
+  product: Product
   label?: string
   className?: string
   size?: "sm" | "default"
@@ -36,7 +37,7 @@ export function AddToCartButton({
         className
       )}
       onClick={() => {
-        addItem(productId)
+        addItem(product)
         setAdded(true)
       }}
     >

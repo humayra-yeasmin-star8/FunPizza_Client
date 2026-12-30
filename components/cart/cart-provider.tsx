@@ -3,10 +3,10 @@
 import * as React from "react"
 import { toast } from "sonner"
 
-import { products } from "@/lib/menu-data"
+import type { Product } from "@/lib/menu-data"
 
 export type CartLine = {
-  id: string
+  product: Product
   quantity: number
 }
 
@@ -14,7 +14,7 @@ type CartContextValue = {
   lines: CartLine[]
   count: number
   subtotal: number
-  addItem: (id: string, quantity?: number) => void
+  addItem: (product: Product, quantity?: number) => void
   removeItem: (id: string) => void
   setQuantity: (id: string, quantity: number) => void
   clear: () => void
@@ -28,36 +28,34 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = React.useState<CartLine[]>([])
   const [isOpen, setOpen] = React.useState(false)
 
-  const addItem = React.useCallback((id: string, quantity = 1) => {
-    const product = products.find((item) => item.id === id)
-    if (!product) return
+  const addItem = React.useCallback((product: Product, quantity = 1) => {
     setLines((current) => {
-      const existing = current.find((line) => line.id === id)
+      const existing = current.find((line) => line.product.id === product.id)
       if (existing) {
         return current.map((line) =>
-          line.id === id
-            ? { ...line, quantity: line.quantity + quantity }
+          line.product.id === product.id
+            ? { product, quantity: line.quantity + quantity }
             : line
         )
       }
-      return [...current, { id, quantity }]
+      return [...current, { product, quantity }]
     })
     // One toast per product, so adding it again doesn't stack up copies.
     toast.success(`${product.name} added to your cart`, {
-      id: `cart-${id}`,
+      id: `cart-${product.id}`,
       action: { label: "View cart", onClick: () => setOpen(true) },
     })
   }, [])
 
   const removeItem = React.useCallback((id: string) => {
-    setLines((current) => current.filter((line) => line.id !== id))
+    setLines((current) => current.filter((line) => line.product.id !== id))
   }, [])
 
   const setQuantity = React.useCallback((id: string, quantity: number) => {
     setLines((current) => {
-      if (quantity <= 0) return current.filter((line) => line.id !== id)
+      if (quantity <= 0) return current.filter((line) => line.product.id !== id)
       return current.map((line) =>
-        line.id === id ? { ...line, quantity } : line
+        line.product.id === id ? { ...line, quantity } : line
       )
     })
   }, [])
@@ -65,10 +63,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const clear = React.useCallback(() => setLines([]), [])
 
   const count = lines.reduce((total, line) => total + line.quantity, 0)
-  const subtotal = lines.reduce((total, line) => {
-    const product = products.find((item) => item.id === line.id)
-    return total + (product ? product.price * line.quantity : 0)
-  }, 0)
+  const subtotal = lines.reduce(
+    (total, line) => total + line.product.price * line.quantity,
+    0
+  )
 
   const value = React.useMemo(
     () => ({
