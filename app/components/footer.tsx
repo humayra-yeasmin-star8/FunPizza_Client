@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 
-import { navLinks, shopCategories } from "@/lib/menu-data"
+import { navLinks, menuLinks } from "@/lib/menu-data"
 import { FooterAccountLinks } from "@/components/footer-account-links"
 import { SocialLinks } from "@/components/social-links"
 
@@ -12,7 +12,7 @@ import { SocialLinks } from "@/components/social-links"
  */
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="ink-panel bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.5fr] lg:px-8">
         <div className="sm:col-span-2 lg:col-span-1">
           <Link
@@ -29,8 +29,8 @@ export function Footer() {
             />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-primary-foreground/70">
-            Hand-stretched dough, slow-risen for 48 hours and baked fresh in our
-            stone oven. Delivered hot in 30 minutes.
+            Pizza from local restaurants, all in one place. Browse the menus,
+            order online and get it brought to your door.
           </p>
           <SocialLinks
             className="mt-4 -ml-1.5"
@@ -61,7 +61,7 @@ export function Footer() {
             The menu
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {shopCategories.map((category) => (
+            {menuLinks.map((category) => (
               <li key={category.id}>
                 <Link
                   href={category.href}

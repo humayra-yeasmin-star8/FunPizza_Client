@@ -37,7 +37,9 @@ export function UserMenu() {
           />
         }
       >
-        {user ? (
+        {user?.image ? (
+          <UserAvatar image={user.image} role={user.role} className="size-6" />
+        ) : user ? (
           <RoleIcon role={user.role} className="size-[18px]" />
         ) : (
           <UserRound className="size-[18px]" strokeWidth={1.8} />

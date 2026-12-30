@@ -3,12 +3,12 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Globe, Minus, Plus, XIcon } from "lucide-react"
+import { Minus, Plus, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { accountLinks, guestLinks } from "@/lib/account-links"
 import { useSession } from "@/lib/auth-client"
-import { navLinks, shopCategories } from "@/lib/menu-data"
+import { navLinks, menuLinks } from "@/lib/menu-data"
 import { SocialLinks } from "@/components/social-links"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -28,7 +28,7 @@ export function MenuSheet({ open, onOpenChange }: MenuSheetProps) {
   const pathname = usePathname()
   const { data: session } = useSession()
   const userLinks = session ? accountLinks(session.user.role) : guestLinks
-  const [shopOpen, setShopOpen] = React.useState(pathname.startsWith("/shop"))
+  const [shopOpen, setShopOpen] = React.useState(pathname.startsWith("/menu"))
 
   const rowClass =
     "flex w-full items-center justify-between py-4 text-left text-2xl font-semibold tracking-tight transition-colors hover:text-brand-red"
@@ -75,10 +75,10 @@ export function MenuSheet({ open, onOpenChange }: MenuSheetProps) {
                 aria-expanded={shopOpen}
                 className={cn(
                   rowClass,
-                  pathname.startsWith("/shop") && "text-brand-red"
+                  pathname.startsWith("/menu") && "text-brand-red"
                 )}
               >
-                Shop
+                Browse Menu
                 <span className="flex size-8 items-center justify-center rounded-full bg-card/70 ring-1 ring-foreground/5">
                   {shopOpen ? (
                     <Minus className="size-4" />
@@ -97,21 +97,14 @@ export function MenuSheet({ open, onOpenChange }: MenuSheetProps) {
                 )}
               >
                 <ul className="min-h-0 space-y-1 overflow-hidden">
-                  {shopCategories.map((category) => (
+                  {menuLinks.map((category) => (
                     <li key={category.id}>
                       <SheetClose
                         nativeButton={false}
                         render={<Link href={category.href} />}
                         className="group flex items-center gap-3 rounded-xl px-3 py-2 text-base font-medium text-foreground/80 transition-colors hover:bg-card/70 hover:text-foreground"
                       >
-                        <span
-                          className={cn(
-                            "size-1.5 rounded-full bg-foreground/25 transition-colors group-hover:bg-brand-red",
-                            pathname === "/shop" &&
-                              category.id === "pizzas" &&
-                              "bg-brand-red"
-                          )}
-                        />
+                        <span className="size-1.5 rounded-full bg-foreground/25 transition-colors group-hover:bg-brand-red" />
                         {category.label}
                       </SheetClose>
                     </li>
@@ -121,7 +114,7 @@ export function MenuSheet({ open, onOpenChange }: MenuSheetProps) {
             </div>
 
             {navLinks
-              .filter((link) => link.label !== "Home" && link.label !== "Shop")
+              .filter((link) => link.href !== "/" && link.href !== "/menu")
               .map((link) => (
                 <SheetClose
                   key={link.href}
@@ -160,26 +153,9 @@ export function MenuSheet({ open, onOpenChange }: MenuSheetProps) {
 
         <div className="shrink-0 px-6 pt-6 pb-6">
           <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
-            Hot, fresh and at your door in 30 minutes. Free delivery on orders
-            over $30.
+            Hot, fresh pizza from local shops, brought to your door.
           </p>
           <Separator className="bg-border/80" />
-          <div className="flex flex-wrap items-center gap-4 pt-4 text-sm text-muted-foreground">
-            <button
-              type="button"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
-            >
-              <Globe className="size-4" />
-              English
-            </button>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
-            >
-              <span className="text-xs font-semibold tracking-wide">USD</span>$
-              · United States
-            </button>
-          </div>
           <SocialLinks
             className="pt-3"
             linkClassName="text-muted-foreground hover:bg-card/70 hover:text-foreground"

@@ -16,6 +16,7 @@ import { MenuSheet } from "@/components/menu-sheet"
 import { RoleIcon } from "@/components/role-icon"
 import { SearchDialog } from "@/components/search-dialog"
 import { SocialLinks } from "@/components/social-links"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { UserMenu } from "@/components/user-menu"
 import { Button } from "@/components/ui/button"
 
@@ -32,7 +33,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = React.useState(false)
   const [searchOpen, setSearchOpen] = React.useState(false)
   const { count, setOpen: setCartOpen } = useCart()
-  const { data: session } = useSession()
+  const { data: session, isPending } = useSession()
 
   // Cmd/Ctrl + K opens the search dialog from anywhere on the page.
   React.useEffect(() => {
@@ -53,14 +54,14 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40">
       {/* Thin announcement strip above the main bar */}
-      <div className="bg-primary text-primary-foreground">
+      <div className="ink-panel bg-primary text-primary-foreground">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-4 text-[11px] sm:h-10 sm:px-6 sm:text-xs lg:px-8">
           <SocialLinks
             className="hidden sm:flex"
             linkClassName="text-primary-foreground/70 hover:text-primary-foreground"
           />
           <p className="flex-1 text-center font-medium tracking-wide">
-            Free standard delivery on orders over $30
+            Hot &amp; fresh pizza from local shops
             <span className="hidden sm:inline">
               {" "}
               · Freshly baked, every day
@@ -106,7 +107,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+                    "rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors xl:px-3.5",
                     isActive(link.href)
                       ? "bg-card text-foreground shadow-sm"
                       : "text-foreground/70 hover:bg-card/60 hover:text-foreground"
@@ -118,11 +119,11 @@ export function Navbar() {
             </nav>
           </div>
 
-          {/* Centre: logo */}
+          {/* Centre: logo. On phones it shares the row, so nothing overlaps. */}
           <Link
             href="/"
             aria-label="PizzaHub home"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform hover:scale-[1.03]"
+            className="shrink-0 transition-transform hover:scale-[1.03] sm:absolute sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2"
           >
             <Image
               src="/logo.png"
@@ -149,6 +150,21 @@ export function Navbar() {
                 <RoleIcon role={session.user.role} className="size-4" />
                 Dashboard
               </Link>
+            ) : !isPending ? (
+              <div className="mr-1 hidden items-center gap-1 lg:flex">
+                <Link
+                  href="/sign-in"
+                  className="rounded-full px-3 py-1.5 text-sm font-medium text-foreground/70 transition-colors hover:bg-card/60 hover:text-foreground"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/sign-up"
+                  className="rounded-full bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                >
+                  Sign Up
+                </Link>
+              </div>
             ) : null}
             <Button
               variant="ghost"
@@ -159,6 +175,7 @@ export function Navbar() {
             >
               <Search className="size-[18px]" strokeWidth={1.8} />
             </Button>
+            <ThemeToggle />
             <UserMenu />
             <Button
               variant="ghost"

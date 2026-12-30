@@ -130,6 +130,27 @@
     --sidebar-ring: #e5b93a;
 }
 
+/* Yellow areas stay yellow in dark mode, so everything on them uses the light
+   colours. The dark strip and footer stay dark. */
+@layer base {
+  .dark :is(.bg-brand, .bg-brand\/60, .bg-brand\/70) {
+    --foreground: #241a10;
+    --background: #fff8e1;
+    --card: #fffdf4;
+    --primary: #241a10;
+    --primary-foreground: #fff8e1;
+    --muted-foreground: #5c4a2f;
+    color: var(--foreground);
+  }
+  .dark .ink-panel {
+    --primary: #120d07;
+    --primary-foreground: #fff8e1;
+  }
+  .dark .bg-brand-red {
+    --brand-red: #dc2626;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -147,7 +168,7 @@
     }
   ::selection {
     background-color: var(--brand);
-    color: var(--foreground);
+    color: #241a10;
     }
 }
 
