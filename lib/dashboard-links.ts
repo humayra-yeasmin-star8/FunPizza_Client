@@ -20,7 +20,12 @@ export type DashboardLink = { label: string; href: string; icon: LucideIcon }
  */
 export const dashboardLinks: Record<Role, DashboardLink[]> = {
   customer: [
-    { label: "My orders", href: "/dashboard/customer", icon: ShoppingBag },
+    { label: "Overview", href: "/dashboard/customer", icon: LayoutDashboard },
+    {
+      label: "My orders",
+      href: "/dashboard/customer/orders",
+      icon: ShoppingBag,
+    },
   ],
   vendor: [
     { label: "Overview", href: "/dashboard/vendor", icon: LayoutDashboard },

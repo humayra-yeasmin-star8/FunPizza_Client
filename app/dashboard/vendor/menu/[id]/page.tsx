@@ -8,6 +8,7 @@ import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
 import type { VendorMenuItem } from "@/lib/vendor"
 import { DashboardPage } from "@/components/dashboard/dashboard-page"
+import { DetailList } from "@/components/dashboard/detail-list"
 import { ItemStatus } from "@/components/dashboard/item-status"
 import { ProductImage } from "@/components/product-image"
 import { ItemMissing } from "@/components/vendor/item-missing"
@@ -81,19 +82,9 @@ export default async function VendorItemPage({ params }: VendorItemPageProps) {
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {statusNote(item)}
             </p>
-            <dl className="mt-5 divide-y divide-border/80 rounded-[1.75rem] border border-border/70 bg-card/80 px-6">
-              {details.map((detail) => (
-                <div
-                  key={detail.label}
-                  className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3.5 text-sm"
-                >
-                  <dt className="text-muted-foreground">{detail.label}</dt>
-                  <dd className={`font-semibold ${detail.className ?? ""}`}>
-                    {detail.value || "Not set"}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-5">
+              <DetailList details={details} />
+            </div>
           </div>
         </div>
       </DashboardPage>

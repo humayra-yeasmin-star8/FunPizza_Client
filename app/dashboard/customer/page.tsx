@@ -2,27 +2,32 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-import type { SearchParams } from "@/lib/search-params"
+import type { OrdersOverview } from "@/lib/orders"
+import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
 import { DashboardPage } from "@/components/dashboard/dashboard-page"
-import { PlacedOrders } from "@/components/orders/placed-orders"
+import { StatCards } from "@/components/dashboard/stat-cards"
 import { Button } from "@/components/ui/button"
 
-export const metadata: Metadata = { title: "Your account" }
+export const metadata: Metadata = { title: "Customer dashboard" }
 
 const path = "/dashboard/customer"
 
-type CustomerDashboardPageProps = { searchParams: SearchParams }
+const cards: { key: keyof OrdersOverview; label: string; query: string }[] = [
+  { key: "total", label: "Total orders", query: "" },
+  { key: "pending", label: "Pending orders", query: "?status=pending" },
+  { key: "accepted", label: "Accepted orders", query: "?status=accepted" },
+  { key: "rejected", label: "Rejected orders", query: "?status=rejected" },
+]
 
-export default async function CustomerDashboardPage({
-  searchParams,
-}: CustomerDashboardPageProps) {
+export default async function CustomerDashboardPage() {
   const user = await requireRole("customer", path)
+  const overview = await serverApi<OrdersOverview>("/api/orders/overview")
 
   return (
     <DashboardPage
       title={`Welcome, ${user.name}`}
-      description="Your orders. You can cancel one while it's still pending."
+      description="Your orders, at a glance."
       action={
         <Button
           className="h-11 gap-2 rounded-full px-5"
@@ -34,7 +39,20 @@ export default async function CustomerDashboardPage({
         </Button>
       }
     >
-      <PlacedOrders path={path} searchParams={searchParams} />
+      {overview ? (
+        <StatCards
+          cards={cards.map(({ key, label, query }) => ({
+            label,
+            value: overview[key],
+            href: `${path}/orders${query}`,
+          }))}
+        />
+      ) : (
+        <p role="alert" className="text-sm text-destructive">
+          We couldn&apos;t load your totals. Please refresh the page in a
+          moment.
+        </p>
+      )}
     </DashboardPage>
   )
 }

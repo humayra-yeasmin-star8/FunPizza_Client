@@ -21,7 +21,7 @@ export async function PlacedOrders({ path, searchParams }: PlacedOrdersProps) {
       path={path}
       status={status}
       emptyMessage="You haven't ordered anything yet."
-      person={(order) => order.vendor ?? "Deleted account"}
+      person={(order) => order.vendor?.name ?? "Deleted account"}
     />
   )
 }

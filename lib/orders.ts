@@ -1,9 +1,14 @@
+import type { MenuCategory } from "@/lib/menu-data"
+
 export type OrderStatus = "pending" | "accepted" | "rejected" | "cancelled"
 
 export type Order = {
   id: string
   menuItemId: string
   itemName: string
+  /** The item's current photo, or null if it was deleted. */
+  image: string | null
+  category: MenuCategory
   price: number
   /** The day only, as YYYY-MM-DD. */
   deliveryDate: string
@@ -14,11 +19,21 @@ export type Order = {
 }
 
 /** An order you placed. */
-export type PlacedOrder = Order & { vendor: string | null }
+export type PlacedOrder = Order & {
+  vendor: { name: string; email: string } | null
+}
 
 /** An order a vendor received. */
 export type ReceivedOrder = Order & {
   customer: { name: string; email: string } | null
+}
+
+/** How many orders you placed. */
+export type OrdersOverview = {
+  total: number
+  pending: number
+  accepted: number
+  rejected: number
 }
 
 export const orderStatuses = {

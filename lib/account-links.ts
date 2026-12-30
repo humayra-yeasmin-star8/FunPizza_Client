@@ -14,8 +14,9 @@ export function accountLinks(role: Role | null | undefined): AccountLink[] {
   return [
     { label: "Dashboard", href: home },
     { label: "Profile", href: "/profile" },
+    ...dashboardLinks[role ?? "customer"].filter((link) => link.href !== home),
     ...(role === "customer" || !role
       ? [{ label: "Checkout", href: "/checkout" }]
-      : dashboardLinks[role].filter((link) => link.href !== home)),
+      : []),
   ]
 }

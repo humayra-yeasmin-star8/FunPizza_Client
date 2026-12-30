@@ -15,12 +15,28 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
 const listPath = "/dashboard/vendor/menu"
-const photoTypes = ["image/jpeg", "image/png", "image/webp"]
-const MAX_PHOTO_BYTES = 5 * 1024 * 1024
+const PHOTO_TIMEOUT = 10_000
 
 const controlClass = "h-11 rounded-xl bg-background/60"
 const nativeClass =
   "w-full rounded-xl border border-input bg-background/60 px-3 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+
+/** Whether the address is really a photo, not a web page or a broken link. */
+function isPhoto(url: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const photo = new Image()
+    const timer = setTimeout(() => resolve(false), PHOTO_TIMEOUT)
+    photo.onload = () => {
+      clearTimeout(timer)
+      resolve(true)
+    }
+    photo.onerror = () => {
+      clearTimeout(timer)
+      resolve(false)
+    }
+    photo.src = url
+  })
+}
 
 type ItemFormProps = {
   /** The item to edit. Leave out to add a new one. */
@@ -33,52 +49,22 @@ export function ItemForm({ item, locations }: ItemFormProps) {
   const router = useRouter()
   const [saving, setSaving] = React.useState(false)
   const [error, setError] = React.useState("")
-  const [photo, setPhoto] = React.useState<File | null>(null)
-  const [preview, setPreview] = React.useState<string | null>(null)
-  // Remembered, so trying again doesn't upload the same photo twice.
-  const uploaded = React.useRef<{ file: File; url: string } | null>(null)
-
-  React.useEffect(() => {
-    if (!preview) return
-    return () => URL.revokeObjectURL(preview)
-  }, [preview])
-
-  function choosePhoto(event: React.ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0] ?? null
-    const problem = !file
-      ? ""
-      : !photoTypes.includes(file.type)
-        ? "Choose a JPG, PNG or WebP photo"
-        : file.size > MAX_PHOTO_BYTES
-          ? "Choose a photo smaller than 5 MB"
-          : ""
-    if (problem) event.target.value = ""
-
-    const chosen = problem ? null : file
-    setError(problem)
-    setPhoto(chosen)
-    setPreview(chosen ? URL.createObjectURL(chosen) : null)
-  }
-
-  async function uploadPhoto(file: File) {
-    if (uploaded.current?.file !== file) {
-      const { url } = await apiFetch<{ url: string }>("/api/vendor/photos", {
-        method: "POST",
-        headers: { "Content-Type": file.type },
-        body: file,
-      })
-      uploaded.current = { file, url }
-    }
-    return uploaded.current.url
-  }
+  const [preview, setPreview] = React.useState(item?.image ?? "")
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
+    const image = String(form.get("image")).trim()
     setSaving(true)
     setError("")
     try {
-      const image = photo ? await uploadPhoto(photo) : undefined
+      if (image !== item?.image && !(await isPhoto(image))) {
+        setError(
+          "That link doesn't open a photo. Right-click the photo, choose “Copy image address” and paste that."
+        )
+        setSaving(false)
+        return
+      }
       const result = await apiFetch<{ message: string }>(
         item ? `/api/vendor/menu/${item.id}` : "/api/vendor/menu",
         {
@@ -107,8 +93,6 @@ export function ItemForm({ item, locations }: ItemFormProps) {
       setSaving(false)
     }
   }
-
-  const image = preview ?? item?.image
 
   return (
     <form
@@ -211,34 +195,38 @@ export function ItemForm({ item, locations }: ItemFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="photo">Item image</Label>
+        <Label htmlFor="image">Item image URL</Label>
         <div className="flex flex-wrap items-center gap-4">
-          {image ? (
+          {preview ? (
             <ProductImage
               product={{
                 name: "Item photo",
-                image,
+                image: preview,
                 category: item?.category ?? "pizzas",
               }}
               className="aspect-[4/3] w-36 rounded-2xl text-4xl"
             />
           ) : null}
           <div className="min-w-0 flex-1 basis-56 space-y-1.5">
-            <input
-              id="photo"
-              type="file"
-              accept={photoTypes.join(",")}
-              required={!item?.image}
-              onChange={choosePhoto}
-              aria-describedby="photo-help"
-              className={cn(
-                nativeClass,
-                "py-2.5 file:mr-3 file:rounded-full file:border-0 file:bg-secondary file:px-3 file:py-1 file:text-sm file:font-medium"
-              )}
+            <Input
+              id="image"
+              name="image"
+              type="url"
+              required
+              maxLength={2000}
+              pattern="https://.+"
+              title="A link that starts with https://"
+              placeholder="https://example.com/pizza.jpg"
+              defaultValue={item?.image ?? ""}
+              onChange={(event) => {
+                const { value, validity } = event.target
+                setPreview(validity.valid ? value.trim() : "")
+              }}
+              aria-describedby="image-help"
+              className={controlClass}
             />
-            <p id="photo-help" className="text-xs text-muted-foreground">
-              JPG, PNG or WebP, up to 5 MB.
-              {item?.image ? " Leave empty to keep the current photo." : ""}
+            <p id="image-help" className="text-xs text-muted-foreground">
+              Paste a direct link to the photo. It must start with https://
             </p>
           </div>
         </div>

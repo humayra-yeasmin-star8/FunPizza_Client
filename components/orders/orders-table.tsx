@@ -1,4 +1,5 @@
 import * as React from "react"
+import Link from "next/link"
 
 import { formatDate, type Page } from "@/lib/dashboard"
 import { formatPrice } from "@/lib/menu-data"
@@ -7,6 +8,8 @@ import { DataTable } from "@/components/dashboard/data-table"
 import { FilterBar } from "@/components/dashboard/filter-bar"
 import { StatusBadge } from "@/components/dashboard/status-badge"
 import { OrderActions } from "@/components/orders/order-actions"
+import { ProductImage } from "@/components/product-image"
+import { Button } from "@/components/ui/button"
 
 type OrdersTableProps<T extends Order> = {
   data: Page<T> | null
@@ -58,10 +61,33 @@ export function OrdersTable<T extends Order>({
         {(order) => (
           <tr key={order.id}>
             <td>
-              <p className="font-semibold">{order.itemName}</p>
-              <p className="text-xs text-muted-foreground tabular-nums">
-                {formatPrice(order.price)}
-              </p>
+              <div className="flex items-center gap-3">
+                <ProductImage
+                  product={{
+                    name: order.itemName,
+                    image: order.image,
+                    category: order.category,
+                  }}
+                  className="size-12 rounded-xl text-2xl"
+                />
+                <div>
+                  <p className="font-semibold">
+                    {viewer === "customer" ? (
+                      <Link
+                        href={`${path}/${order.id}`}
+                        className="hover:underline"
+                      >
+                        {order.itemName}
+                      </Link>
+                    ) : (
+                      order.itemName
+                    )}
+                  </p>
+                  <p className="text-xs text-muted-foreground tabular-nums">
+                    {formatPrice(order.price)}
+                  </p>
+                </div>
+              </div>
             </td>
             <td>{person(order)}</td>
             <td className="min-w-56">
@@ -80,7 +106,21 @@ export function OrdersTable<T extends Order>({
             </td>
             <td className="whitespace-nowrap">{formatDate(order.createdAt)}</td>
             <td>
-              <OrderActions order={order} viewer={viewer} />
+              <div className="flex justify-end gap-2">
+                {viewer === "customer" ? (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="rounded-full px-3"
+                    nativeButton={false}
+                    render={<Link href={`${path}/${order.id}`} />}
+                    aria-label={`View order for ${order.itemName}`}
+                  >
+                    View
+                  </Button>
+                ) : null}
+                <OrderActions order={order} viewer={viewer} />
+              </div>
             </td>
           </tr>
         )}

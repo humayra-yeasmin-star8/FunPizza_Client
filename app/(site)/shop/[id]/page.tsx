@@ -71,7 +71,7 @@ async function OrderSection({ item }: { item: ProductDetails }) {
       ordersHref={
         user.role === "vendor"
           ? "/dashboard/vendor/my-orders"
-          : "/dashboard/customer"
+          : "/dashboard/customer/orders"
       }
     />
   )
