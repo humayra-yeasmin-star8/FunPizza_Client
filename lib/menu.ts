@@ -7,6 +7,9 @@ export type MenuFilters = {
   category?: string
   location?: string
   sort?: string
+  search?: string
+  minPrice?: string
+  maxPrice?: string
 }
 
 export type Menu = {
