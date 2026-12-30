@@ -12,7 +12,7 @@ import { SocialLinks } from "@/components/social-links"
  */
 export function Footer() {
   return (
-    <footer className="mt-20 bg-primary text-primary-foreground">
+    <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.5fr] lg:px-8">
         <div className="sm:col-span-2 lg:col-span-1">
           <Link

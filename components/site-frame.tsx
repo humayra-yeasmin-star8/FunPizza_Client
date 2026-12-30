@@ -8,7 +8,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Navbar />
-      <main className="min-h-[60svh]">{children}</main>
+      <main className="mb-20 min-h-[60svh]">{children}</main>
       <Footer />
     </>
   )

@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { LogOut, Menu as MenuIcon, Store, UserRound } from "lucide-react"
@@ -9,7 +8,6 @@ import { LogOut, Menu as MenuIcon, Store, UserRound } from "lucide-react"
 import { dashboardLinks } from "@/lib/dashboard-links"
 import type { Role } from "@/lib/roles"
 import { cn } from "@/lib/utils"
-import { RoleIcon } from "@/components/role-icon"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -18,28 +16,19 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { useSignOut } from "@/components/use-sign-out"
+import { UserAvatar } from "@/components/user-avatar"
 
-type DashboardSidebarProps = { role: Role; name: string; email: string }
+type DashboardSidebarProps = {
+  role: Role
+  name: string
+  email: string
+  image: string | null
+}
 
 const rowClass =
   "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors"
 const idleClass =
   "text-sidebar-foreground/75 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
-
-function Logo() {
-  return (
-    <Link href="/" aria-label="PizzaHub home">
-      <Image
-        src="/logo.png"
-        alt="PizzaHub"
-        width={704}
-        height={280}
-        priority
-        className="h-10 w-auto"
-      />
-    </Link>
-  )
-}
 
 type SidebarContentProps = DashboardSidebarProps & {
   /** Called when a link is chosen, so the mobile menu can close. */
@@ -50,6 +39,7 @@ function SidebarContent({
   role,
   name,
   email,
+  image,
   onNavigate,
 }: SidebarContentProps) {
   const pathname = usePathname()
@@ -64,9 +54,7 @@ function SidebarContent({
   return (
     <>
       <div className="flex items-center gap-3 px-5 pb-5">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand">
-          <RoleIcon role={role} className="size-5" />
-        </span>
+        <UserAvatar image={image} role={role} />
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">{name}</p>
           <p className="truncate text-xs text-muted-foreground">{email}</p>
@@ -129,21 +117,20 @@ function SidebarContent({
   )
 }
 
-/** The dashboard's sidebar. On small screens it's a top bar with a menu. */
+/**
+ * The dashboard's sidebar. On small screens it's a bar with a menu. It sticks
+ * just below the navbar, which is 121px tall on large screens.
+ */
 export function DashboardSidebar(props: DashboardSidebarProps) {
   const [open, setOpen] = React.useState(false)
 
   return (
     <>
-      <aside className="sticky top-0 hidden h-svh w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground lg:flex">
-        <div className="px-5 py-6">
-          <Logo />
-        </div>
+      <aside className="sticky top-[121px] hidden h-[calc(100svh-121px)] w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar pt-6 text-sidebar-foreground lg:flex">
         <SidebarContent {...props} />
       </aside>
 
-      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-sidebar-border bg-sidebar px-4 py-3 lg:hidden">
-        <Logo />
+      <div className="border-b border-sidebar-border bg-sidebar px-4 py-2 lg:hidden">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger
             render={
@@ -154,7 +141,7 @@ export function DashboardSidebar(props: DashboardSidebarProps) {
             }
           >
             <MenuIcon className="size-5" />
-            Menu
+            Dashboard menu
           </SheetTrigger>
           <SheetContent
             side="left"
@@ -166,7 +153,7 @@ export function DashboardSidebar(props: DashboardSidebarProps) {
             <SidebarContent {...props} onNavigate={() => setOpen(false)} />
           </SheetContent>
         </Sheet>
-      </header>
+      </div>
     </>
   )
 }
