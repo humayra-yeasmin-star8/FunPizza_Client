@@ -8,6 +8,9 @@ import { ArrowRight } from "lucide-react"
 import { toast } from "sonner"
 
 import { signIn, signUp } from "@/lib/auth-client"
+import { MIN_PASSWORD, passwordError, passwordHint } from "@/lib/password"
+import { badPhotoMessage, isPhoto } from "@/lib/photo"
+import { MAX_NAME, MAX_PHOTO_URL } from "@/lib/profile"
 import type { SignUpRole } from "@/lib/roles"
 import { RoleIcon } from "@/components/role-icon"
 import { Button } from "@/components/ui/button"
@@ -79,23 +82,47 @@ export function AuthForm({
       : null
   )
 
+  function fail(message: string) {
+    setError(message)
+    toast.error(message)
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError(null)
-    setPending(true)
 
     const formData = new FormData(event.currentTarget)
     const email = String(formData.get("email") ?? "")
     const password = String(formData.get("password") ?? "")
     const name = String(formData.get("name") ?? "")
+    const image = String(formData.get("photo") ?? "").trim()
+    const businessName = String(formData.get("businessName") ?? "").trim()
 
+    const badPassword = isSignUp ? passwordError(password) : null
+    if (badPassword) {
+      fail(badPassword)
+      return
+    }
+
+    setPending(true)
     try {
+      if (image && !(await isPhoto(image))) {
+        fail(badPhotoMessage)
+        return
+      }
       const result = isSignUp
-        ? await signUp.email({ email, password, name, role })
+        ? await signUp.email({
+            email,
+            password,
+            name,
+            role,
+            ...(image && { image }),
+            ...(businessName && { businessName }),
+          })
         : await signIn.email({ email, password })
 
       if (result.error) {
-        setError(result.error.message ?? "Something went wrong. Try again.")
+        fail(result.error.message ?? "Something went wrong. Try again.")
         return
       }
 
@@ -108,7 +135,7 @@ export function AuthForm({
       router.push(redirectTo)
       router.refresh()
     } catch {
-      setError("We couldn't reach the server. Please try again in a moment.")
+      fail("We couldn't reach the server. Please try again in a moment.")
     } finally {
       setPending(false)
     }
@@ -226,7 +253,27 @@ export function AuthForm({
                 name="name"
                 autoComplete="name"
                 required
+                maxLength={MAX_NAME}
                 placeholder="Alex Morgan"
+                className="h-11 rounded-xl bg-background/60"
+              />
+            </div>
+          ) : null}
+
+          {isSignUp && role === "vendor" ? (
+            <div className="space-y-2">
+              <Label htmlFor="businessName">
+                Restaurant name{" "}
+                <span className="font-normal text-muted-foreground">
+                  (optional)
+                </span>
+              </Label>
+              <Input
+                id="businessName"
+                name="businessName"
+                autoComplete="organization"
+                maxLength={MAX_NAME}
+                placeholder="Mario's Pizza"
                 className="h-11 rounded-xl bg-background/60"
               />
             </div>
@@ -246,25 +293,44 @@ export function AuthForm({
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="password">Password</Label>
-              {!isSignUp ? (
-                <span className="text-xs text-muted-foreground">
-                  Forgot password?
-                </span>
-              ) : null}
-            </div>
+            <Label htmlFor="password">Password</Label>
             <Input
               id="password"
               name="password"
               type="password"
               autoComplete={isSignUp ? "new-password" : "current-password"}
               required
-              minLength={8}
-              placeholder="At least 8 characters"
+              minLength={isSignUp ? MIN_PASSWORD : undefined}
+              aria-describedby={isSignUp ? "password-help" : undefined}
               className="h-11 rounded-xl bg-background/60"
             />
+            {isSignUp ? (
+              <p id="password-help" className="text-xs text-muted-foreground">
+                {passwordHint}
+              </p>
+            ) : null}
           </div>
+
+          {isSignUp ? (
+            <div className="space-y-2">
+              <Label htmlFor="photo">
+                Profile photo URL{" "}
+                <span className="font-normal text-muted-foreground">
+                  (optional)
+                </span>
+              </Label>
+              <Input
+                id="photo"
+                name="photo"
+                type="url"
+                maxLength={MAX_PHOTO_URL}
+                pattern="https://.+"
+                title="A link that starts with https://"
+                placeholder="https://example.com/me.jpg"
+                className="h-11 rounded-xl bg-background/60"
+              />
+            </div>
+          ) : null}
 
           {error ? (
             <p

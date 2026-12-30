@@ -5,7 +5,7 @@ import { DashboardShell } from "@/components/dashboard-shell"
 import { DetailList } from "@/components/dashboard/detail-list"
 import { ProfileForm } from "@/components/profile-form"
 
-export const metadata: Metadata = { title: "Profile" }
+export const metadata: Metadata = { title: "Profile settings" }
 
 export default async function ProfilePage() {
   const user = await requireUser("/profile")
@@ -15,12 +15,17 @@ export default async function ProfilePage() {
     <DashboardShell
       role={role}
       image={user.image}
-      label="Profile"
+      label="Profile settings"
       title={user.name}
-      description="Change your name and photo. Your email and role can't be changed here."
+      description="Change how you appear on PizzaHub. Your email and role can't be changed here."
     >
       <div className="grid items-start gap-6 lg:grid-cols-2">
-        <ProfileForm name={user.name} image={user.image ?? null} role={role} />
+        <ProfileForm
+          name={user.name}
+          image={user.image ?? null}
+          role={role}
+          businessName={user.businessName ?? null}
+        />
         <DetailList
           details={[
             { label: "Email", value: user.email },

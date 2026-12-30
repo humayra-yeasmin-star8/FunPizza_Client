@@ -15,10 +15,20 @@ import { Label } from "@/components/ui/label"
 
 const controlClass = "h-11 rounded-xl bg-background/60"
 
-type ProfileFormProps = { name: string; image: string | null; role: Role }
+type ProfileFormProps = {
+  name: string
+  image: string | null
+  role: Role
+  businessName: string | null
+}
 
-/** Changes the signed-in user's name and photo. */
-export function ProfileForm({ name, image, role }: ProfileFormProps) {
+/** Changes the signed-in user's name, photo and restaurant name. */
+export function ProfileForm({
+  name,
+  image,
+  role,
+  businessName,
+}: ProfileFormProps) {
   const router = useRouter()
   const [saving, setSaving] = React.useState(false)
   const [error, setError] = React.useState("")
@@ -31,7 +41,11 @@ export function ProfileForm({ name, image, role }: ProfileFormProps) {
 
   async function save(form: FormData) {
     // The same rules run again on the server, which has the final say.
-    const profile = readProfile({ name: form.get("name"), image: photoUrl })
+    const profile = readProfile({
+      name: form.get("name"),
+      image: photoUrl,
+      ...(role === "vendor" && { businessName: form.get("businessName") }),
+    })
     if (typeof profile === "string") return fail(profile)
     if (
       profile.image &&
@@ -88,6 +102,30 @@ export function ProfileForm({ name, image, role }: ProfileFormProps) {
           className={controlClass}
         />
       </div>
+
+      {role === "vendor" ? (
+        <div className="space-y-2">
+          <Label htmlFor="businessName">
+            Restaurant name{" "}
+            <span className="font-normal text-muted-foreground">
+              (optional)
+            </span>
+          </Label>
+          <Input
+            id="businessName"
+            name="businessName"
+            autoComplete="organization"
+            maxLength={MAX_NAME}
+            placeholder="Mario's Pizza"
+            defaultValue={businessName ?? ""}
+            aria-describedby="business-help"
+            className={controlClass}
+          />
+          <p id="business-help" className="text-xs text-muted-foreground">
+            Customers see this instead of your own name.
+          </p>
+        </div>
+      ) : null}
 
       <div className="space-y-2">
         <Label htmlFor="photo">
