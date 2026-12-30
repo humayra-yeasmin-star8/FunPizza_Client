@@ -7,16 +7,15 @@ import { usePathname } from "next/navigation"
 import { Menu as MenuIcon, Search, ShoppingBag } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import {
-  FacebookIcon,
-  InstagramIcon,
-  XIcon as XSocialIcon,
-} from "@/components/social-icons"
+import { useSession } from "@/lib/auth-client"
 import { navLinks } from "@/lib/menu-data"
+import { roleHome } from "@/lib/roles"
 import { useCart } from "@/components/cart/cart-provider"
 import { CartDialog } from "@/components/cart/cart-dialog"
 import { MenuSheet } from "@/components/menu-sheet"
+import { RoleIcon } from "@/components/role-icon"
 import { SearchDialog } from "@/components/search-dialog"
+import { SocialLinks } from "@/components/social-links"
 import { UserMenu } from "@/components/user-menu"
 import { Button } from "@/components/ui/button"
 
@@ -33,6 +32,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = React.useState(false)
   const [searchOpen, setSearchOpen] = React.useState(false)
   const { count, setOpen: setCartOpen } = useCart()
+  const { data: session } = useSession()
 
   // Cmd/Ctrl + K opens the search dialog from anywhere on the page.
   React.useEffect(() => {
@@ -55,16 +55,10 @@ export function Navbar() {
       {/* Thin announcement strip above the main bar */}
       <div className="bg-primary text-primary-foreground">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-4 text-[11px] sm:h-10 sm:px-6 sm:text-xs lg:px-8">
-          <div className="hidden items-center gap-1 sm:flex">
-            {[FacebookIcon, XSocialIcon, InstagramIcon].map((Icon, index) => (
-              <span
-                key={index}
-                className="flex size-6 items-center justify-center rounded-full text-primary-foreground/70 transition-colors hover:text-primary-foreground"
-              >
-                <Icon className="size-3.5" />
-              </span>
-            ))}
-          </div>
+          <SocialLinks
+            className="hidden sm:flex"
+            linkClassName="text-primary-foreground/70 hover:text-primary-foreground"
+          />
           <p className="flex-1 text-center font-medium tracking-wide">
             Free standard delivery on orders over $30
             <span className="hidden sm:inline">
@@ -142,6 +136,20 @@ export function Navbar() {
 
           {/* Right: search, account, cart */}
           <div className="flex items-center gap-0.5 rounded-full glass-pill p-1.5">
+            {session ? (
+              <Link
+                href={roleHome(session.user.role)}
+                className={cn(
+                  "mr-1 hidden items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors lg:flex",
+                  isActive("/dashboard")
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-foreground/70 hover:bg-card/60 hover:text-foreground"
+                )}
+              >
+                <RoleIcon role={session.user.role} className="size-4" />
+                Dashboard
+              </Link>
+            ) : null}
             <Button
               variant="ghost"
               size="icon-sm"

@@ -3,15 +3,18 @@ import Link from "next/link"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 
 import { navLinks, shopCategories } from "@/lib/menu-data"
+import { FooterAccountLinks } from "@/components/footer-account-links"
+import { SocialLinks } from "@/components/social-links"
 
 /**
- * Site-wide footer: brand blurb, page links, menu links and contact details.
+ * Site-wide footer: brand blurb and social links, page links, menu links,
+ * account links and contact details.
  */
 export function Footer() {
   return (
     <footer className="mt-20 bg-primary text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
-        <div className="lg:col-span-1">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.5fr] lg:px-8">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Link
             href="/"
             className="inline-flex rounded-2xl bg-brand px-4 py-2"
@@ -29,6 +32,10 @@ export function Footer() {
             Hand-stretched dough, slow-risen for 48 hours and baked fresh in our
             stone oven. Delivered hot in 30 minutes.
           </p>
+          <SocialLinks
+            className="mt-4 -ml-1.5"
+            linkClassName="text-primary-foreground/70 hover:text-brand"
+          />
         </div>
 
         <div>
@@ -65,6 +72,13 @@ export function Footer() {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-semibold tracking-[0.18em] text-primary-foreground/50 uppercase">
+            Account
+          </h3>
+          <FooterAccountLinks />
         </div>
 
         <div>

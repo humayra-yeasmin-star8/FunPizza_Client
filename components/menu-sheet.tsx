@@ -6,13 +6,10 @@ import { usePathname } from "next/navigation"
 import { Globe, Minus, Plus, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import {
-  FacebookIcon,
-  InstagramIcon,
-  XIcon as XSocialIcon,
-  YoutubeIcon,
-} from "@/components/social-icons"
+import { accountLinks, guestLinks } from "@/lib/account-links"
+import { useSession } from "@/lib/auth-client"
 import { navLinks, shopCategories } from "@/lib/menu-data"
+import { SocialLinks } from "@/components/social-links"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import {
@@ -29,6 +26,8 @@ type MenuSheetProps = {
 
 export function MenuSheet({ open, onOpenChange }: MenuSheetProps) {
   const pathname = usePathname()
+  const { data: session } = useSession()
+  const userLinks = session ? accountLinks(session.user.role) : guestLinks
   const [shopOpen, setShopOpen] = React.useState(pathname.startsWith("/shop"))
 
   const rowClass =
@@ -137,6 +136,26 @@ export function MenuSheet({ open, onOpenChange }: MenuSheetProps) {
                 </SheetClose>
               ))}
           </div>
+
+          <p className="mt-6 text-[0.65rem] font-bold tracking-[0.18em] text-muted-foreground uppercase">
+            Your account
+          </p>
+          <ul className="mt-2 -ml-3 space-y-1">
+            {userLinks.map((link) => (
+              <li key={link.href}>
+                <SheetClose
+                  nativeButton={false}
+                  render={<Link href={link.href} />}
+                  className={cn(
+                    "block rounded-xl px-3 py-2 text-base font-medium text-foreground/80 transition-colors hover:bg-card/70 hover:text-foreground",
+                    pathname === link.href && "text-brand-red"
+                  )}
+                >
+                  {link.label}
+                </SheetClose>
+              </li>
+            ))}
+          </ul>
         </nav>
 
         <div className="shrink-0 px-6 pt-6 pb-6">
@@ -161,24 +180,10 @@ export function MenuSheet({ open, onOpenChange }: MenuSheetProps) {
               · United States
             </button>
           </div>
-          <div className="flex items-center gap-1 pt-3">
-            {[
-              { icon: FacebookIcon, label: "Facebook" },
-              { icon: XSocialIcon, label: "X" },
-              { icon: InstagramIcon, label: "Instagram" },
-              { icon: YoutubeIcon, label: "YouTube" },
-            ].map(({ icon: Icon, label }) => (
-              <Button
-                key={label}
-                variant="ghost"
-                size="icon-sm"
-                className="rounded-full text-muted-foreground hover:bg-card/70 hover:text-foreground"
-                aria-label={label}
-              >
-                <Icon className="size-4" />
-              </Button>
-            ))}
-          </div>
+          <SocialLinks
+            className="pt-3"
+            linkClassName="text-muted-foreground hover:bg-card/70 hover:text-foreground"
+          />
         </div>
       </SheetContent>
     </Sheet>

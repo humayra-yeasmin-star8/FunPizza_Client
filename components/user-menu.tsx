@@ -2,17 +2,11 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import {
-  LayoutDashboard,
-  LogIn,
-  LogOut,
-  UserPlus,
-  UserRound,
-} from "lucide-react"
+import { LogIn, LogOut, UserPlus, UserRound } from "lucide-react"
 import { toast } from "sonner"
 
+import { accountLinks } from "@/lib/account-links"
 import { signOut, useSession } from "@/lib/auth-client"
-import { roleHome } from "@/lib/roles"
 import { RoleIcon } from "@/components/role-icon"
 import { Button } from "@/components/ui/button"
 import {
@@ -85,13 +79,15 @@ export function UserMenu() {
                 Signed in as{" "}
                 <span className="capitalize">{user.role ?? "customer"}</span>
               </DropdownMenuLabel>
-              <DropdownMenuItem
-                render={<Link href={roleHome(user.role)} />}
-                className="gap-2 rounded-xl px-2 py-2"
-              >
-                <LayoutDashboard className="size-4" />
-                Dashboard
-              </DropdownMenuItem>
+              {accountLinks(user.role).map((link) => (
+                <DropdownMenuItem
+                  key={link.href}
+                  render={<Link href={link.href} />}
+                  className="gap-2 rounded-xl px-2 py-2"
+                >
+                  {link.label}
+                </DropdownMenuItem>
+              ))}
               <DropdownMenuItem
                 variant="destructive"
                 className="gap-2 rounded-xl px-2 py-2"
