@@ -15,6 +15,8 @@ import { Separator } from "@/components/ui/separator"
 
 type AuthFormProps = {
   mode: "sign-in" | "sign-up"
+  /** Where to go afterwards. Must already be checked by `safeRedirect`. */
+  redirectTo: string
   googleEnabled?: boolean
 }
 
@@ -46,8 +48,13 @@ function GoogleIcon() {
   )
 }
 
-export function AuthForm({ mode, googleEnabled = false }: AuthFormProps) {
+export function AuthForm({
+  mode,
+  redirectTo,
+  googleEnabled = false,
+}: AuthFormProps) {
   const isSignUp = mode === "sign-up"
+  const otherPage = isSignUp ? "/sign-in" : "/sign-up"
   const router = useRouter()
   const [pending, setPending] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
@@ -74,7 +81,7 @@ export function AuthForm({ mode, googleEnabled = false }: AuthFormProps) {
         return
       }
 
-      router.push("/")
+      router.push(redirectTo)
       router.refresh()
     } catch {
       setError("We couldn't reach the server. Please try again in a moment.")
@@ -86,7 +93,7 @@ export function AuthForm({ mode, googleEnabled = false }: AuthFormProps) {
   async function handleGoogle() {
     setError(null)
     try {
-      await signIn.social({ provider: "google", callbackURL: "/" })
+      await signIn.social({ provider: "google", callbackURL: redirectTo })
     } catch {
       setError("Google sign-in is not available right now.")
     }
@@ -246,7 +253,7 @@ export function AuthForm({ mode, googleEnabled = false }: AuthFormProps) {
         <p className="mt-6 text-center text-sm text-muted-foreground">
           {isSignUp ? "Already have an account?" : "New to PizzaHub?"}{" "}
           <Link
-            href={isSignUp ? "/sign-in" : "/sign-up"}
+            href={`${otherPage}?redirect=${encodeURIComponent(redirectTo)}`}
             className="font-semibold text-foreground underline decoration-brand-deep decoration-2 underline-offset-4 hover:text-brand-red"
           >
             {isSignUp ? "Sign in" : "Create one"}

@@ -2,9 +2,16 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { LogIn, LogOut, UserRound, UserPlus } from "lucide-react"
+import {
+  LayoutDashboard,
+  LogIn,
+  LogOut,
+  UserPlus,
+  UserRound,
+} from "lucide-react"
 
 import { signOut, useSession } from "@/lib/auth-client"
+import { roleHome } from "@/lib/roles"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -25,6 +32,7 @@ export function UserMenu() {
 
   async function handleSignOut() {
     await signOut()
+    router.push("/")
     router.refresh()
   }
 
@@ -71,6 +79,13 @@ export function UserMenu() {
                 Signed in as{" "}
                 <span className="capitalize">{user.role ?? "customer"}</span>
               </DropdownMenuLabel>
+              <DropdownMenuItem
+                render={<Link href={roleHome(user.role)} />}
+                className="gap-2 rounded-xl px-2 py-2"
+              >
+                <LayoutDashboard className="size-4" />
+                Dashboard
+              </DropdownMenuItem>
               <DropdownMenuItem
                 variant="destructive"
                 className="gap-2 rounded-xl px-2 py-2"
