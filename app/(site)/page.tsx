@@ -5,63 +5,110 @@ import { connection } from "next/server"
 import {
   ArrowRight,
   ArrowUpRight,
-  Clock,
+  Beef,
+  ChefHat,
+  ClipboardCheck,
   CupSoda,
-  Flame,
+  LayoutList,
+  Leaf,
+  MapPin,
   Pizza,
+  ShieldCheck,
+  Store,
   Truck,
   UtensilsCrossed,
 } from "lucide-react"
 
 import { getMenu, type Menu } from "@/lib/menu"
-import { shopCategories } from "@/lib/menu-data"
+import { categoryLabels, menuLinks, type MenuCategory } from "@/lib/menu-data"
 import { LoadingMessage } from "@/components/loading-message"
 import { ProductCard } from "@/components/product-card"
 import { ProductGridSkeleton } from "@/components/product-grid-skeleton"
+import { Reveal } from "@/components/reveal"
+import { SectionHeading } from "@/components/section-heading"
 import { Button } from "@/components/ui/button"
 import { Hero } from "@/app/components/hero"
 
-const categoryCards = [
+const categoryCards: {
+  category: MenuCategory
+  description: string
+  icon: typeof Pizza
+}[] = [
   {
-    label: "Pizzas",
-    description: "Stone baked, 48-hour dough",
-    href: "/shop?category=pizzas",
+    category: "classic",
+    description: "Margherita, pepperoni and friends",
     icon: Pizza,
-    category: "pizzas",
   },
   {
-    label: "Drinks",
-    description: "Ice-cold cans & fresh juice",
-    href: "/shop?category=drinks",
-    icon: CupSoda,
-    category: "drinks",
+    category: "vegetarian",
+    description: "Meat-free and full of flavour",
+    icon: Leaf,
   },
   {
-    label: "Sides",
-    description: "Garlic bread, wings & more",
-    href: "/shop?category=sides",
-    icon: UtensilsCrossed,
+    category: "meat-lovers",
+    description: "Chicken, salami and more",
+    icon: Beef,
+  },
+  {
+    category: "specialty",
+    description: "Gourmet cheeses and toppings",
+    icon: ChefHat,
+  },
+  {
     category: "sides",
+    description: "Garlic bread, wings and fries",
+    icon: UtensilsCrossed,
+  },
+  {
+    category: "beverages",
+    description: "Cold drinks and sweet things",
+    icon: CupSoda,
+  },
+]
+
+const reasons = [
+  {
+    icon: Store,
+    title: "Local pizza shops",
+    text: "Every item comes from a restaurant near you, with its name and area on the card.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Checked menus",
+    text: "Our team reviews each item before it goes on the menu, so you know what you're ordering.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Orders you can follow",
+    text: "See when the restaurant accepts your order, and cancel any time before that.",
   },
 ] as const
 
-const highlights = [
+const steps = [
+  {
+    icon: LayoutList,
+    title: "Browse the menu",
+    text: "Search by name, category, area or price.",
+  },
+  {
+    icon: Pizza,
+    title: "Pick your pizza",
+    text: "Look at the photos, ingredients and restaurant.",
+  },
+  {
+    icon: MapPin,
+    title: "Say where and when",
+    text: "Add your address, a delivery date and any special requests.",
+  },
   {
     icon: Truck,
-    title: "30-minute delivery",
-    text: "Hot, boxed and at your door before the cheese stops stretching.",
-  },
-  {
-    icon: Clock,
-    title: "48-hour dough",
-    text: "Slow-risen for a light, airy crust with a proper crunchy base.",
-  },
-  {
-    icon: Flame,
-    title: "Stone-baked",
-    text: "Baked at 400°C on stone for that blistered, smoky finish.",
+    title: "Enjoy",
+    text: "The restaurant accepts your order and brings it over.",
   },
 ] as const
+
+/** At least this many items show on the home page, if the menu has them. */
+const FEATURED_ITEMS = 6
 
 type MenuPartProps = { menu: Promise<Menu | null> }
 
@@ -76,34 +123,34 @@ async function CategoryCount({
     : null
 }
 
-async function HotPicks({ menu }: MenuPartProps) {
-  // Premium vendors' items come first in the menu, so they lead here too.
-  const hotPicks = ((await menu)?.items ?? [])
-    .filter((item) => item.featured || item.bestSeller)
-    .slice(0, 4)
+async function FeaturedItems({ menu }: MenuPartProps) {
+  // Already sorted: Premium vendors' items first, then best sellers.
+  const items = ((await menu)?.items ?? []).slice(0, FEATURED_ITEMS)
 
-  if (hotPicks.length === 0) {
+  if (items.length === 0) {
     return (
       <p className="mt-7 text-sm text-muted-foreground">
-        Our best sellers will be back in a moment.
+        Our menu will be back in a moment.
       </p>
     )
   }
   return (
-    <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {hotPicks.map((product) => (
-        <ProductCard key={product.id} product={product} />
+    <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((product, index) => (
+        <Reveal key={product.id} delay={(index % 3) * 0.08}>
+          <ProductCard product={product} />
+        </Reveal>
       ))}
     </div>
   )
 }
 
-function HotPicksLoading() {
+function FeaturedLoading() {
   return (
     <>
       <LoadingMessage className="mt-7">Loading the menu…</LoadingMessage>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <ProductGridSkeleton count={4} />
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ProductGridSkeleton count={FEATURED_ITEMS} />
       </div>
     </>
   )
@@ -148,7 +195,7 @@ export default async function HomePage() {
               size="lg"
               className="h-11 gap-2 rounded-full bg-brand px-5 text-sm text-foreground hover:bg-brand-deep"
               nativeButton={false}
-              render={<Link href="/shop" />}
+              render={<Link href="/menu" />}
             >
               See the menu
               <ArrowUpRight className="size-4" />
@@ -159,29 +206,33 @@ export default async function HomePage() {
 
       {/* Category shortcuts */}
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:mt-20 sm:px-6 lg:px-8">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {categoryCards.map((card) => (
-            <Link
-              key={card.label}
-              href={card.href}
-              className="group flex items-center gap-4 rounded-[1.5rem] border border-border/70 bg-card/70 p-5 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-deep/60 hover:bg-card"
-            >
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand/60 text-foreground transition-transform group-hover:scale-105">
-                <card.icon className="size-5" strokeWidth={1.8} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-base font-bold">{card.label}</span>
-                <span className="block truncate text-sm text-muted-foreground">
-                  {card.description}
+        <SectionHeading label="Find your favourite" title="Pizza Categories" />
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {categoryCards.map((card, index) => (
+            <Reveal key={card.category} delay={(index % 3) * 0.08}>
+              <Link
+                href={`/menu?category=${card.category}`}
+                className="group flex h-full items-center gap-4 rounded-[1.5rem] border border-border/70 bg-card/70 p-5 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-deep/60 hover:bg-card"
+              >
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand/60 text-foreground transition-transform group-hover:scale-105">
+                  <card.icon className="size-5" strokeWidth={1.8} />
                 </span>
-              </span>
-              <span className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-                <React.Suspense>
-                  <CategoryCount menu={menu} category={card.category} />
-                </React.Suspense>
-                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-            </Link>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-base font-bold">
+                    {categoryLabels[card.category]}
+                  </span>
+                  <span className="block truncate text-sm text-muted-foreground">
+                    {card.description}
+                  </span>
+                </span>
+                <span className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+                  <React.Suspense>
+                    <CategoryCount menu={menu} category={card.category} />
+                  </React.Suspense>
+                  <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -189,35 +240,32 @@ export default async function HomePage() {
       {/* Featured items and best sellers */}
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:mt-20 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-[0.65rem] font-bold tracking-[0.18em] text-muted-foreground uppercase">
-              Crowd favourites
-            </p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Hot picks from the oven
-            </h2>
-          </div>
+          <SectionHeading
+            label="Fresh from the oven"
+            title="Featured Menu Items"
+          />
           <Button
             variant="ghost"
             className="gap-1.5 rounded-full px-3 text-sm font-semibold"
             nativeButton={false}
-            render={<Link href="/shop" />}
+            render={<Link href="/menu" />}
           >
             View full menu
             <ArrowRight className="size-4" />
           </Button>
         </div>
 
-        <React.Suspense fallback={<HotPicksLoading />}>
-          <HotPicks menu={menu} />
+        <React.Suspense fallback={<FeaturedLoading />}>
+          <FeaturedItems menu={menu} />
         </React.Suspense>
       </section>
 
-      {/* Why PizzaHub */}
+      {/* The benefits */}
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:mt-20 sm:px-6 lg:px-8">
-        <div className="rounded-[2rem] border border-border/70 bg-card/60 p-6 backdrop-blur sm:p-10">
+        <SectionHeading label="The benefits" title="Why Choose PizzaHub?" />
+        <Reveal className="mt-7 rounded-[2rem] border border-border/70 bg-card/60 p-6 backdrop-blur sm:p-10">
           <div className="grid gap-8 md:grid-cols-3">
-            {highlights.map((item) => (
+            {reasons.map((item) => (
               <div key={item.title} className="flex gap-4">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand/70">
                   <item.icon className="size-5" strokeWidth={1.8} />
@@ -231,23 +279,54 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
+      </section>
+
+      {/* Ordering, step by step */}
+      <section className="mx-auto mt-16 max-w-7xl px-4 sm:mt-20 sm:px-6 lg:px-8">
+        <SectionHeading label="Four easy steps" title="How PizzaHub Works" />
+        <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, index) => (
+            <li key={step.title}>
+              <Reveal
+                delay={index * 0.08}
+                className="h-full rounded-[1.75rem] border border-border/70 bg-card/80 p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="flex size-11 items-center justify-center rounded-2xl bg-brand/70">
+                    <step.icon className="size-5" strokeWidth={1.8} />
+                  </span>
+                  <span
+                    className="text-3xl font-extrabold text-muted-foreground/40"
+                    aria-hidden="true"
+                  >
+                    {index + 1}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-base font-bold">{step.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {step.text}
+                </p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* Closing call-to-action */}
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:mt-20 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-5 rounded-[2rem] bg-brand p-7 shadow-[0_30px_60px_-40px_rgba(36,26,16,0.6)] sm:flex-row sm:items-center sm:p-9">
           <div>
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
               Hungry already?
             </h2>
             <p className="mt-1 max-w-md text-sm text-foreground/70 sm:text-base">
-              Build your perfect pizza, add a drink and a side — free delivery
-              over $30.
+              Pick a pizza, add a side and a drink, and we&apos;ll get it to
+              your door.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            {shopCategories.slice(0, 3).map((category) => (
+            {menuLinks.slice(0, 3).map((category) => (
               <Button
                 key={category.id}
                 variant="outline"
