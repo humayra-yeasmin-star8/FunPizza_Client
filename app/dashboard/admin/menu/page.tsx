@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 import type { AdminMenuItem } from "@/lib/admin"
 import type { Page } from "@/lib/dashboard"
-import { categoryOptions, formatPrice } from "@/lib/menu-data"
+import { categoryLabels, categoryOptions, formatPrice } from "@/lib/menu-data"
 import { single, toQuery, type SearchParams } from "@/lib/search-params"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
@@ -37,7 +37,7 @@ export default async function AdminMenuPage({
   return (
     <DashboardPage
       title="Manage menu items"
-      description="Review new items and look after published ones. Only approved items that are turned on show in the shop."
+      description="Review new items and look after published ones. Only approved items that are turned on show on the menu."
     >
       <FilterBar
         action={path}
@@ -52,7 +52,7 @@ export default async function AdminMenuPage({
             value: filters.status,
             options: [
               { value: "pending", label: "Pending" },
-              { value: "approved", label: "Approved" },
+              { value: "approved", label: "On the menu" },
               { value: "inactive", label: "Turned off" },
               { value: "rejected", label: "Rejected" },
             ],
@@ -90,7 +90,7 @@ export default async function AdminMenuPage({
               </div>
             </td>
             <td>{item.vendor ?? "PizzaHub"}</td>
-            <td className="capitalize">{item.category}</td>
+            <td>{categoryLabels[item.category]}</td>
             <td className="tabular-nums">{formatPrice(item.price)}</td>
             <td>
               <ItemStatus item={item} />

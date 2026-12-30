@@ -38,7 +38,7 @@ export function Checkout() {
           size="lg"
           className="h-12 gap-2 rounded-full px-6 text-base"
           nativeButton={false}
-          render={<Link href="/shop" />}
+          render={<Link href="/menu" />}
         >
           Order something else
           <ArrowRight className="size-4" />
@@ -63,7 +63,7 @@ export function Checkout() {
           size="lg"
           className="h-12 gap-2 rounded-full px-6 text-base"
           nativeButton={false}
-          render={<Link href="/shop" />}
+          render={<Link href="/menu" />}
         >
           Continue shopping
           <ArrowRight className="size-4" />

@@ -1,10 +1,11 @@
+import type { DayCount } from "@/lib/dashboard"
 import type { MenuCategory } from "@/lib/menu-data"
 
 export type OrderStatus = "pending" | "accepted" | "rejected" | "cancelled"
 
 export type Order = {
   id: string
-  menuItemId: string
+  itemId: string
   itemName: string
   /** The item's current photo, or null if it was deleted. */
   image: string | null
@@ -34,6 +35,8 @@ export type OrdersOverview = {
   pending: number
   accepted: number
   rejected: number
+  cancelled: number
+  ordersByDay: DayCount[]
 }
 
 export const orderStatuses = {
@@ -43,9 +46,9 @@ export const orderStatuses = {
   cancelled: { tone: "neutral", label: "Cancelled" },
 } as const
 
-export const orderStatusOptions = Object.entries(orderStatuses).map(
-  ([value, { label }]) => ({ value, label })
-)
+export const orderStatusOptions = (
+  Object.keys(orderStatuses) as OrderStatus[]
+).map((value) => ({ value, label: orderStatuses[value].label }))
 
 /** The first and last delivery dates to offer. The server checks them too. */
 export function deliveryDates() {

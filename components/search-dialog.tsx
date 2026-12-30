@@ -1,11 +1,17 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import { Check, Plus, Search, SearchX, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { getMenu } from "@/lib/menu"
-import { formatPrice, type MenuCategory, type Product } from "@/lib/menu-data"
+import {
+  categoryLabels,
+  formatPrice,
+  menuCategories,
+  type Product,
+} from "@/lib/menu-data"
 import { useCart } from "@/components/cart/cart-provider"
 import { ProductImage } from "@/components/product-image"
 import { Button } from "@/components/ui/button"
@@ -17,12 +23,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-
-const categoryLabels: Record<MenuCategory, string> = {
-  pizzas: "Pizzas",
-  drinks: "Drinks",
-  sides: "Sides",
-}
 
 type SearchDialogProps = {
   open: boolean
@@ -66,13 +66,13 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const normalized = query.trim().toLowerCase()
   const results = normalized
     ? products.filter((product) =>
-        `${product.name} ${product.description} ${categoryLabels[product.category]} ${product.location ?? ""}`
+        `${product.name} ${product.description} ${categoryLabels[product.category]} ${product.location ?? ""} ${product.vendor?.name ?? ""}`
           .toLowerCase()
           .includes(normalized)
       )
     : products
 
-  const grouped = (Object.keys(categoryLabels) as MenuCategory[])
+  const grouped = menuCategories
     .map((category) => ({
       category,
       items: results.filter((product) => product.category === category),
@@ -133,7 +133,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
               />
               <p className="font-medium">No results for “{query.trim()}”</p>
               <p className="text-sm text-muted-foreground">
-                Try “pepperoni”, “drinks” or “garlic bread”.
+                Try “pepperoni”, “sides” or “garlic bread”.
               </p>
             </div>
           ) : (
@@ -152,7 +152,13 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                         />
                         <div className="min-w-0 flex-1">
                           <p className="flex items-center gap-2 truncate text-sm font-semibold">
-                            {product.name}
+                            <DialogClose
+                              nativeButton={false}
+                              render={<Link href={`/menu/${product.id}`} />}
+                              className="truncate underline-offset-4 hover:underline"
+                            >
+                              {product.name}
+                            </DialogClose>
                             {product.bestSeller ? (
                               <span className="rounded-full bg-brand px-2 py-0.5 text-[0.6rem] font-bold tracking-wide text-foreground uppercase">
                                 Best seller

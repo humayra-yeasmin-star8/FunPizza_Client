@@ -58,7 +58,14 @@ export default async function AdminUsersPage({
       >
         {(user) => (
           <tr key={user.id}>
-            <td className="font-semibold">{user.name}</td>
+            <td>
+              <p className="font-semibold">{user.name}</p>
+              {user.businessName ? (
+                <p className="text-xs text-muted-foreground">
+                  {user.businessName}
+                </p>
+              ) : null}
+            </td>
             <td>{user.email}</td>
             <td className="capitalize">{user.role ?? "None"}</td>
             <td>

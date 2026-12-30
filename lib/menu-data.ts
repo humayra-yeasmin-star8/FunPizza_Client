@@ -1,12 +1,24 @@
-export type MenuCategory = "pizzas" | "drinks" | "sides"
+export type MenuCategory =
+  "classic" | "vegetarian" | "meat-lovers" | "specialty" | "sides" | "beverages"
 
-export const categoryOptions: { value: MenuCategory; label: string }[] = [
-  { value: "pizzas", label: "Pizzas" },
-  { value: "drinks", label: "Drinks" },
-  { value: "sides", label: "Sides" },
-]
+export const categoryLabels: Record<MenuCategory, string> = {
+  classic: "Classic Pizzas",
+  vegetarian: "Vegetarian Pizzas",
+  "meat-lovers": "Meat Lovers",
+  specialty: "Specialty / Gourmet Pizzas",
+  sides: "Sides & Appetizers",
+  beverages: "Beverages & Desserts",
+}
 
-export type MenuItemStatus = "pending" | "approved" | "rejected"
+export const menuCategories = Object.keys(categoryLabels) as MenuCategory[]
+
+export const categoryOptions = menuCategories.map((value) => ({
+  value,
+  label: categoryLabels[value],
+}))
+
+/** "approved" items are on the menu. "inactive" ones are switched off. */
+export type MenuItemStatus = "pending" | "approved" | "rejected" | "inactive"
 
 /** A menu item, as the server sends it. */
 export type Product = {
@@ -22,29 +34,25 @@ export type Product = {
   veg: boolean
   /** Sold by a Premium vendor, so it's listed first. */
   featured: boolean
-}
-
-/** Everything the details page shows. */
-export type ProductDetails = Product & {
-  ingredients: string[]
   /** Null if nobody can take orders for it right now. */
   vendor: { id: string; name: string } | null
 }
 
-export const shopCategories = [
-  { id: "pizzas", label: "All pizzas", href: "/shop?category=pizzas" },
-  {
-    id: "best-sellers",
-    label: "Best sellers",
-    href: "/shop?category=best-sellers",
-  },
-  { id: "drinks", label: "Drinks", href: "/shop?category=drinks" },
-  { id: "sides", label: "Sides", href: "/shop?category=sides" },
-] as const
+/** Everything the details page shows. */
+export type ProductDetails = Product & {
+  images: string[]
+  ingredients: string[]
+}
+
+/** The menu's filters, as links. */
+export const menuLinks = [
+  { id: "best-sellers", label: "Best sellers" },
+  ...menuCategories.map((id) => ({ id, label: categoryLabels[id] })),
+].map((link) => ({ ...link, href: `/menu?category=${link.id}` }))
 
 export const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Shop", href: "/shop" },
+  { label: "Browse Menu", href: "/menu" },
   { label: "Collections", href: "/collections" },
   { label: "Contact", href: "/contact" },
 ] as const

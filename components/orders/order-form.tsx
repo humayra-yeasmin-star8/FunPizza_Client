@@ -59,7 +59,7 @@ export function OrderForm({
       const result = await apiFetch<{ message: string }>("/api/orders", {
         method: "POST",
         body: JSON.stringify({
-          menuItemId: item.id,
+          itemId: item.id,
           deliveryDate: form.get("deliveryDate"),
           deliveryAddress: form.get("deliveryAddress"),
           message: form.get("message"),

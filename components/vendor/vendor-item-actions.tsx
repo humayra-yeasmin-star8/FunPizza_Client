@@ -10,9 +10,10 @@ import { Button } from "@/components/ui/button"
 /** Puts an approved item on the menu or takes it off. */
 export function AvailabilityButton({ item }: { item: VendorMenuItem }) {
   const { run, pending } = useApiAction()
-  if (item.status !== "approved") return null
+  if (item.status !== "approved" && item.status !== "inactive") return null
 
-  const label = item.isActive ? "Turn off" : "Turn on"
+  const isActive = item.status === "approved"
+  const label = isActive ? "Turn off" : "Turn on"
   return (
     <Button
       variant="secondary"
@@ -21,7 +22,7 @@ export function AvailabilityButton({ item }: { item: VendorMenuItem }) {
       loading={pending}
       onClick={() =>
         run(`/api/vendor/menu/${item.id}`, "PATCH", {
-          isActive: !item.isActive,
+          isActive: !isActive,
         })
       }
       aria-label={`${label} ${item.name}`}

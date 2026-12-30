@@ -6,6 +6,9 @@ export type Page<T> = {
   pages: number
 }
 
+/** How many things happened on one day (YYYY-MM-DD). */
+export type DayCount = { date: string; count: number }
+
 /** Dates are shown as they are in Dhaka, wherever the page is rendered. */
 export function formatDate(value: string) {
   return new Date(value).toLocaleDateString("en-US", {

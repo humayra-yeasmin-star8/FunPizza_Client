@@ -1,3 +1,4 @@
+import type { DayCount } from "@/lib/dashboard"
 import type { MenuCategory, MenuItemStatus } from "@/lib/menu-data"
 import type { Role } from "@/lib/roles"
 
@@ -10,6 +11,8 @@ export type AdminOverview = {
   menuItems: number
   pendingMenuItems: number
   transactions: number
+  ordersByDay: DayCount[]
+  menuByCategory: { category: MenuCategory; count: number }[]
 }
 
 export type AdminUser = {
@@ -19,6 +22,9 @@ export type AdminUser = {
   emailVerified: boolean
   role: Role | null
   isBlocked: boolean
+  businessName: string | null
+  /** Null for everyone except vendors. */
+  plan: "free" | "premium" | null
   createdAt: string
 }
 
@@ -33,7 +39,6 @@ export type AdminMenuItem = {
   image: string | null
   location: string | null
   status: MenuItemStatus | null
-  isActive: boolean
   vendor: string | null
   createdAt: string
 }
@@ -43,6 +48,7 @@ export type AdminTransaction = {
   vendor: { name: string; email: string } | null
   plan: string
   amount: number
+  currency: string
   status: "pending" | "paid" | "failed"
   createdAt: string
 }

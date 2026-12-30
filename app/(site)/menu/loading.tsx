@@ -2,7 +2,7 @@ import { LoadingMessage } from "@/components/loading-message"
 import { ProductGridSkeleton } from "@/components/product-grid-skeleton"
 import { Skeleton } from "@/components/ui/skeleton"
 
-export default function ShopLoading() {
+export default function MenuLoading() {
   return (
     <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
       <Skeleton className="h-3 w-20" />

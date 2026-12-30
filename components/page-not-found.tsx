@@ -12,7 +12,7 @@ export function PageNotFound() {
       <Button
         className="h-11 rounded-full px-6"
         nativeButton={false}
-        render={<Link href="/shop" />}
+        render={<Link href="/menu" />}
       >
         See the menu
       </Button>

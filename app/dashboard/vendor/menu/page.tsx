@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Plus } from "lucide-react"
 
 import type { Page } from "@/lib/dashboard"
-import { formatPrice } from "@/lib/menu-data"
+import { categoryLabels, formatPrice } from "@/lib/menu-data"
 import { single, toQuery, type SearchParams } from "@/lib/search-params"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
@@ -89,7 +89,7 @@ export default async function VendorMenuPage({
             label: "Status",
             value: filters.status,
             options: [
-              { value: "active", label: "On the menu" },
+              { value: "approved", label: "On the menu" },
               { value: "inactive", label: "Turned off" },
               { value: "pending", label: "Pending" },
               { value: "rejected", label: "Rejected" },
@@ -123,8 +123,8 @@ export default async function VendorMenuPage({
                   >
                     {item.name}
                   </Link>
-                  <p className="text-xs text-muted-foreground capitalize">
-                    {item.category}
+                  <p className="text-xs text-muted-foreground">
+                    {categoryLabels[item.category]}
                     {item.location ? ` · ${item.location}` : ""}
                   </p>
                 </div>

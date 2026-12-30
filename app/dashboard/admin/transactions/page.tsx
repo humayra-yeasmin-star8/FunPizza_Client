@@ -71,9 +71,12 @@ export default async function AdminTransactionsPage({
                 {transaction.vendor?.email}
               </p>
             </td>
-            <td>{transaction.plan}</td>
+            <td className="capitalize">{transaction.plan}</td>
             <td className="font-semibold tabular-nums">
-              {formatPrice(transaction.amount)}
+              {formatPrice(transaction.amount)}{" "}
+              <span className="text-xs font-normal text-muted-foreground uppercase">
+                {transaction.currency}
+              </span>
             </td>
             <td>
               <StatusBadge {...statusBadges[transaction.status]} />

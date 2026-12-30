@@ -22,7 +22,7 @@ const collections = [
       "2 drinks",
     ],
     price: 39.9,
-    href: "/shop?category=best-sellers",
+    href: "/menu?category=best-sellers",
     emoji: "🍕",
     accent: "from-brand via-brand/70 to-brand-deep/50",
   },
@@ -38,7 +38,7 @@ const collections = [
       "Chicken wings",
     ],
     price: 34.5,
-    href: "/shop?category=pizzas",
+    href: "/menu?category=meat-lovers",
     emoji: "🥓",
     accent: "from-brand-red/85 via-brand-red/45 to-brand/40",
   },
@@ -54,7 +54,7 @@ const collections = [
       "Sparkling water",
     ],
     price: 32,
-    href: "/shop?category=pizzas",
+    href: "/menu?category=vegetarian",
     emoji: "🥗",
     accent: "from-emerald-300/80 via-brand/40 to-background",
   },
@@ -145,7 +145,7 @@ export default function CollectionsPage() {
         <Button
           className="h-11 gap-2 rounded-full bg-foreground px-5 text-background hover:bg-foreground/90"
           nativeButton={false}
-          render={<Link href="/shop" />}
+          render={<Link href="/menu" />}
         >
           Browse everything
           <ArrowRight className="size-4" />

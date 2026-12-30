@@ -89,12 +89,12 @@ function SidebarContent({
 
       <div className="space-y-1 border-t border-sidebar-border p-3">
         <Link
-          href="/shop"
+          href="/menu"
           onClick={onNavigate}
           className={cn(rowClass, idleClass)}
         >
           <Store className="size-[18px]" aria-hidden="true" />
-          Back to the shop
+          Browse the menu
         </Link>
         <Link
           href="/profile"
@@ -102,7 +102,7 @@ function SidebarContent({
           className={cn(rowClass, idleClass)}
         >
           <UserRound className="size-[18px]" aria-hidden="true" />
-          Profile
+          Profile settings
         </Link>
         <button
           type="button"

@@ -13,15 +13,15 @@ export function MenuItemActions({ item }: { item: AdminMenuItem }) {
   const path = `/api/admin/menu/${item.id}`
 
   const buttons = [
-    item.status !== "approved" && {
+    (item.status === "pending" || item.status === "rejected") && {
       label: "Approve",
       variant: "default" as const,
       body: { status: "approved" },
     },
-    item.status === "approved" && {
-      label: item.isActive ? "Turn off" : "Turn on",
+    (item.status === "approved" || item.status === "inactive") && {
+      label: item.status === "approved" ? "Turn off" : "Turn on",
       variant: "secondary" as const,
-      body: { isActive: !item.isActive },
+      body: { isActive: item.status !== "approved" },
     },
     item.status !== "rejected" && {
       label: "Reject",

@@ -7,9 +7,12 @@ import type { MenuCategory, Product } from "@/lib/menu-data"
 import { cn } from "@/lib/utils"
 
 const emoji: Record<MenuCategory, string> = {
-  pizzas: "🍕",
-  drinks: "🥤",
+  classic: "🍕",
+  vegetarian: "🥬",
+  "meat-lovers": "🥓",
+  specialty: "🧀",
   sides: "🍟",
+  beverages: "🥤",
 }
 
 type ProductImageProps = {
