@@ -1,0 +1,59 @@
+[
+  {
+    "_id": {
+      "$oid": "6b3500000000000000000001"
+    },
+    "name": "Garden Feast (sample)",
+    "description": "Sample item for testing admin review",
+    "price": 13.5,
+    "category": "pizzas",
+    "bestSeller": false,
+    "veg": true,
+    "image": "https://images.unsplash.com/photo-1573821663912-569905455b1c?auto=format&fit=crop&w=640&h=480&q=70",
+    "location": "Banani",
+    "ingredients": [
+      "Tomato",
+      "Rocket",
+      "Feta"
+    ],
+    "vendorId": {
+      "$oid": "6b17046bf2ae65a9394bda61"
+    },
+    "status": "pending",
+    "isActive": false,
+    "createdAt": {
+      "$date": "2026-12-30T10:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-30T10:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3500000000000000000002"
+    },
+    "name": "Skinny Fries (sample)",
+    "description": "Sample item for testing admin review",
+    "price": 4.2,
+    "category": "sides",
+    "bestSeller": false,
+    "veg": true,
+    "image": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=640&h=480&q=70",
+    "location": "Gulshan",
+    "ingredients": [
+      "Potato",
+      "Sea salt"
+    ],
+    "vendorId": {
+      "$oid": "6b17046bf2ae65a9394bda61"
+    },
+    "status": "pending",
+    "isActive": false,
+    "createdAt": {
+      "$date": "2026-12-30T11:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-30T11:00:00Z"
+    }
+  }
+]

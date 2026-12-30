@@ -1,0 +1,44 @@
+[
+  {
+    "_id": {
+      "$oid": "6b3600000000000000000001"
+    },
+    "vendorId": {
+      "$oid": "6b17046bf2ae65a9394bda61"
+    },
+    "plan": "Monthly (sample)",
+    "amount": 9.99,
+    "status": "paid",
+    "createdAt": {
+      "$date": "2026-12-10T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3600000000000000000002"
+    },
+    "vendorId": {
+      "$oid": "6b17046bf2ae65a9394bda61"
+    },
+    "plan": "Monthly (sample)",
+    "amount": 9.99,
+    "status": "failed",
+    "createdAt": {
+      "$date": "2026-12-09T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3600000000000000000003"
+    },
+    "vendorId": {
+      "$oid": "6b17046bf2ae65a9394bda61"
+    },
+    "plan": "Yearly (sample)",
+    "amount": 99,
+    "status": "pending",
+    "createdAt": {
+      "$date": "2026-12-28T09:00:00Z"
+    }
+  }
+]

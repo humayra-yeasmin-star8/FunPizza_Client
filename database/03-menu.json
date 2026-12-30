@@ -21,7 +21,9 @@
     },
     "updatedAt": {
       "$date": "2026-12-30T15:42:54.049Z"
-    }
+    },
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -44,7 +46,9 @@
     "updatedAt": {
       "$date": "2026-12-07T16:12:17.793Z"
     },
-    "location": "Gulshan"
+    "location": "Gulshan",
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -67,7 +71,9 @@
     },
     "updatedAt": {
       "$date": "2026-12-30T15:42:54.049Z"
-    }
+    },
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -93,7 +99,9 @@
     },
     "updatedAt": {
       "$date": "2026-12-30T15:42:54.049Z"
-    }
+    },
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -117,7 +125,9 @@
     "updatedAt": {
       "$date": "2026-12-07T16:12:17.793Z"
     },
-    "location": "Dhanmondi"
+    "location": "Dhanmondi",
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -142,7 +152,9 @@
     },
     "updatedAt": {
       "$date": "2026-12-30T15:42:54.049Z"
-    }
+    },
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -165,7 +177,9 @@
     "updatedAt": {
       "$date": "2026-12-07T16:12:17.793Z"
     },
-    "location": "Gulshan"
+    "location": "Gulshan",
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -188,7 +202,9 @@
     },
     "updatedAt": {
       "$date": "2026-12-30T15:42:54.049Z"
-    }
+    },
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -210,7 +226,9 @@
     },
     "updatedAt": {
       "$date": "2026-12-30T15:42:54.049Z"
-    }
+    },
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -231,7 +249,9 @@
     },
     "updatedAt": {
       "$date": "2026-12-30T15:42:54.049Z"
-    }
+    },
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -255,7 +275,9 @@
       "$date": "2026-12-07T16:12:17.793Z"
     },
     "veg": true,
-    "location": "Dhanmondi"
+    "location": "Dhanmondi",
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -279,7 +301,9 @@
     },
     "updatedAt": {
       "$date": "2026-12-30T15:42:54.049Z"
-    }
+    },
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -302,7 +326,9 @@
     },
     "updatedAt": {
       "$date": "2026-12-30T15:42:54.049Z"
-    }
+    },
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -326,7 +352,9 @@
     },
     "updatedAt": {
       "$date": "2026-12-30T15:42:54.049Z"
-    }
+    },
+    "status": "approved",
+    "isActive": true
   },
   {
     "_id": {
@@ -350,6 +378,8 @@
     },
     "updatedAt": {
       "$date": "2026-12-30T15:42:54.049Z"
-    }
+    },
+    "status": "approved",
+    "isActive": true
   }
 ]

@@ -5,6 +5,7 @@ import { SlidersHorizontal } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { getMenu } from "@/lib/menu"
 import { shopCategories } from "@/lib/menu-data"
+import { single, toQuery, type SearchParams } from "@/lib/search-params"
 import { ProductCard } from "@/components/product-card"
 import { ShopFilters } from "@/components/shop-filters"
 
@@ -22,16 +23,7 @@ const tabs = [
 ]
 
 type ShopPageProps = {
-  searchParams: Promise<{
-    category?: string | string[]
-    location?: string | string[]
-    sort?: string | string[]
-  }>
-}
-
-/** Ignores repeated values such as `?sort=a&sort=b`. */
-function single(value: string | string[] | undefined) {
-  return typeof value === "string" ? value : ""
+  searchParams: SearchParams
 }
 
 export default async function ShopPage({ searchParams }: ShopPageProps) {
@@ -50,11 +42,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
   // Keeps the chosen location and sorting when switching category.
   function tabHref(id: string) {
-    const query = new URLSearchParams()
-    if (id !== "all") query.set("category", id)
-    if (location) query.set("location", location)
-    if (sort) query.set("sort", sort)
-    return query.size > 0 ? `/shop?${query}` : "/shop"
+    const category = id === "all" ? "" : id
+    return `/shop${toQuery({ category, location, sort })}`
   }
 
   const activeLabel =

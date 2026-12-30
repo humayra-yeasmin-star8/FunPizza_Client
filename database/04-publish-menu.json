@@ -1,0 +1,14 @@
+{
+  "collection": "menu",
+  "filter": {
+    "status": {
+      "$exists": false
+    }
+  },
+  "update": {
+    "$set": {
+      "status": "approved",
+      "isActive": true
+    }
+  }
+}

@@ -12,7 +12,11 @@ export const guestLinks: AccountLink[] = [
 const roleLinks: Record<Role, AccountLink[]> = {
   customer: [{ label: "Checkout", href: "/checkout" }],
   vendor: [],
-  admin: [],
+  admin: [
+    { label: "Manage users", href: "/dashboard/admin/users" },
+    { label: "Manage menu items", href: "/dashboard/admin/menu" },
+    { label: "Transactions", href: "/dashboard/admin/transactions" },
+  ],
 }
 
 /** Links for a signed-in user, based on their role. */

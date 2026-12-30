@@ -13,7 +13,7 @@ const emoji: Record<MenuCategory, string> = {
 }
 
 type ProductImageProps = {
-  product: Product
+  product: Pick<Product, "name" | "image" | "category">
   /** Sizes and rounds the box; the photo fills it. */
   className?: string
 }
