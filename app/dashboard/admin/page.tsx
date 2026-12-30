@@ -10,6 +10,7 @@ export default async function AdminDashboardPage() {
 
   return (
     <DashboardShell
+      role="admin"
       label="Admin dashboard"
       title={`Welcome, ${user.name}`}
       description="Your tools for managing users and orders will appear here."

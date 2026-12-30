@@ -4,10 +4,11 @@ import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowRight, Loader2, Pizza, Store } from "lucide-react"
+import { ArrowRight, Loader2 } from "lucide-react"
 
 import { signIn, signUp } from "@/lib/auth-client"
 import { isSignUpRole } from "@/lib/roles"
+import { RoleIcon } from "@/components/role-icon"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -21,8 +22,8 @@ type AuthFormProps = {
 }
 
 const roleOptions = [
-  { value: "customer", label: "Customer", hint: "Order pizza", icon: Pizza },
-  { value: "vendor", label: "Vendor", hint: "Sell pizza", icon: Store },
+  { value: "customer", label: "Customer", hint: "Order pizza" },
+  { value: "vendor", label: "Vendor", hint: "Sell pizza" },
 ] as const
 
 function GoogleIcon() {
@@ -166,7 +167,7 @@ export function AuthForm({
                       defaultChecked={option.value === "customer"}
                       className="sr-only"
                     />
-                    <option.icon className="size-5" strokeWidth={1.8} />
+                    <RoleIcon role={option.value} className="size-5" />
                     <span>
                       <span className="block text-sm font-semibold">
                         {option.label}

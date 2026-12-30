@@ -10,6 +10,7 @@ export default async function VendorDashboardPage() {
 
   return (
     <DashboardShell
+      role="vendor"
       label="Vendor dashboard"
       title={`Welcome, ${user.name}`}
       description="Your menu and incoming orders will appear here."

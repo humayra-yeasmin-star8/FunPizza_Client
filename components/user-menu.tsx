@@ -12,6 +12,7 @@ import {
 
 import { signOut, useSession } from "@/lib/auth-client"
 import { roleHome } from "@/lib/roles"
+import { RoleIcon } from "@/components/role-icon"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -28,7 +29,6 @@ export function UserMenu() {
   const router = useRouter()
 
   const user = session?.user
-  const initial = user?.name?.trim()?.charAt(0)?.toUpperCase()
 
   async function handleSignOut() {
     await signOut()
@@ -48,8 +48,8 @@ export function UserMenu() {
           />
         }
       >
-        {initial ? (
-          <span className="text-xs font-bold">{initial}</span>
+        {user ? (
+          <RoleIcon role={user.role} className="size-[18px]" />
         ) : (
           <UserRound className="size-[18px]" strokeWidth={1.8} />
         )}
@@ -63,8 +63,8 @@ export function UserMenu() {
         {user ? (
           <>
             <div className="flex items-center gap-3 rounded-xl px-2 py-2">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold">
-                {initial ?? <UserRound className="size-4" />}
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand text-foreground">
+                <RoleIcon role={user.role} className="size-5" />
               </div>
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold">{user.name}</p>

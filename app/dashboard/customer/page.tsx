@@ -13,6 +13,7 @@ export default async function CustomerDashboardPage() {
 
   return (
     <DashboardShell
+      role="customer"
       label="Your account"
       title={`Welcome, ${user.name}`}
       description="Your orders will appear here."
