@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Check, Clock } from "lucide-react"
+import { Check, Clock, Loader2 } from "lucide-react"
 
 import { apiFetch } from "@/lib/api"
 import { formatDate } from "@/lib/dashboard"
@@ -75,7 +75,13 @@ export function PaymentConfirmation() {
 
   return (
     <PaymentResult
-      icon={<Clock className="size-7" />}
+      icon={
+        waiting ? (
+          <Loader2 className="size-7 animate-spin" />
+        ) : (
+          <Clock className="size-7" />
+        )
+      }
       title={waiting ? "Confirming your payment…" : "Not confirmed yet"}
       actions={waiting ? null : planLink}
     >

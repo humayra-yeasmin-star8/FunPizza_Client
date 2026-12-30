@@ -4,7 +4,7 @@ import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowRight, Loader2 } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { toast } from "sonner"
 
 import { signIn, signUp } from "@/lib/auth-client"
@@ -70,6 +70,7 @@ export function AuthForm({
   const otherPage = isSignUp ? "/sign-in" : "/sign-up"
   const router = useRouter()
   const [pending, setPending] = React.useState(false)
+  const [openingGoogle, setOpeningGoogle] = React.useState(false)
   const [role, setRole] = React.useState<SignUpRole>("customer")
   const [error, setError] = React.useState<string | null>(
     googleError
@@ -115,6 +116,7 @@ export function AuthForm({
 
   async function handleGoogle() {
     setError(null)
+    setOpeningGoogle(true)
     try {
       const result = await signIn.social({
         provider: "google",
@@ -123,10 +125,13 @@ export function AuthForm({
         errorCallbackURL: `${isSignUp ? "/sign-up" : "/sign-in"}?redirect=${encodeURIComponent(redirectTo)}`,
         additionalData: isSignUp ? { role } : undefined,
       })
-      if (result.error) toast.error("Google sign-in is not available right now")
+      // Without an error, the browser is already on its way to Google.
+      if (!result.error) return
     } catch {
-      toast.error("Google sign-in is not available right now")
+      // The message below covers this too.
     }
+    toast.error("Google sign-in is not available right now")
+    setOpeningGoogle(false)
   }
 
   return (
@@ -192,9 +197,10 @@ export function AuthForm({
               type="button"
               variant="outline"
               className="mt-6 h-11 w-full gap-2 rounded-full bg-background/60 text-sm"
+              loading={openingGoogle}
               onClick={handleGoogle}
             >
-              <GoogleIcon />
+              {openingGoogle ? null : <GoogleIcon />}
               Continue with Google
             </Button>
 
@@ -272,10 +278,9 @@ export function AuthForm({
           <Button
             type="submit"
             size="lg"
-            disabled={pending}
+            loading={pending}
             className="h-12 w-full gap-2 rounded-full text-base"
           >
-            {pending ? <Loader2 className="size-4 animate-spin" /> : null}
             {isSignUp ? "Create account" : "Sign in"}
             {!pending ? <ArrowRight className="size-4" /> : null}
           </Button>

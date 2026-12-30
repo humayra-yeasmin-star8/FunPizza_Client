@@ -7,6 +7,7 @@ import { toast } from "sonner"
 
 import { apiFetch } from "@/lib/api"
 import { categoryOptions } from "@/lib/menu-data"
+import { badPhotoMessage, isPhoto } from "@/lib/photo"
 import { cn } from "@/lib/utils"
 import type { VendorMenuItem } from "@/lib/vendor"
 import { ProductImage } from "@/components/product-image"
@@ -15,28 +16,10 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
 const listPath = "/dashboard/vendor/menu"
-const PHOTO_TIMEOUT = 10_000
 
 const controlClass = "h-11 rounded-xl bg-background/60"
 const nativeClass =
   "w-full rounded-xl border border-input bg-background/60 px-3 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-
-/** Whether the address is really a photo, not a web page or a broken link. */
-function isPhoto(url: string): Promise<boolean> {
-  return new Promise((resolve) => {
-    const photo = new Image()
-    const timer = setTimeout(() => resolve(false), PHOTO_TIMEOUT)
-    photo.onload = () => {
-      clearTimeout(timer)
-      resolve(true)
-    }
-    photo.onerror = () => {
-      clearTimeout(timer)
-      resolve(false)
-    }
-    photo.src = url
-  })
-}
 
 type ItemFormProps = {
   /** The item to edit. Leave out to add a new one. */
@@ -59,9 +42,7 @@ export function ItemForm({ item, locations }: ItemFormProps) {
     setError("")
     try {
       if (image !== item?.image && !(await isPhoto(image))) {
-        setError(
-          "That link doesn't open a photo. Right-click the photo, choose “Copy image address” and paste that."
-        )
+        setError(badPhotoMessage)
         setSaving(false)
         return
       }
@@ -245,7 +226,7 @@ export function ItemForm({ item, locations }: ItemFormProps) {
         <Button
           type="submit"
           className="h-11 rounded-full px-6"
-          disabled={saving}
+          loading={saving}
         >
           {saving ? "Saving…" : "Send for approval"}
         </Button>

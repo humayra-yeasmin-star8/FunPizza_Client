@@ -7,6 +7,7 @@ import { requireRole } from "@/lib/session"
 import type { VendorOverview } from "@/lib/vendor"
 import { DashboardPage } from "@/components/dashboard/dashboard-page"
 import { StatCards } from "@/components/dashboard/stat-cards"
+import { LoadFailed } from "@/components/load-failed"
 import { PremiumBadge } from "@/components/premium-badge"
 import { Button } from "@/components/ui/button"
 
@@ -69,10 +70,7 @@ export default async function VendorDashboardPage() {
           />
         </>
       ) : (
-        <p role="alert" className="text-sm text-destructive">
-          We couldn&apos;t load your totals. Please refresh the page in a
-          moment.
-        </p>
+        <LoadFailed message="We couldn't load your totals" />
       )}
     </DashboardPage>
   )

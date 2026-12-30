@@ -3,6 +3,8 @@ import Link from "next/link"
 
 import type { Page } from "@/lib/dashboard"
 import { toQuery } from "@/lib/search-params"
+import { LinkSpinner } from "@/components/link-spinner"
+import { LoadFailed } from "@/components/load-failed"
 import { Button } from "@/components/ui/button"
 
 type DataTableProps<T> = {
@@ -25,12 +27,13 @@ export function DataTable<T>({
   filters,
   children,
 }: DataTableProps<T>) {
-  if (!data || data.items.length === 0) {
+  if (!data) {
+    return <LoadFailed className="mt-4" message="We couldn't load this list" />
+  }
+  if (data.items.length === 0) {
     return (
       <p className="mt-4 rounded-[1.75rem] border border-dashed border-border bg-card/50 px-6 py-16 text-center text-sm text-muted-foreground">
-        {data
-          ? emptyMessage
-          : "We couldn't load this list. Check that the PizzaHub server is running, then refresh the page."}
+        {emptyMessage}
       </p>
     )
   }
@@ -76,6 +79,7 @@ export function DataTable<T>({
                 render={<Link href={pageLink(data.page - 1)} />}
               >
                 Previous
+                <LinkSpinner />
               </Button>
             ) : null}
             {data.page < data.pages ? (
@@ -86,6 +90,7 @@ export function DataTable<T>({
                 render={<Link href={pageLink(data.page + 1)} />}
               >
                 Next
+                <LinkSpinner />
               </Button>
             ) : null}
           </div>

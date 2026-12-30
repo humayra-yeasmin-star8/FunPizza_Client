@@ -1,5 +1,7 @@
+import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { connection } from "next/server"
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,9 +13,11 @@ import {
   UtensilsCrossed,
 } from "lucide-react"
 
-import { getMenu } from "@/lib/menu"
+import { getMenu, type Menu } from "@/lib/menu"
 import { shopCategories } from "@/lib/menu-data"
+import { LoadingMessage } from "@/components/loading-message"
 import { ProductCard } from "@/components/product-card"
+import { ProductGridSkeleton } from "@/components/product-grid-skeleton"
 import { Button } from "@/components/ui/button"
 import { Hero } from "@/app/components/hero"
 
@@ -59,12 +63,57 @@ const highlights = [
   },
 ] as const
 
-export default async function HomePage() {
-  const items = (await getMenu())?.items ?? []
+type MenuPartProps = { menu: Promise<Menu | null> }
+
+/** How many items a category has. */
+async function CategoryCount({
+  menu,
+  category,
+}: MenuPartProps & { category: string }) {
+  const items = (await menu)?.items ?? []
+  return items.length > 0
+    ? items.filter((item) => item.category === category).length
+    : null
+}
+
+async function HotPicks({ menu }: MenuPartProps) {
   // Premium vendors' items come first in the menu, so they lead here too.
-  const hotPicks = items
+  const hotPicks = ((await menu)?.items ?? [])
     .filter((item) => item.featured || item.bestSeller)
     .slice(0, 4)
+
+  if (hotPicks.length === 0) {
+    return (
+      <p className="mt-7 text-sm text-muted-foreground">
+        Our best sellers will be back in a moment.
+      </p>
+    )
+  }
+  return (
+    <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {hotPicks.map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </div>
+  )
+}
+
+function HotPicksLoading() {
+  return (
+    <>
+      <LoadingMessage className="mt-7">Loading the menu…</LoadingMessage>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ProductGridSkeleton count={4} />
+      </div>
+    </>
+  )
+}
+
+export default async function HomePage() {
+  // Each visit needs the current menu, so don't build this page in advance.
+  await connection()
+  // Not awaited, so the rest of the page shows straight away.
+  const menu = getMenu()
 
   return (
     <div className="overflow-x-hidden">
@@ -127,10 +176,9 @@ export default async function HomePage() {
                 </span>
               </span>
               <span className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-                {items.length > 0
-                  ? items.filter((item) => item.category === card.category)
-                      .length
-                  : null}
+                <React.Suspense>
+                  <CategoryCount menu={menu} category={card.category} />
+                </React.Suspense>
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </Link>
@@ -160,17 +208,9 @@ export default async function HomePage() {
           </Button>
         </div>
 
-        {hotPicks.length > 0 ? (
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {hotPicks.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        ) : (
-          <p className="mt-7 text-sm text-muted-foreground">
-            Our best sellers will be back in a moment.
-          </p>
-        )}
+        <React.Suspense fallback={<HotPicksLoading />}>
+          <HotPicks menu={menu} />
+        </React.Suspense>
       </section>
 
       {/* Why PizzaHub */}

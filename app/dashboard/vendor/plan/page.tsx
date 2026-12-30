@@ -10,6 +10,7 @@ import type { VendorPlan } from "@/lib/subscription"
 import { cn } from "@/lib/utils"
 import { DashboardPage } from "@/components/dashboard/dashboard-page"
 import { StatusBadge } from "@/components/dashboard/status-badge"
+import { LoadFailed } from "@/components/load-failed"
 import { PremiumBadge } from "@/components/premium-badge"
 import { RenewalButton, UpgradeButton } from "@/components/vendor/plan-actions"
 
@@ -132,9 +133,7 @@ export default async function PlanPage() {
           </div>
         </>
       ) : (
-        <p className="rounded-[1.75rem] border border-dashed border-border bg-card/50 px-6 py-16 text-center text-sm text-muted-foreground">
-          We couldn&apos;t load your plan. Please refresh the page in a moment.
-        </p>
+        <LoadFailed message="We couldn't load your plan" />
       )}
     </DashboardPage>
   )

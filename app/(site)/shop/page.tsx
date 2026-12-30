@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils"
 import { getMenu } from "@/lib/menu"
 import { shopCategories } from "@/lib/menu-data"
 import { single, toQuery, type SearchParams } from "@/lib/search-params"
+import { LinkSpinner } from "@/components/link-spinner"
+import { LoadFailed } from "@/components/load-failed"
 import { ProductCard } from "@/components/product-card"
 import { ShopFilters } from "@/components/shop-filters"
 
@@ -83,13 +85,14 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
             key={tab.id}
             href={tabHref(tab.id)}
             className={cn(
-              "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+              "inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
               active === tab.id
                 ? "border-foreground bg-foreground text-background"
                 : "border-border bg-card/60 text-foreground/75 hover:border-brand-deep/60 hover:bg-card hover:text-foreground"
             )}
           >
             {tab.label}
+            <LinkSpinner />
           </Link>
         ))}
       </div>
@@ -106,16 +109,14 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         />
       </div>
 
-      {items.length === 0 ? (
+      {!menu ? (
+        <LoadFailed className="mt-16" message="We couldn't load the menu" />
+      ) : items.length === 0 ? (
         <div className="mt-16 flex flex-col items-center gap-3 rounded-[2rem] border border-dashed border-border bg-card/50 px-6 py-20 text-center">
           <span className="text-4xl">🍕</span>
-          <p className="text-lg font-semibold">
-            {menu ? "Nothing here yet" : "We couldn't load the menu"}
-          </p>
+          <p className="text-lg font-semibold">Nothing here yet</p>
           <p className="text-sm text-muted-foreground">
-            {menu
-              ? "Try another category or location — the oven is still hot."
-              : "Please refresh the page in a moment."}
+            Try another category or location — the oven is still hot.
           </p>
         </div>
       ) : (

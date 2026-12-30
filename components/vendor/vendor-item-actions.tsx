@@ -18,7 +18,7 @@ export function AvailabilityButton({ item }: { item: VendorMenuItem }) {
       variant="secondary"
       size="sm"
       className="rounded-full px-3"
-      disabled={pending}
+      loading={pending}
       onClick={() =>
         run(`/api/vendor/menu/${item.id}`, "PATCH", {
           isActive: !item.isActive,

@@ -60,7 +60,7 @@ export function DeleteItemButton({ name, path, hint }: DeleteItemButtonProps) {
             </DialogClose>
             <Button
               className="rounded-full bg-brand-red px-4 text-white hover:bg-brand-red/85"
-              disabled={pending}
+              loading={pending}
               onClick={deleteItem}
             >
               Delete item

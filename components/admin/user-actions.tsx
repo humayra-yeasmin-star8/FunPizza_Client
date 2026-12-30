@@ -52,7 +52,7 @@ export function UserActions({ user }: { user: AdminUser }) {
           variant={user.isBlocked ? "secondary" : "destructive"}
           size="sm"
           className="rounded-full px-3"
-          disabled={pending}
+          loading={pending}
           onClick={() =>
             run(`/api/admin/users/${user.id}`, "PATCH", {
               isBlocked: !user.isBlocked,

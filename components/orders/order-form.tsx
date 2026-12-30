@@ -177,7 +177,7 @@ export function OrderForm({
                   type="submit"
                   size="lg"
                   className="h-12 w-full rounded-full text-base"
-                  disabled={sending}
+                  loading={sending}
                 >
                   {sending ? "Placing order…" : "Place order"}
                 </Button>

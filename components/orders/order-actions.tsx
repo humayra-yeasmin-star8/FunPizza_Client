@@ -23,6 +23,7 @@ type OrderActionsProps = {
 export function OrderActions({ order, viewer }: OrderActionsProps) {
   const { run, pending } = useApiAction()
   const [confirmOpen, setConfirmOpen] = React.useState(false)
+  const [accepting, setAccepting] = React.useState(false)
   if (order.status !== "pending") return null
 
   const path = `/api/orders/${order.id}`
@@ -31,7 +32,13 @@ export function OrderActions({ order, viewer }: OrderActionsProps) {
       ? { verb: "Reject", status: "rejected" }
       : { verb: "Cancel", status: "cancelled" }
 
+  function accept() {
+    setAccepting(true)
+    run(path, "PATCH", { status: "accepted" })
+  }
+
   async function refuse() {
+    setAccepting(false)
     await run(path, "PATCH", { status: refusal.status })
     setConfirmOpen(false)
   }
@@ -43,7 +50,8 @@ export function OrderActions({ order, viewer }: OrderActionsProps) {
           size="sm"
           className="rounded-full px-3"
           disabled={pending}
-          onClick={() => run(path, "PATCH", { status: "accepted" })}
+          loading={pending && accepting}
+          onClick={accept}
           aria-label={`Accept order for ${order.itemName}`}
         >
           Accept
@@ -79,7 +87,7 @@ export function OrderActions({ order, viewer }: OrderActionsProps) {
             </DialogClose>
             <Button
               className="rounded-full bg-brand-red px-4 text-white hover:bg-brand-red/85"
-              disabled={pending}
+              loading={pending}
               onClick={refuse}
             >
               {refusal.verb} order

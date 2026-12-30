@@ -7,6 +7,7 @@ import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
 import { DashboardPage } from "@/components/dashboard/dashboard-page"
 import { StatCards } from "@/components/dashboard/stat-cards"
+import { LoadFailed } from "@/components/load-failed"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = { title: "Customer dashboard" }
@@ -48,10 +49,7 @@ export default async function CustomerDashboardPage() {
           }))}
         />
       ) : (
-        <p role="alert" className="text-sm text-destructive">
-          We couldn&apos;t load your totals. Please refresh the page in a
-          moment.
-        </p>
+        <LoadFailed message="We couldn't load your totals" />
       )}
     </DashboardPage>
   )

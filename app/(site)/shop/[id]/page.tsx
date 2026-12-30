@@ -11,6 +11,7 @@ import {
 } from "@/lib/menu-data"
 import { deliveryDates } from "@/lib/orders"
 import { getUser } from "@/lib/session"
+import { LoadFailed } from "@/components/load-failed"
 import { OrderForm } from "@/components/orders/order-form"
 import { PremiumBadge } from "@/components/premium-badge"
 import { ProductImage } from "@/components/product-image"
@@ -175,9 +176,7 @@ export default async function ItemPage({ params }: ItemPageProps) {
           </div>
         </div>
       ) : (
-        <p className="mt-6 rounded-[2rem] border border-dashed border-border bg-card/50 px-6 py-20 text-center text-sm text-muted-foreground">
-          We couldn&apos;t load this item. Please refresh the page in a moment.
-        </p>
+        <LoadFailed className="mt-6" message="We couldn't load this item" />
       )}
     </div>
   )

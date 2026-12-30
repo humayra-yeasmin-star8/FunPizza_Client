@@ -1,5 +1,7 @@
 "use client"
 
+import * as React from "react"
+
 import type { AdminMenuItem } from "@/lib/admin"
 import { DeleteItemButton } from "@/components/dashboard/delete-item-button"
 import { useApiAction } from "@/components/dashboard/use-api-action"
@@ -7,6 +9,7 @@ import { Button } from "@/components/ui/button"
 
 export function MenuItemActions({ item }: { item: AdminMenuItem }) {
   const { run, pending } = useApiAction()
+  const [clicked, setClicked] = React.useState("")
   const path = `/api/admin/menu/${item.id}`
 
   const buttons = [
@@ -36,7 +39,11 @@ export function MenuItemActions({ item }: { item: AdminMenuItem }) {
           size="sm"
           className="rounded-full px-3"
           disabled={pending}
-          onClick={() => run(path, "PATCH", button.body)}
+          loading={pending && clicked === button.label}
+          onClick={() => {
+            setClicked(button.label)
+            run(path, "PATCH", button.body)
+          }}
           aria-label={`${button.label} ${item.name}`}
         >
           {button.label}

@@ -41,11 +41,11 @@ export function UpgradeButton({ label }: { label: string }) {
     <Button
       size="lg"
       className="h-12 gap-2 rounded-full px-6 text-base"
-      disabled={opening}
+      loading={opening}
       onClick={upgrade}
     >
       {opening ? "Opening Stripe…" : label}
-      <ArrowRight className="size-4" />
+      {opening ? null : <ArrowRight className="size-4" />}
     </Button>
   )
 }
@@ -68,7 +68,7 @@ export function RenewalButton({
     return (
       <Button
         className="h-10 rounded-full px-5"
-        disabled={pending}
+        loading={pending}
         onClick={() => run("/api/subscription", "PATCH", { cancel: false })}
       >
         Keep Premium
@@ -110,7 +110,7 @@ export function RenewalButton({
             </DialogClose>
             <Button
               className="rounded-full bg-brand-red px-4 text-white hover:bg-brand-red/85"
-              disabled={pending}
+              loading={pending}
               onClick={cancel}
             >
               Cancel Premium

@@ -5,6 +5,7 @@ import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
 import { DashboardPage } from "@/components/dashboard/dashboard-page"
 import { StatCards } from "@/components/dashboard/stat-cards"
+import { LoadFailed } from "@/components/load-failed"
 
 export const metadata: Metadata = { title: "Admin dashboard" }
 
@@ -30,19 +31,17 @@ export default async function AdminDashboardPage() {
       title={`Welcome, ${user.name}`}
       description="Everything happening on PizzaHub, at a glance."
     >
-      {overview ? null : (
-        <p role="alert" className="mb-4 text-sm text-destructive">
-          We couldn&apos;t load the totals. Check that the PizzaHub server is
-          running, then refresh the page.
-        </p>
+      {overview ? (
+        <StatCards
+          cards={cards.map(({ key, label, href }) => ({
+            label,
+            value: overview[key],
+            href: `/dashboard/admin${href}`,
+          }))}
+        />
+      ) : (
+        <LoadFailed message="We couldn't load the totals" />
       )}
-      <StatCards
-        cards={cards.map(({ key, label, href }) => ({
-          label,
-          value: overview?.[key] ?? "–",
-          href: `/dashboard/admin${href}`,
-        }))}
-      />
     </DashboardPage>
   )
 }

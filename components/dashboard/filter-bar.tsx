@@ -1,6 +1,8 @@
 import Form from "next/form"
 import Link from "next/link"
 
+import { ApplyButton } from "@/components/dashboard/apply-button"
+import { LinkSpinner } from "@/components/link-spinner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
@@ -53,9 +55,7 @@ export function FilterBar({ action, search, selects }: FilterBarProps) {
           ))}
         </select>
       ))}
-      <Button type="submit" className="h-10 rounded-full px-5">
-        Apply
-      </Button>
+      <ApplyButton />
       {values.some(Boolean) ? (
         <Button
           variant="ghost"
@@ -64,6 +64,7 @@ export function FilterBar({ action, search, selects }: FilterBarProps) {
           render={<Link href={action} />}
         >
           Clear
+          <LinkSpinner />
         </Button>
       ) : null}
     </Form>
