@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import type { AdminMenuItem } from "@/lib/admin"
-import { useAdminAction } from "@/components/admin/use-admin-action"
+import { useApiAction } from "@/components/dashboard/use-api-action"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog"
 
 export function MenuItemActions({ item }: { item: AdminMenuItem }) {
-  const { run, pending } = useAdminAction()
+  const { run, pending } = useApiAction()
   const [confirmOpen, setConfirmOpen] = React.useState(false)
   const path = `/api/admin/menu/${item.id}`
 

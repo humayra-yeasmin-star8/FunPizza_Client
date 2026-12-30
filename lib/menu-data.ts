@@ -14,6 +14,13 @@ export type Product = {
   veg: boolean
 }
 
+/** Everything the details page shows. */
+export type ProductDetails = Product & {
+  ingredients: string[]
+  /** Null if nobody can take orders for it right now. */
+  vendor: { id: string; name: string } | null
+}
+
 export const shopCategories = [
   { id: "pizzas", label: "All pizzas", href: "/shop?category=pizzas" },
   {

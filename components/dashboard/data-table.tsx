@@ -1,7 +1,7 @@
 import * as React from "react"
 import Link from "next/link"
 
-import type { Page } from "@/lib/admin"
+import type { Page } from "@/lib/dashboard"
 import { toQuery } from "@/lib/search-params"
 import { Button } from "@/components/ui/button"
 

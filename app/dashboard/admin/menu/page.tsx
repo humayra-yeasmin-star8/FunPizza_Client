@@ -1,15 +1,16 @@
 import type { Metadata } from "next"
 
-import type { AdminMenuItem, Page } from "@/lib/admin"
+import type { AdminMenuItem } from "@/lib/admin"
+import type { Page } from "@/lib/dashboard"
 import { formatPrice } from "@/lib/menu-data"
 import { single, toQuery, type SearchParams } from "@/lib/search-params"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
 import { AdminPage } from "@/components/admin/admin-page"
-import { DataTable } from "@/components/admin/data-table"
-import { FilterBar } from "@/components/admin/filter-bar"
+import { DataTable } from "@/components/dashboard/data-table"
+import { FilterBar } from "@/components/dashboard/filter-bar"
 import { MenuItemActions } from "@/components/admin/menu-item-actions"
-import { StatusBadge } from "@/components/admin/status-badge"
+import { StatusBadge } from "@/components/dashboard/status-badge"
 import { ProductImage } from "@/components/product-image"
 
 export const metadata: Metadata = { title: "Manage menu items" }

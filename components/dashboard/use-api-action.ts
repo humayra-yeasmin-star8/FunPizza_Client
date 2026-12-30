@@ -7,7 +7,7 @@ import { toast } from "sonner"
 import { apiFetch } from "@/lib/api"
 
 /** Sends a change to the server, shows the result, and refreshes the page. */
-export function useAdminAction() {
+export function useApiAction() {
   const router = useRouter()
   const [sending, setSending] = React.useState(false)
   const [refreshing, startTransition] = React.useTransition()

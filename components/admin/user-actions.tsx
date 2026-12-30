@@ -2,9 +2,10 @@
 
 import * as React from "react"
 
-import { formatDate, type AdminUser, type AdminUserDetails } from "@/lib/admin"
+import type { AdminUser, AdminUserDetails } from "@/lib/admin"
+import { formatDate } from "@/lib/dashboard"
 import { apiFetch } from "@/lib/api"
-import { useAdminAction } from "@/components/admin/use-admin-action"
+import { useApiAction } from "@/components/dashboard/use-api-action"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -14,7 +15,7 @@ import {
 } from "@/components/ui/dialog"
 
 export function UserActions({ user }: { user: AdminUser }) {
-  const { run, pending } = useAdminAction()
+  const { run, pending } = useApiAction()
   const [open, setOpen] = React.useState(false)
   const [menuItems, setMenuItems] = React.useState<string>("Loading…")
 

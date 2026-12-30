@@ -11,7 +11,7 @@ export const guestLinks: AccountLink[] = [
 // the account menu, mobile menu and footer.
 const roleLinks: Record<Role, AccountLink[]> = {
   customer: [{ label: "Checkout", href: "/checkout" }],
-  vendor: [],
+  vendor: [{ label: "My orders", href: "/dashboard/vendor/my-orders" }],
   admin: [
     { label: "Manage users", href: "/dashboard/admin/users" },
     { label: "Manage menu items", href: "/dashboard/admin/menu" },

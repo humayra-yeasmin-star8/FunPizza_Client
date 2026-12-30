@@ -1,14 +1,15 @@
 import type { Metadata } from "next"
 
-import { formatDate, type AdminTransaction, type Page } from "@/lib/admin"
+import type { AdminTransaction } from "@/lib/admin"
+import { formatDate, type Page } from "@/lib/dashboard"
 import { formatPrice } from "@/lib/menu-data"
 import { single, toQuery, type SearchParams } from "@/lib/search-params"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
 import { AdminPage } from "@/components/admin/admin-page"
-import { DataTable } from "@/components/admin/data-table"
-import { FilterBar } from "@/components/admin/filter-bar"
-import { StatusBadge } from "@/components/admin/status-badge"
+import { DataTable } from "@/components/dashboard/data-table"
+import { FilterBar } from "@/components/dashboard/filter-bar"
+import { StatusBadge } from "@/components/dashboard/status-badge"
 
 export const metadata: Metadata = { title: "Transactions" }
 

@@ -3,13 +3,6 @@ import type { Role } from "@/lib/roles"
 
 // The shapes the server's /api/admin routes send back.
 
-export type Page<T> = {
-  items: T[]
-  total: number
-  page: number
-  pages: number
-}
-
 export type AdminOverview = {
   users: number
   vendors: number
@@ -52,8 +45,4 @@ export type AdminTransaction = {
   amount: number
   status: "pending" | "paid" | "failed"
   createdAt: string
-}
-
-export function formatDate(value: string) {
-  return new Date(value).toLocaleDateString("en-US", { dateStyle: "medium" })
 }
