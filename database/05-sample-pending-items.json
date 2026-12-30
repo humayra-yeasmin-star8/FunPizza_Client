@@ -3,13 +3,12 @@
     "_id": {
       "$oid": "6b3500000000000000000001"
     },
-    "name": "Garden Feast (sample)",
+    "itemName": "Garden Feast (sample)",
+    "category": "vegetarian",
     "description": "Sample item for testing admin review",
     "price": 13.5,
-    "category": "pizzas",
     "bestSeller": false,
     "veg": true,
-    "image": "https://images.unsplash.com/photo-1573821663912-569905455b1c?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Banani",
     "ingredients": [
       "Tomato",
@@ -20,25 +19,26 @@
       "$oid": "6b355604e40a9b8d321aa550"
     },
     "status": "pending",
-    "isActive": false,
     "createdAt": {
       "$date": "2026-12-30T10:00:00Z"
     },
     "updatedAt": {
       "$date": "2026-12-30T10:00:00Z"
-    }
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1573821663912-569905455b1c?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b3500000000000000000002"
     },
-    "name": "Skinny Fries (sample)",
+    "itemName": "Skinny Fries (sample)",
+    "category": "sides",
     "description": "Sample item for testing admin review",
     "price": 4.2,
-    "category": "sides",
     "bestSeller": false,
     "veg": true,
-    "image": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Gulshan",
     "ingredients": [
       "Potato",
@@ -48,12 +48,14 @@
       "$oid": "6b355604e40a9b8d321aa550"
     },
     "status": "pending",
-    "isActive": false,
     "createdAt": {
       "$date": "2026-12-30T11:00:00Z"
     },
     "updatedAt": {
       "$date": "2026-12-30T11:00:00Z"
-    }
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   }
 ]

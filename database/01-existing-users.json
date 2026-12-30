@@ -1,5 +1,5 @@
 {
-  "collection": "user",
+  "collection": "users",
   "filter": { "isBlocked": { "$exists": false } },
   "update": { "$set": { "isBlocked": false } }
 }

@@ -1,5 +1,5 @@
 {
-  "collection": "user",
+  "collection": "users",
   "filter": { "email": "PUT-THE-EMAIL-HERE" },
   "update": { "$set": { "role": "admin", "isBlocked": false } }
 }

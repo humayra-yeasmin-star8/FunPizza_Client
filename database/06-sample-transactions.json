@@ -6,8 +6,12 @@
     "vendorId": {
       "$oid": "6b355604e40a9b8d321aa550"
     },
-    "plan": "Premium monthly (sample)",
+    "plan": "premium",
     "amount": 4.99,
+    "currency": "usd",
+    "stripeSessionId": null,
+    "stripeSubscriptionId": null,
+    "stripeInvoiceId": "sample-1",
     "status": "paid",
     "createdAt": {
       "$date": "2026-12-10T09:00:00Z"
@@ -20,8 +24,12 @@
     "vendorId": {
       "$oid": "6b355604e40a9b8d321aa550"
     },
-    "plan": "Premium monthly (sample)",
+    "plan": "premium",
     "amount": 4.99,
+    "currency": "usd",
+    "stripeSessionId": null,
+    "stripeSubscriptionId": null,
+    "stripeInvoiceId": "sample-2",
     "status": "failed",
     "createdAt": {
       "$date": "2026-12-09T09:00:00Z"
@@ -34,8 +42,12 @@
     "vendorId": {
       "$oid": "6b355604e40a9b8d321aa550"
     },
-    "plan": "Premium monthly (sample)",
+    "plan": "premium",
     "amount": 4.99,
+    "currency": "usd",
+    "stripeSessionId": null,
+    "stripeSubscriptionId": null,
+    "stripeInvoiceId": "sample-3",
     "status": "pending",
     "createdAt": {
       "$date": "2026-12-28T09:00:00Z"

@@ -3,13 +3,12 @@
     "_id": {
       "$oid": "6b352a478bce7419e8da7d30"
     },
-    "name": "Margherita Classic",
+    "itemName": "Margherita Classic",
+    "category": "classic",
     "description": "San Marzano tomato, fresh mozzarella, basil",
     "price": 12.9,
-    "category": "pizzas",
     "bestSeller": false,
     "veg": true,
-    "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Dhanmondi",
     "ingredients": [
       "San Marzano tomato",
@@ -23,20 +22,21 @@
       "$date": "2026-12-30T15:42:54.049Z"
     },
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b16dae02a3a6af5db63b8a9"
     },
-    "name": "Pepperoni Feast",
+    "itemName": "Pepperoni Feast",
+    "category": "classic",
     "bestSeller": true,
-    "category": "pizzas",
     "createdAt": {
       "$date": "2026-12-07T16:12:17.793Z"
     },
     "description": "Double pepperoni, mozzarella, oregano",
-    "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=640&h=480&q=70",
     "ingredients": [
       "Double pepperoni",
       "Mozzarella",
@@ -48,18 +48,19 @@
     },
     "location": "Gulshan",
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b352a478bce7419e8da7d31"
     },
-    "name": "BBQ Chicken",
+    "itemName": "BBQ Chicken",
+    "category": "meat-lovers",
     "description": "Grilled chicken, red onion, smoky BBQ sauce",
     "price": 16.5,
-    "category": "pizzas",
     "bestSeller": false,
-    "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Banani",
     "ingredients": [
       "Grilled chicken",
@@ -73,19 +74,20 @@
       "$date": "2026-12-30T15:42:54.049Z"
     },
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b352a478bce7419e8da7d32"
     },
-    "name": "Veggie Garden",
+    "itemName": "Veggie Garden",
+    "category": "vegetarian",
     "description": "Peppers, olives, mushroom, red onion, tomato",
     "price": 14.2,
-    "category": "pizzas",
     "bestSeller": false,
     "veg": true,
-    "image": "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Uttara",
     "ingredients": [
       "Peppers",
@@ -101,20 +103,21 @@
       "$date": "2026-12-30T15:42:54.049Z"
     },
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b16dae02a3a6af5db63b8aa"
     },
-    "name": "Spicy Diavola",
+    "itemName": "Spicy Diavola",
+    "category": "meat-lovers",
     "bestSeller": true,
-    "category": "pizzas",
     "createdAt": {
       "$date": "2026-12-07T16:12:17.793Z"
     },
     "description": "Spicy salami, chilli flakes, mozzarella",
-    "image": "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=640&h=480&q=70",
     "ingredients": [
       "Spicy salami",
       "Chilli flakes",
@@ -127,19 +130,20 @@
     },
     "location": "Dhanmondi",
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b352a478bce7419e8da7d33"
     },
-    "name": "Four Cheese",
+    "itemName": "Four Cheese",
+    "category": "specialty",
     "description": "Mozzarella, cheddar, parmesan, blue cheese",
     "price": 17,
-    "category": "pizzas",
     "bestSeller": false,
     "veg": true,
-    "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Mirpur",
     "ingredients": [
       "Mozzarella",
@@ -154,20 +158,21 @@
       "$date": "2026-12-30T15:42:54.049Z"
     },
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b16dae02a3a6af5db63b8ab"
     },
-    "name": "Classic Cola",
+    "itemName": "Classic Cola",
+    "category": "beverages",
     "bestSeller": true,
-    "category": "drinks",
     "createdAt": {
       "$date": "2026-12-07T16:12:17.793Z"
     },
     "description": "Ice-cold 500ml bottle",
-    "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=640&h=480&q=70",
     "ingredients": [
       "Carbonated water",
       "Cola syrup",
@@ -179,18 +184,19 @@
     },
     "location": "Gulshan",
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b352a478bce7419e8da7d34"
     },
-    "name": "Lemon Iced Tea",
+    "itemName": "Lemon Iced Tea",
+    "category": "beverages",
     "description": "Freshly brewed, lightly sweetened",
     "price": 3.2,
-    "category": "drinks",
     "bestSeller": false,
-    "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Banani",
     "ingredients": [
       "Black tea",
@@ -204,18 +210,19 @@
       "$date": "2026-12-30T15:42:54.049Z"
     },
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b352a478bce7419e8da7d35"
     },
-    "name": "Sparkling Water",
+    "itemName": "Sparkling Water",
+    "category": "beverages",
     "description": "Chilled 330ml can with lime",
     "price": 2.8,
-    "category": "drinks",
     "bestSeller": false,
-    "image": "https://images.unsplash.com/photo-1650412034038-c44b0ac9af0d?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Uttara",
     "ingredients": [
       "Sparkling water",
@@ -228,18 +235,19 @@
       "$date": "2026-12-30T15:42:54.049Z"
     },
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1650412034038-c44b0ac9af0d?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b352a478bce7419e8da7d36"
     },
-    "name": "Mango Juice",
+    "itemName": "Mango Juice",
+    "category": "beverages",
     "description": "100% fruit, no added sugar",
     "price": 3.5,
-    "category": "drinks",
     "bestSeller": false,
-    "image": "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Mirpur",
     "ingredients": [
       "Mango"
@@ -251,20 +259,21 @@
       "$date": "2026-12-30T15:42:54.049Z"
     },
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b16dae02a3a6af5db63b8ac"
     },
-    "name": "Garlic Bread",
-    "bestSeller": true,
+    "itemName": "Garlic Bread",
     "category": "sides",
+    "bestSeller": true,
     "createdAt": {
       "$date": "2026-12-07T16:12:17.793Z"
     },
     "description": "Baked fresh with garlic butter and parsley",
-    "image": "https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?auto=format&fit=crop&w=640&h=480&q=70",
     "ingredients": [
       "Garlic butter",
       "Parsley",
@@ -277,19 +286,20 @@
     "veg": true,
     "location": "Dhanmondi",
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b352a478bce7419e8da7d37"
     },
-    "name": "Cheesy Garlic Bread",
+    "itemName": "Cheesy Garlic Bread",
+    "category": "sides",
     "description": "Garlic bread loaded with melted mozzarella",
     "price": 5.9,
-    "category": "sides",
     "bestSeller": false,
     "veg": true,
-    "image": "https://images.unsplash.com/photo-1761344788266-5f6957aeea33?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Gulshan",
     "ingredients": [
       "Garlic butter",
@@ -303,18 +313,19 @@
       "$date": "2026-12-30T15:42:54.049Z"
     },
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1761344788266-5f6957aeea33?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b352a478bce7419e8da7d38"
     },
-    "name": "Chicken Wings",
+    "itemName": "Chicken Wings",
+    "category": "sides",
     "description": "Six pieces, house rub, dipping sauce",
     "price": 8.5,
-    "category": "sides",
     "bestSeller": true,
-    "image": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Banani",
     "ingredients": [
       "Chicken wings",
@@ -328,19 +339,20 @@
       "$date": "2026-12-30T15:42:54.049Z"
     },
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b352a478bce7419e8da7d39"
     },
-    "name": "Caesar Salad",
+    "itemName": "Caesar Salad",
+    "category": "sides",
     "description": "Crisp romaine, parmesan, croutons",
     "price": 6.9,
-    "category": "sides",
     "bestSeller": false,
     "veg": true,
-    "image": "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Uttara",
     "ingredients": [
       "Romaine",
@@ -354,19 +366,20 @@
       "$date": "2026-12-30T15:42:54.049Z"
     },
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   },
   {
     "_id": {
       "$oid": "6b352a478bce7419e8da7d3a"
     },
-    "name": "Truffle Fries",
+    "itemName": "Truffle Fries",
+    "category": "sides",
     "description": "Skin-on fries, truffle oil, grated cheese",
     "price": 5.5,
-    "category": "sides",
     "bestSeller": false,
     "veg": true,
-    "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=640&h=480&q=70",
     "location": "Mirpur",
     "ingredients": [
       "Skin-on fries",
@@ -380,6 +393,8 @@
       "$date": "2026-12-30T15:42:54.049Z"
     },
     "status": "approved",
-    "isActive": true
+    "images": [
+      "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=640&h=480&q=70"
+    ]
   }
 ]
