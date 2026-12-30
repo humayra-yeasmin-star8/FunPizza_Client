@@ -4,9 +4,11 @@ import { jwt } from "better-auth/plugins"
 import { MongoClient } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 
+import { reconnectOnFailure } from "@/lib/mongo-reconnect"
 import { isSignUpRole } from "@/lib/roles"
 
 const client = new MongoClient(process.env.BETTER_AUTH_DB_URL as string)
+reconnectOnFailure(client)
 const db = client.db("pizzahub")
 
 const googleConfigured = Boolean(
