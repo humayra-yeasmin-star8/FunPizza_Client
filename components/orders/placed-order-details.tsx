@@ -9,6 +9,7 @@ import { DashboardPage } from "@/components/dashboard/dashboard-page"
 import { DetailList } from "@/components/dashboard/detail-list"
 import { RecordMissing } from "@/components/dashboard/record-missing"
 import { StatusBadge } from "@/components/dashboard/status-badge"
+import { OrderTimeline } from "@/components/orders/order-timeline"
 import { OrderActions } from "@/components/orders/order-actions"
 import { ProductImage } from "@/components/product-image"
 
@@ -67,6 +68,7 @@ export async function PlacedOrderDetails({
           />
           <div className="space-y-5">
             <StatusBadge {...orderStatuses[order.status]} />
+            <OrderTimeline order={order} />
             <DetailList
               details={[
                 { label: "Price", value: formatPrice(order.price) },
