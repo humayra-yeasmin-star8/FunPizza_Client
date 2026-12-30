@@ -1,5 +1,13 @@
 export type MenuCategory = "pizzas" | "drinks" | "sides"
 
+export const categoryOptions: { value: MenuCategory; label: string }[] = [
+  { value: "pizzas", label: "Pizzas" },
+  { value: "drinks", label: "Drinks" },
+  { value: "sides", label: "Sides" },
+]
+
+export type MenuItemStatus = "pending" | "approved" | "rejected"
+
 /** A menu item, as the server sends it. */
 export type Product = {
   id: string
@@ -12,6 +20,8 @@ export type Product = {
   bestSeller: boolean
   spicy: boolean
   veg: boolean
+  /** Sold by a Premium vendor, so it's listed first. */
+  featured: boolean
 }
 
 /** Everything the details page shows. */

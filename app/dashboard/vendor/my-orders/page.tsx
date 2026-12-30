@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 
 import type { SearchParams } from "@/lib/search-params"
 import { requireRole } from "@/lib/session"
+import { DashboardPage } from "@/components/dashboard/dashboard-page"
 import { PlacedOrders } from "@/components/orders/placed-orders"
-import { VendorPage } from "@/components/vendor/vendor-page"
 
 export const metadata: Metadata = { title: "My orders" }
 
@@ -17,11 +17,11 @@ export default async function VendorPlacedOrdersPage({
   await requireRole("vendor", path)
 
   return (
-    <VendorPage
+    <DashboardPage
       title="My orders"
       description="Orders you placed with other vendors."
     >
       <PlacedOrders path={path} searchParams={searchParams} />
-    </VendorPage>
+    </DashboardPage>
   )
 }

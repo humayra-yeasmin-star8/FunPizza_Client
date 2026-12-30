@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import type { AdminOverview } from "@/lib/admin"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
-import { AdminPage } from "@/components/admin/admin-page"
+import { DashboardPage } from "@/components/dashboard/dashboard-page"
+import { StatCards } from "@/components/dashboard/stat-cards"
 
 export const metadata: Metadata = { title: "Admin dashboard" }
 
@@ -26,7 +26,7 @@ export default async function AdminDashboardPage() {
   const overview = await serverApi<AdminOverview>("/api/admin/overview")
 
   return (
-    <AdminPage
+    <DashboardPage
       title={`Welcome, ${user.name}`}
       description="Everything happening on PizzaHub, at a glance."
     >
@@ -36,20 +36,13 @@ export default async function AdminDashboardPage() {
           running, then refresh the page.
         </p>
       )}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {cards.map((card) => (
-          <Link
-            key={card.key}
-            href={`/dashboard/admin${card.href}`}
-            className="rounded-[1.75rem] border border-border/70 bg-card/80 p-6 transition-colors hover:border-brand-deep/60 hover:bg-card"
-          >
-            <p className="text-sm text-muted-foreground">{card.label}</p>
-            <p className="mt-2 text-4xl font-extrabold tracking-tight tabular-nums">
-              {overview?.[card.key] ?? "–"}
-            </p>
-          </Link>
-        ))}
-      </div>
-    </AdminPage>
+      <StatCards
+        cards={cards.map(({ key, label, href }) => ({
+          label,
+          value: overview?.[key] ?? "–",
+          href: `/dashboard/admin${href}`,
+        }))}
+      />
+    </DashboardPage>
   )
 }

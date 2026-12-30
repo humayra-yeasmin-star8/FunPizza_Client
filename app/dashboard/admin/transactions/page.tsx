@@ -6,7 +6,7 @@ import { formatPrice } from "@/lib/menu-data"
 import { single, toQuery, type SearchParams } from "@/lib/search-params"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
-import { AdminPage } from "@/components/admin/admin-page"
+import { DashboardPage } from "@/components/dashboard/dashboard-page"
 import { DataTable } from "@/components/dashboard/data-table"
 import { FilterBar } from "@/components/dashboard/filter-bar"
 import { StatusBadge } from "@/components/dashboard/status-badge"
@@ -35,7 +35,7 @@ export default async function AdminTransactionsPage({
   )
 
   return (
-    <AdminPage
+    <DashboardPage
       title="Transactions"
       description="Vendors' subscription payments. These records are view-only and can't be edited."
     >
@@ -84,6 +84,6 @@ export default async function AdminTransactionsPage({
           </tr>
         )}
       </DataTable>
-    </AdminPage>
+    </DashboardPage>
   )
 }

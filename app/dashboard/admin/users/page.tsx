@@ -5,7 +5,7 @@ import { formatDate, type Page } from "@/lib/dashboard"
 import { single, toQuery, type SearchParams } from "@/lib/search-params"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
-import { AdminPage } from "@/components/admin/admin-page"
+import { DashboardPage } from "@/components/dashboard/dashboard-page"
 import { DataTable } from "@/components/dashboard/data-table"
 import { FilterBar } from "@/components/dashboard/filter-bar"
 import { StatusBadge } from "@/components/dashboard/status-badge"
@@ -29,7 +29,7 @@ export default async function AdminUsersPage({
   )
 
   return (
-    <AdminPage
+    <DashboardPage
       title="Manage users"
       description="Find any customer or vendor, see their details, and block accounts that break the rules."
     >
@@ -74,6 +74,6 @@ export default async function AdminUsersPage({
           </tr>
         )}
       </DataTable>
-    </AdminPage>
+    </DashboardPage>
   )
 }

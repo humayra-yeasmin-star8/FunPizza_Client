@@ -2,34 +2,20 @@ import type { Metadata } from "next"
 
 import type { AdminMenuItem } from "@/lib/admin"
 import type { Page } from "@/lib/dashboard"
-import { formatPrice } from "@/lib/menu-data"
+import { categoryOptions, formatPrice } from "@/lib/menu-data"
 import { single, toQuery, type SearchParams } from "@/lib/search-params"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
-import { AdminPage } from "@/components/admin/admin-page"
+import { DashboardPage } from "@/components/dashboard/dashboard-page"
 import { DataTable } from "@/components/dashboard/data-table"
 import { FilterBar } from "@/components/dashboard/filter-bar"
 import { MenuItemActions } from "@/components/admin/menu-item-actions"
-import { StatusBadge } from "@/components/dashboard/status-badge"
+import { ItemStatus } from "@/components/dashboard/item-status"
 import { ProductImage } from "@/components/product-image"
 
 export const metadata: Metadata = { title: "Manage menu items" }
 
 const path = "/dashboard/admin/menu"
-
-function ItemStatus({ item }: { item: AdminMenuItem }) {
-  if (item.status === "pending")
-    return <StatusBadge tone="waiting" label="Pending" />
-  if (item.status === "rejected")
-    return <StatusBadge tone="bad" label="Rejected" />
-  if (item.status === "approved")
-    return item.isActive ? (
-      <StatusBadge tone="good" label="On the menu" />
-    ) : (
-      <StatusBadge tone="neutral" label="Turned off" />
-    )
-  return <StatusBadge tone="neutral" label="No status" />
-}
 
 type AdminMenuPageProps = { searchParams: SearchParams }
 
@@ -49,7 +35,7 @@ export default async function AdminMenuPage({
   )
 
   return (
-    <AdminPage
+    <DashboardPage
       title="Manage menu items"
       description="Review new items and look after published ones. Only approved items that are turned on show in the shop."
     >
@@ -75,11 +61,7 @@ export default async function AdminMenuPage({
             name: "category",
             label: "Category",
             value: filters.category,
-            options: [
-              { value: "pizzas", label: "Pizzas" },
-              { value: "drinks", label: "Drinks" },
-              { value: "sides", label: "Sides" },
-            ],
+            options: categoryOptions,
           },
         ]}
       />
@@ -119,6 +101,6 @@ export default async function AdminMenuPage({
           </tr>
         )}
       </DataTable>
-    </AdminPage>
+    </DashboardPage>
   )
 }

@@ -1,12 +1,10 @@
 "use client"
 
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { LogIn, LogOut, UserPlus, UserRound } from "lucide-react"
-import { toast } from "sonner"
 
 import { accountLinks } from "@/lib/account-links"
-import { signOut, useSession } from "@/lib/auth-client"
+import { useSession } from "@/lib/auth-client"
 import { RoleIcon } from "@/components/role-icon"
 import { Button } from "@/components/ui/button"
 import {
@@ -18,23 +16,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useSignOut } from "@/components/use-sign-out"
 
 export function UserMenu() {
   const { data: session, isPending } = useSession()
-  const router = useRouter()
+  const handleSignOut = useSignOut()
 
   const user = session?.user
-
-  async function handleSignOut() {
-    const { error } = await signOut().catch(() => ({ error: true }))
-    if (error) {
-      toast.error("We couldn't sign you out. Please try again.")
-      return
-    }
-    toast.success("You're signed out")
-    router.push("/")
-    router.refresh()
-  }
 
   return (
     <DropdownMenu>

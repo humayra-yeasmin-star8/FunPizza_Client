@@ -1,4 +1,4 @@
-import type { MenuCategory } from "@/lib/menu-data"
+import type { MenuCategory, MenuItemStatus } from "@/lib/menu-data"
 import type { Role } from "@/lib/roles"
 
 // The shapes the server's /api/admin routes send back.
@@ -32,7 +32,7 @@ export type AdminMenuItem = {
   category: MenuCategory
   image: string | null
   location: string | null
-  status: "pending" | "approved" | "rejected" | null
+  status: MenuItemStatus | null
   isActive: boolean
   vendor: string | null
   createdAt: string

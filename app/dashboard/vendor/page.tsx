@@ -1,52 +1,79 @@
 import type { Metadata } from "next"
+import Link from "next/link"
+import { Plus } from "lucide-react"
 
-import type { Page } from "@/lib/dashboard"
-import type { ReceivedOrder } from "@/lib/orders"
-import { single, toQuery, type SearchParams } from "@/lib/search-params"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
-import { OrdersTable } from "@/components/orders/orders-table"
-import { VendorPage } from "@/components/vendor/vendor-page"
+import type { VendorOverview } from "@/lib/vendor"
+import { DashboardPage } from "@/components/dashboard/dashboard-page"
+import { StatCards } from "@/components/dashboard/stat-cards"
+import { PremiumBadge } from "@/components/premium-badge"
+import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = { title: "Vendor dashboard" }
 
 const path = "/dashboard/vendor"
 
-type VendorDashboardPageProps = { searchParams: SearchParams }
-
-export default async function VendorDashboardPage({
-  searchParams,
-}: VendorDashboardPageProps) {
+export default async function VendorDashboardPage() {
   const user = await requireRole("vendor", path)
-
-  const params = await searchParams
-  const status = single(params.status)
-  const data = await serverApi<Page<ReceivedOrder>>(
-    `/api/orders/received${toQuery({ status, page: single(params.page) })}`
-  )
+  const overview = await serverApi<VendorOverview>("/api/vendor/overview")
 
   return (
-    <VendorPage
+    <DashboardPage
       title={`Welcome, ${user.name}`}
-      description="Orders from customers. Accept or reject each pending one."
+      description="Your menu and orders, at a glance."
+      action={
+        <Button
+          className="h-11 gap-2 rounded-full px-5"
+          nativeButton={false}
+          render={<Link href={`${path}/menu/new`} />}
+        >
+          <Plus className="size-4" />
+          Add menu item
+        </Button>
+      }
     >
-      <OrdersTable
-        data={data}
-        viewer="vendor"
-        path={path}
-        status={status}
-        emptyMessage="No orders yet. They'll appear here when customers order your items."
-        person={({ customer }) =>
-          customer ? (
-            <>
-              <p className="font-semibold">{customer.name}</p>
-              <p className="text-xs text-muted-foreground">{customer.email}</p>
-            </>
-          ) : (
-            "Deleted account"
-          )
-        }
-      />
-    </VendorPage>
+      {overview ? (
+        <>
+          {overview.isPremium ? (
+            <PremiumBadge label="Premium vendor" className="mb-4" />
+          ) : null}
+          <StatCards
+            cards={[
+              {
+                label: "Total menu items",
+                value: overview.menuItems,
+                href: `${path}/menu`,
+              },
+              {
+                label: "Active menu items",
+                value: overview.activeMenuItems,
+                href: `${path}/menu?status=active`,
+              },
+              {
+                label: "Pending customer orders",
+                value: overview.pendingOrders,
+                href: `${path}/orders?status=pending`,
+              },
+              {
+                label: "Accepted orders",
+                value: overview.acceptedOrders,
+                href: `${path}/orders?status=accepted`,
+              },
+              {
+                label: "Subscription plan",
+                value: overview.isPremium ? "Premium" : "Free",
+                href: `${path}/plan`,
+              },
+            ]}
+          />
+        </>
+      ) : (
+        <p role="alert" className="text-sm text-destructive">
+          We couldn&apos;t load your totals. Please refresh the page in a
+          moment.
+        </p>
+      )}
+    </DashboardPage>
   )
 }

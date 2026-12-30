@@ -1,5 +1,5 @@
 {
-  "collection": "menu",
+  "collection": "menuItems",
   "filter": {
     "status": {
       "$exists": false

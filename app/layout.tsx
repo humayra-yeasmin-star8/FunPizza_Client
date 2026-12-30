@@ -5,8 +5,6 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { CartProvider } from "@/components/cart/cart-provider"
 import { Toaster } from "@/components/ui/sonner"
-import { Navbar } from "@/app/components/navbar"
-import { Footer } from "@/app/components/footer"
 import { cn } from "@/lib/utils"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
@@ -52,11 +50,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <CartProvider>
-            <Navbar />
-            <main className="min-h-[60svh]">{children}</main>
-            <Footer />
-          </CartProvider>
+          <CartProvider>{children}</CartProvider>
           <Toaster />
         </ThemeProvider>
       </body>

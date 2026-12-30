@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react"
 
 import type { SearchParams } from "@/lib/search-params"
 import { requireRole } from "@/lib/session"
-import { DashboardShell } from "@/components/dashboard-shell"
+import { DashboardPage } from "@/components/dashboard/dashboard-page"
 import { PlacedOrders } from "@/components/orders/placed-orders"
 import { Button } from "@/components/ui/button"
 
@@ -20,24 +20,21 @@ export default async function CustomerDashboardPage({
   const user = await requireRole("customer", path)
 
   return (
-    <DashboardShell
-      role="customer"
-      label="Your account"
+    <DashboardPage
       title={`Welcome, ${user.name}`}
       description="Your orders. You can cancel one while it's still pending."
+      action={
+        <Button
+          className="h-11 gap-2 rounded-full px-5"
+          nativeButton={false}
+          render={<Link href="/shop" />}
+        >
+          Order pizza
+          <ArrowRight className="size-4" />
+        </Button>
+      }
     >
-      <Button
-        size="lg"
-        className="h-12 gap-2 rounded-full px-6 text-base"
-        nativeButton={false}
-        render={<Link href="/shop" />}
-      >
-        Order pizza
-        <ArrowRight className="size-4" />
-      </Button>
-      <div className="mt-8">
-        <PlacedOrders path={path} searchParams={searchParams} />
-      </div>
-    </DashboardShell>
+      <PlacedOrders path={path} searchParams={searchParams} />
+    </DashboardPage>
   )
 }

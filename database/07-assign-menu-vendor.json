@@ -1,5 +1,5 @@
 {
-  "collection": "menu",
+  "collection": "menuItems",
   "filter": { "vendorId": { "$exists": false } },
   "update": { "$set": { "vendorId": { "$oid": "6b355604e40a9b8d321aa550" } } }
 }

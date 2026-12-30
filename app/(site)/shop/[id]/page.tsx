@@ -12,6 +12,7 @@ import {
 import { deliveryDates } from "@/lib/orders"
 import { getUser } from "@/lib/session"
 import { OrderForm } from "@/components/orders/order-form"
+import { PremiumBadge } from "@/components/premium-badge"
 import { ProductImage } from "@/components/product-image"
 import { Button } from "@/components/ui/button"
 
@@ -125,6 +126,9 @@ export default async function ItemPage({ params }: ItemPageProps) {
                 <li className="flex items-center gap-1.5">
                   <Store className="size-4" aria-hidden="true" />
                   Sold by {item.vendor.name}
+                  {item.featured ? (
+                    <PremiumBadge label="Premium vendor" />
+                  ) : null}
                 </li>
               ) : null}
               {item.location ? (

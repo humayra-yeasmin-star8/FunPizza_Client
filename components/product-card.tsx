@@ -3,6 +3,7 @@ import { Flame, Leaf, MapPin } from "lucide-react"
 
 import { formatPrice, type Product } from "@/lib/menu-data"
 import { AddToCartButton } from "@/components/add-to-cart-button"
+import { PremiumBadge } from "@/components/premium-badge"
 import { ProductImage } from "@/components/product-image"
 
 export function ProductCard({ product }: { product: Product }) {
@@ -14,6 +15,12 @@ export function ProductCard({ product }: { product: Product }) {
           className="aspect-[4/3] rounded-[1.35rem] text-7xl sm:text-8xl"
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+          {product.featured ? (
+            <PremiumBadge
+              label="Featured"
+              className="text-[0.6rem] tracking-wide uppercase"
+            />
+          ) : null}
           {product.bestSeller ? (
             <span className="rounded-full bg-foreground px-2.5 py-1 text-[0.6rem] font-bold tracking-wide text-background uppercase">
               Best seller

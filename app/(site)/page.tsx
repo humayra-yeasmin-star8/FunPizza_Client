@@ -61,7 +61,10 @@ const highlights = [
 
 export default async function HomePage() {
   const items = (await getMenu())?.items ?? []
-  const bestSellers = items.filter((item) => item.bestSeller).slice(0, 4)
+  // Premium vendors' items come first in the menu, so they lead here too.
+  const hotPicks = items
+    .filter((item) => item.featured || item.bestSeller)
+    .slice(0, 4)
 
   return (
     <div className="overflow-x-hidden">
@@ -135,7 +138,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Best sellers */}
+      {/* Featured items and best sellers */}
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:mt-20 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -157,9 +160,9 @@ export default async function HomePage() {
           </Button>
         </div>
 
-        {bestSellers.length > 0 ? (
+        {hotPicks.length > 0 ? (
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {bestSellers.map((product) => (
+            {hotPicks.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
