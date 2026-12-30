@@ -2,16 +2,25 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Plus } from "lucide-react"
 
+import type { MenuItemStatus } from "@/lib/menu-data"
 import { serverApi } from "@/lib/server-api"
 import { requireRole } from "@/lib/session"
 import type { VendorOverview } from "@/lib/vendor"
 import { DashboardPage } from "@/components/dashboard/dashboard-page"
+import { BarList, OrdersChart } from "@/components/dashboard/charts"
 import { StatCards } from "@/components/dashboard/stat-cards"
 import { LoadFailed } from "@/components/load-failed"
 import { PremiumBadge } from "@/components/premium-badge"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = { title: "Vendor dashboard" }
+
+const statusLabels: Record<MenuItemStatus, string> = {
+  pending: "Pending",
+  approved: "On the menu",
+  rejected: "Rejected",
+  inactive: "Turned off",
+}
 
 const path = "/dashboard/vendor"
 
@@ -68,6 +77,16 @@ export default async function VendorDashboardPage() {
               },
             ]}
           />
+          <div className="mt-4 grid gap-4 xl:grid-cols-2">
+            <OrdersChart title="Customer orders" days={overview.ordersByDay} />
+            <BarList
+              title="Menu items by status"
+              rows={overview.menuByStatus.map(({ status, count }) => ({
+                label: statusLabels[status],
+                count,
+              }))}
+            />
+          </div>
         </>
       ) : (
         <LoadFailed message="We couldn't load your totals" />
