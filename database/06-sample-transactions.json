@@ -6,8 +6,8 @@
     "vendorId": {
       "$oid": "6b17046bf2ae65a9394bda61"
     },
-    "plan": "Monthly (sample)",
-    "amount": 9.99,
+    "plan": "Premium monthly (sample)",
+    "amount": 4.99,
     "status": "paid",
     "createdAt": {
       "$date": "2026-12-10T09:00:00Z"
@@ -20,8 +20,8 @@
     "vendorId": {
       "$oid": "6b17046bf2ae65a9394bda61"
     },
-    "plan": "Monthly (sample)",
-    "amount": 9.99,
+    "plan": "Premium monthly (sample)",
+    "amount": 4.99,
     "status": "failed",
     "createdAt": {
       "$date": "2026-12-09T09:00:00Z"
@@ -34,8 +34,8 @@
     "vendorId": {
       "$oid": "6b17046bf2ae65a9394bda61"
     },
-    "plan": "Yearly (sample)",
-    "amount": 99,
+    "plan": "Premium monthly (sample)",
+    "amount": 4.99,
     "status": "pending",
     "createdAt": {
       "$date": "2026-12-28T09:00:00Z"
