@@ -5,6 +5,7 @@ import { MongoClient } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 
 import { reconnectOnFailure } from "@/lib/mongo-reconnect"
+import { readProfile } from "@/lib/profile"
 import { isSignUpRole } from "@/lib/roles"
 
 const client = new MongoClient(process.env.BETTER_AUTH_DB_URL as string)
@@ -60,16 +61,30 @@ export const auth = betterAuth({
               message: "Please choose customer or vendor",
             })
           }
+          const profile = readProfile({ image: user.image ?? null })
+          if (typeof profile === "string") {
+            throw new APIError("BAD_REQUEST", { message: profile })
+          }
         },
       },
       update: {
         // The role is fixed at sign-up; users can't change their own.
-        before: async (data) => {
+        before: async (data, context) => {
+          if (context?.context.session?.user.isBlocked) {
+            throw new APIError("FORBIDDEN", {
+              message: "Your account is blocked",
+            })
+          }
           if ("role" in data && data.role !== undefined) {
             throw new APIError("FORBIDDEN", {
               message: "Your role can't be changed",
             })
           }
+          const profile = readProfile(data)
+          if (typeof profile === "string") {
+            throw new APIError("BAD_REQUEST", { message: profile })
+          }
+          return { data: profile }
         },
       },
     },

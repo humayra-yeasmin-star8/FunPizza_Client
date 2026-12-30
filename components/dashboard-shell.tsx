@@ -1,11 +1,12 @@
 import * as React from "react"
 
 import type { Role } from "@/lib/roles"
-import { RoleIcon } from "@/components/role-icon"
+import { UserAvatar } from "@/components/user-avatar"
 
 type DashboardShellProps = {
-  /** Shows that role's icon above the title. */
+  /** Shows the photo above the title, or that role's icon without one. */
   role?: Role
+  image?: string | null
   label: string
   title: string
   description: string
@@ -14,6 +15,7 @@ type DashboardShellProps = {
 
 export function DashboardShell({
   role,
+  image,
   label,
   title,
   description,
@@ -22,9 +24,11 @@ export function DashboardShell({
   return (
     <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
       {role ? (
-        <span className="mb-5 flex size-14 items-center justify-center rounded-2xl bg-brand">
-          <RoleIcon role={role} className="size-7" />
-        </span>
+        <UserAvatar
+          image={image}
+          role={role}
+          className="mb-5 size-14 rounded-2xl"
+        />
       ) : null}
       <p className="text-[0.65rem] font-bold tracking-[0.18em] text-muted-foreground uppercase">
         {label}
